@@ -1,0 +1,15 @@
+# environments
+.venv/
+.venv-wsl/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+# keys and secrets: never commit
+wallets/
+.bittensor/
+*.key
+coldkey*
+hotkey*
+.env
+*.mnemonic
