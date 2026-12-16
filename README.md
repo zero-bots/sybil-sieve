@@ -1,3 +1,5 @@
+<img src="site/assets/logo-512.png" width="96" alt="Sybil Sieve logo">
+
 # Sybil Sieve
 
 **A Bittensor subnet where miners compete to find bot wallets, and validators grade them against ground truth the miners cannot see.**
