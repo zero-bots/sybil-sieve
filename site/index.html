@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sybil Sieve · a Bittensor subnet that finds bot wallets</title>
+<meta name="description" content="Sybil Sieve is a Bittensor subnet where miners compete to find bot wallets that farm airdrops, and validators grade them against ground truth the miners cannot see. Real local-run results, design and how to run it.">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="data:,">
+<meta property="og:title" content="Sybil Sieve · a Bittensor subnet that finds bot wallets">
+<meta property="og:description" content="Miners return P(bot) per wallet; validators score them against planted farms and delayed labels. Bittensor Global Subnet Hackathon entry.">
+<meta property="og:image" content="https://raw.githubusercontent.com/zero-bots/sybil-sieve/main/results/final_weights.png">
+<link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  // set theme before paint: saved choice, else the OS preference
+  (function () {
+    var t = localStorage.getItem('theme');
+    if (!t) t = matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+  })();
+</script>
+<link rel="stylesheet" href="site.css">
+<style>
+  .bars { display: grid; gap: 8px; }
+  .bar { display: grid; grid-template-columns: 110px 1fr 64px; align-items: center; gap: 10px; font-size: 14px; }
+  .bar .track { height: 14px; background: var(--line); border-radius: 4px; overflow: hidden; }
+  .bar .fill { height: 100%; border-radius: 4px; background: var(--accent); }
+  .bar .fill.copy { background: var(--amber); } .bar .fill.adv { background: var(--coral); }
+  .bar .w { text-align: right; font-variant-numeric: tabular-nums; }
+  .mix { display: flex; height: 44px; border-radius: 10px; overflow: hidden; font-weight: 600; font-size: 14px; }
+  .mix > div { display: flex; align-items: center; justify-content: center; text-align: center; padding: 0 6px; }
+  .mix .p { flex: 40; background: var(--lime); color: var(--on-lime); }
+  .mix .d { flex: 40; background: color-mix(in srgb, var(--lime) 45%, var(--card)); color: var(--ink); }
+  .mix .f { flex: 20; background: var(--line); color: var(--ink); }
+  @media (max-width: 520px) { .bar { grid-template-columns: 84px 1fr 56px; font-size: 13px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="assets/logo.svg" alt="" width="40" height="40" onerror="this.remove()">
+      <span>Sybil Sieve<small>by ZeroBots</small></span>
+    </a>
+    <nav class="links" aria-label="Sections">
+      <a href="#how">How it works</a><a href="#incentive">Incentives</a><a href="#results">Results</a><a href="#status">Status</a><a href="#run">Run it</a>
+    </nav>
+    <button class="toggle" id="theme" type="button" aria-label="Switch colour theme">Light theme</button>
+  </header>
+
+  <div class="hero">
+    <p class="eyebrow">Bittensor Global Subnet Hackathon · HackQuest</p>
+    <h1>Bot wallets farm every airdrop. <span>A subnet that keeps catching them.</span></h1>
+    <p class="lead">Airdrops, quests and launchpads pay per wallet, and farms answer with hundreds of scripted wallets each. Sybil Sieve turns sybil detection into an open Bittensor competition: miners return <b>P(bot)</b> and a reason code for every wallet, and validators grade them against ground truth the miners cannot see. Accurate, calibrated models earn emission. Uninformed answers and clone farms earn nothing, or less than the leader.</p>
+    <div class="btns">
+      <a class="btn primary" href="https://github.com/zero-bots/sybil-sieve">Source on GitHub</a>
+      <a class="btn" href="#results">Local-run results</a>
+      <a class="btn" href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/PROPOSAL.md">Proposal</a>
+    </div>
+  </div>
+
+  <section id="facts" aria-label="Key facts">
+    <div class="grid">
+      <div class="card stat"><div class="v ok">0.566</div><div class="k">weight earned by the best honest model (graph) after 40 rounds</div></div>
+      <div class="card stat"><div class="v ok">40 / 40</div><div class="k">rounds in which the baseline and its 2 exact clones were detected as copies</div></div>
+      <div class="card stat"><div class="v bad">0.051</div><div class="k">combined weight of all 7 adversarial miners</div></div>
+      <div class="card stat"><div class="v">20 / 20 tests</div><div class="k"><code>pytest</code> on 17 Dec 2026: scoring, challenges, protocol, signed transport</div></div>
+    </div>
+  </section>
+
+  <section id="how" aria-labelledby="how-h">
+    <h2 id="how-h">How the subnet works</h2>
+    <p class="sub">Built on <b>bittensor 11.3.11</b>. v11 removed Axon, Dendrite and Synapse, so the subnet has its own pydantic protocol, signs every request with <code>bittensor.http_auth</code> (btauth/1, receiver-bound, replay-protected) and uses the <code>ServeAxon</code> and <code>SetWeights</code> intents.</p>
+    <div class="two">
+      <div class="card">
+        <svg class="chart diagram" viewBox="0 0 360 600" role="img" aria-label="Flow: the validator builds a challenge from a secret seed and the block, sends a signed POST /label with the evidence pack to every miner, miners return P(bot) and a reason code per wallet, the validator scores skill, applies rank decay and copy detection, keeps an EMA per hotkey, and every 5 rounds sets weights; Yuma consensus turns weights into emission.">
+          <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--mute)"/></marker></defs>
+          <rect class="box hl" x="2" y="2" width="356" height="92" rx="12"/>
+          <text x="180" y="30" text-anchor="middle" style="font-weight:700">Validator builds a challenge</text>
+          <text class="m" x="180" y="52" text-anchor="middle">secret seed + block → fresh wallets</text>
+          <text class="m" x="180" y="72" text-anchor="middle">planted 40% · delayed 40% · filler 20%</text>
+          <path class="arrow" d="M165,94 L165,150" marker-end="url(#ah)"/>
+          <text class="m" x="157" y="118" text-anchor="end">signed POST /label</text>
+          <text class="m" x="157" y="136" text-anchor="end">wallets + their txs</text>
+          <path class="arrow" d="M195,150 L195,94" marker-end="url(#ah)"/>
+          <text class="m" x="203" y="118">P(bot) + reason</text>
+          <text class="m" x="203" y="136">per wallet</text>
+          <rect class="box" x="2" y="154" width="356" height="70" rx="12"/>
+          <text x="180" y="182" text-anchor="middle" style="font-weight:700">Miners (any model)</text>
+          <text class="m" x="180" y="204" text-anchor="middle">graph clustering, ML, private data…</text>
+          <path class="arrow" d="M180,224 L180,256" marker-end="url(#ah)"/>
+          <rect class="box" x="2" y="260" width="356" height="132" rx="12"/>
+          <text x="180" y="288" text-anchor="middle" style="font-weight:700">Validator scores</text>
+          <text class="m" x="180" y="312" text-anchor="middle">skill = 0.6·(2·AUC−1) + 0.4·(1−LogLoss/ln2)</text>
+          <text class="m" x="180" y="334" text-anchor="middle">+15% unique-catch bonus</text>
+          <text class="m" x="180" y="356" text-anchor="middle">rank decay 0.5^rank · copies split one reward</text>
+          <text class="m" x="180" y="378" text-anchor="middle">EMA per hotkey</text>
+          <path class="arrow" d="M180,392 L180,424" marker-end="url(#ah)"/>
+          <text class="m" x="190" y="413">every 5 rounds</text>
+          <rect class="box" x="2" y="428" width="356" height="70" rx="12"/>
+          <text x="180" y="456" text-anchor="middle" style="font-weight:700">bt.SetWeights → Yuma consensus</text>
+          <text class="m" x="180" y="478" text-anchor="middle">commit-reveal handled by the SDK</text>
+          <path class="arrow" d="M180,498 L180,530" marker-end="url(#ah)"/>
+          <rect class="box hl" x="80" y="534" width="200" height="56" rx="12"/>
+          <text x="180" y="567" text-anchor="middle" style="font-weight:700">Emission to miners</text>
+        </svg>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>The task</h3>
+          <p>Each round the validator sends a batch of wallets plus every transaction that touches them. Miners answer with a calibrated <code>P(bot)</code> and a reason code: <code>FUNDING_TREE</code>, <code>SAME_SCRIPT</code>, <code>SAME_SLOT</code> or <code>HUMAN_DIVERSE</code>. Because the evidence comes from the validator, real and planted wallets look the same on the wire.</p>
+        </div>
+        <div class="card" style="margin-bottom:14px">
+          <h3>Where ground truth comes from</h3>
+          <div class="mix" role="img" aria-label="Batch mix: 40% planted, 40% delayed labels, 20% filler"><div class="p">planted 40%</div><div class="d">delayed 40%</div><div class="f">filler 20%</div></div>
+          <ul class="list" style="margin-top:12px">
+            <li><b>Planted</b>: synthetic farms and humans with known labels, scored this round.</li>
+            <li><b>Delayed labels</b>: scored 3 rounds later against answers frozen when given, so later information cannot help.</li>
+            <li><b>Filler</b>: never scored; used only for copy detection and to hide which wallets count.</li>
+          </ul>
+          <p class="note" style="margin-top:8px">All three look identical on the wire. Addresses are fresh every round, from a validator-private seed.</p>
+        </div>
+        <div class="card">
+          <h3>What a farm looks like</h3>
+          <p>The generator plants the three footprints real farms leave: <b>funding trees</b>, <b>identical action scripts</b> and <b>same-slot activity</b>. Difficulty adds jitter, decoy actions, multi-hop and CEX-routed funding. It also plants <b>hard negatives</b>: families funded by one wallet who then act independently, which punishes miners that only cluster by funder.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="incentive" aria-labelledby="inc-h">
+    <h2 id="inc-h">Incentive and anti-gaming</h2>
+    <p class="sub">Uninformed answers score exactly 0. Rewards are rank-decayed (<code>0.5^rank</code>), and since the sum of <code>0.5^r</code> for r ≥ 1 is below 1, any number of miners that are all worse than the leader can never out-earn the leader together. That bound is property-tested on 200 random populations.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Attack</th><th>Defence</th></tr></thead>
+      <tbody>
+        <tr><td>Answer 0.5, random, all-bot or inverted</td><td>skill is defined to be 0 for all four</td></tr>
+        <tr><td>Memorise answers across rounds</td><td>fresh addresses every round from a validator-private seed</td></tr>
+        <tr><td>Answer only the wallets that are scored</td><td>hidden planted / delayed / filler mix; missing any wallet voids the whole answer</td></tr>
+        <tr><td>Run the public baseline on many hotkeys</td><td>exact and near-exact clones split one reward</td></tr>
+        <tr><td>Clones with added noise</td><td>noise up to 0.05 sd is still caught (20/20 rounds); above that, noise costs skill and rank decay keeps the farm below the leader</td></tr>
+        <tr><td>Copy another miner's live answers</td><td>answers travel privately, validator to miner, over signed HTTP</td></tr>
+        <tr><td>Spoof a validator</td><td>btauth signatures bound to the receiver, replay store, validator-permit policy</td></tr>
+        <tr><td>Slow or no answer</td><td>timeout means reward 0 that round</td></tr>
+        <tr><td>Overfit to the generator</td><td>40% of the score comes from delayed labels; roadmap moves them to real on-chain outcomes</td></tr>
+        <tr><td>Weight-copying validators</td><td>Yuma consensus clipping and commit-reveal through <code>SetWeights</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="note" style="margin-top:10px"><b>Known limit:</b> clones with heavy noise (sd ≥ 0.1) look like a different, slightly worse model. They still earn less than the leader. The planned v2 fix is leave-one-out ensemble scoring. Full math: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/DESIGN.md">DESIGN.md</a>.</p>
+  </section>
+
+  <section id="results" aria-labelledby="res-h">
+    <h2 id="res-h">Results from a real local run</h2>
+    <p class="sub">One validator and 11 miners exchanged real hotkey-signed HTTP for 40 rounds, through the same <code>ValidatorCore</code> the testnet validator runs: 6,400 wallet labels requested, 53,637 transactions shipped, 280.7 s wall time. An unregistered caller was refused by the miner. The wallets are synthetic (generated farms and humans); the network, signing and scoring are real. Numbers from <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/SUMMARY.md">results/SUMMARY.md</a>.</p>
+
+    <div class="two">
+      <div class="card">
+        <h3>Final weights</h3>
+        <div class="bars" id="bars">
+          <div class="bar"><span>graph</span><div class="track"><div class="fill" style="width:56.57%"></div></div><span class="w">0.5657</span></div>
+          <div class="bar"><span>baseline</span><div class="track"><div class="fill copy" style="width:12.78%"></div></div><span class="w">0.1278</span></div>
+          <div class="bar"><span>copy_1</span><div class="track"><div class="fill copy" style="width:12.78%"></div></div><span class="w">0.1278</span></div>
+          <div class="bar"><span>copy_2</span><div class="track"><div class="fill copy" style="width:12.78%"></div></div><span class="w">0.1278</span></div>
+          <div class="bar"><span>noisy</span><div class="track"><div class="fill adv" style="width:3.59%"></div></div><span class="w">0.0359</span></div>
+          <div class="bar"><span>slot_only</span><div class="track"><div class="fill adv" style="width:1.48%"></div></div><span class="w">0.0148</span></div>
+          <div class="bar"><span>random</span><div class="track"><div class="fill adv" style="width:.03%"></div></div><span class="w">0.0003</span></div>
+          <div class="bar"><span>constant</span><div class="track"></div><span class="w">0</span></div>
+          <div class="bar"><span>always_bot</span><div class="track"></div><span class="w">0</span></div>
+          <div class="bar"><span>inverted</span><div class="track"></div><span class="w">0</span></div>
+          <div class="bar"><span>slowpoke</span><div class="track"></div><span class="w">0</span></div>
+        </div>
+        <p class="legend note" style="margin-top:12px"><span class="pill pos">honest model</span> <span class="pill warn">baseline + clones</span> <span class="pill neg">adversarial</span></p>
+      </div>
+      <div class="tablewrap"><table>
+        <thead><tr><th>Miner</th><th class="num">Mean skill (planted)</th><th class="num">Answered</th></tr></thead>
+        <tbody>
+          <tr class="hi"><td>graph</td><td class="num">0.933</td><td class="num">40/40</td></tr>
+          <tr><td>baseline</td><td class="num">0.861</td><td class="num">40/40</td></tr>
+          <tr><td>copy_1</td><td class="num">0.861</td><td class="num">40/40</td></tr>
+          <tr><td>copy_2</td><td class="num">0.861</td><td class="num">40/40</td></tr>
+          <tr><td>noisy</td><td class="num">0.718</td><td class="num">40/40</td></tr>
+          <tr><td>slot_only</td><td class="num">0.596</td><td class="num">40/40</td></tr>
+          <tr><td>random</td><td class="num">0.013</td><td class="num">40/40</td></tr>
+          <tr><td>constant</td><td class="num">0.000</td><td class="num">40/40</td></tr>
+          <tr><td>always_bot</td><td class="num">0.000</td><td class="num">40/40</td></tr>
+          <tr><td>inverted</td><td class="num">0.000</td><td class="num">40/40</td></tr>
+          <tr><td>slowpoke</td><td class="num">0.000</td><td class="num">0/40</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <h3>Charts generated by <code>sim/report.py</code></h3>
+    <div class="two">
+      <figure class="shot light"><img src="charts/weights_over_rounds.png" width="1050" height="600" loading="lazy" alt="Line chart of weight share per round over 40 rounds: the graph miner stays between about 0.57 and 0.67, baseline plus 2 clones between about 0.29 and 0.39, and the 7 adversarial miners together around 0.05."><figcaption>Who earns emission, round by round.</figcaption></figure>
+      <figure class="shot light"><img src="charts/final_weights.png" width="1050" height="630" loading="lazy" alt="Bar chart of final weights per miner after 40 rounds, matching the table: graph 0.566, baseline and two clones 0.128 each, adversarial miners near or at zero."><figcaption>Final weights after 40 rounds.</figcaption></figure>
+      <figure class="shot light"><img src="charts/skill_vs_difficulty.png" width="1050" height="600" loading="lazy" alt="Skill versus farm difficulty from 0 to 1: graph miner falls from 0.950 to 0.902, baseline from 0.948 to 0.623, slot_only from 0.728 to 0.494, random stays near 0."><figcaption>Harder farms separate better models: at difficulty 1.0, graph 0.902 vs baseline 0.623.</figcaption></figure>
+      <figure class="shot light"><img src="charts/clone_attack.png" width="1050" height="600" loading="lazy" alt="Clone attack: a farm of the baseline plus 3 noisy clones. Up to 0.05 noise the clones are flagged in 20 of 20 rounds; with more noise they escape detection but the farm reward stays below the graph miner's reward."><figcaption>Clone farm vs leader: the farm never out-earns the best model.</figcaption></figure>
+    </div>
+
+    <h3>Graph miner: share of wallets flagged as bot (10 challenges)</h3>
+    <div class="grid">
+      <div class="card stat"><div class="v ok">99.8%</div><div class="k">of 912 sybil wallets flagged</div></div>
+      <div class="card stat"><div class="v ok">0.4%</div><div class="k">of 537 human wallets flagged</div></div>
+      <div class="card stat"><div class="v ok">0%</div><div class="k">of 151 wallets in human groups (hard negatives) flagged</div></div>
+    </div>
+  </section>
+
+  <section id="status" aria-labelledby="status-h">
+    <h2 id="status-h">Honest status</h2>
+    <div class="grid">
+      <div class="card"><h3><span class="pill pos">done</span></h3><p>Subnet code on bittensor 11.3.11, 20 passing tests, and the 40-round local run above over real signed HTTP.</p></div>
+      <div class="card"><h3><span class="pill pos">done</span></h3><p>The neurons connect to testnet and read the metagraph. Subnet creation, miner registration and staking are scripted in <code>scripts/testnet_up.sh</code>.</p></div>
+      <div class="card"><h3><span class="pill warn">pending</span></h3><p>Testnet registration is waiting for test TAO: the faucet is disabled and test TAO is handed out on Discord. <code>btcli subnets create-cost</code> reported 1 test TAO on 15 Dec 2026. The netuid and a metagraph snapshot will be published once it is live.</p></div>
+      <div class="card"><h3><span class="pill warn">roadmap</span></h3><p>v2: evidence from Solana RPC for real claimant lists, delayed labels from post-hoc rules and published farm lists, leave-one-out scoring. v3: a validator-run bot-score API for airdrops, quests and launchpads.</p></div>
+    </div>
+  </section>
+
+  <section id="run" aria-labelledby="run-h">
+    <h2 id="run-h">How to run</h2>
+    <p class="sub">Linux, WSL or macOS: bittensor 11's Rust dependencies ship no Windows wheels.</p>
+    <div class="two">
+<pre><code>git clone https://github.com/zero-bots/sybil-sieve
+cd sybil-sieve
+python3 -m venv .venv &amp;&amp; . .venv/bin/activate
+pip install -r requirements.txt
+python -m pytest -q                  # unit tests
+python sim/run_local.py --rounds 40  # 11 miners, ~5 min
+python sim/report.py                 # charts + SUMMARY.md</code></pre>
+<pre><code># testnet (needs ~5 test TAO, see docs/TESTNET.md)
+bash scripts/testnet_up.sh create
+NETUID=&lt;n&gt; bash scripts/testnet_up.sh setup
+NETUID=&lt;n&gt; EXTERNAL_IP=&lt;ip&gt; bash scripts/testnet_up.sh run
+tail -f logs/validator.log
+btcli -n test subnets metagraph --netuid &lt;n&gt;</code></pre>
+    </div>
+  </section>
+
+  <section id="links" aria-labelledby="links-h">
+    <h2 id="links-h">Links</h2>
+    <ul class="list">
+      <li><a href="https://github.com/zero-bots/sybil-sieve">Source code</a> (MIT)</li>
+      <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/DESIGN.md">Design: incentive math, attacks and defences</a></li>
+      <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/PROPOSAL.md">Subnet proposal</a></li>
+      <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/TESTNET.md">Testnet deployment steps</a></li>
+      <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/SUMMARY.md">Full results</a></li>
+      <li><a href="https://hackquest.io/hackathons/Bittensor-Global-Subnet-Hackathon">Bittensor Global Subnet Hackathon</a></li>
+    </ul>
+  </section>
+
+  <footer>
+    Built by the ZeroBots developer · <a href="mailto:contact@zerobots.network">contact@zerobots.network</a> ·
+    <a href="https://github.com/zero-bots/sybil-sieve">Source</a> (MIT)
+  </footer>
+</div>
+<script src="site.js"></script>
+</body>
+</html>
