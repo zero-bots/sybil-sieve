@@ -1,0 +1,166 @@
+{
+ "140864885": {
+  "wallets": 600,
+  "pos": 73,
+  "feature_auc": {
+   "siblings": 0.403,
+   "same_script": 0.372,
+   "same_slot": 0.404,
+   "diversity": 0.365
+  },
+  "baseline_auc": 0.305,
+  "by_funder_kind": {
+   "contract funder": {
+    "wallets": 247,
+    "labelled_1": 2,
+    "rate": 0.008
+   },
+   "funder nonce 1k-100k": {
+    "wallets": 52,
+    "labelled_1": 5,
+    "rate": 0.096
+   },
+   "funder nonce < 1k": {
+    "wallets": 4,
+    "labelled_1": 0,
+    "rate": 0.0
+   },
+   "funder nonce >= 100k": {
+    "wallets": 297,
+    "labelled_1": 66,
+    "rate": 0.222
+   }
+  },
+  "auc_of_hub_funded_flag": 0.733,
+  "siblings_auc_within_hub_funded": 0.383,
+  "siblings_auc_within_other": 0.699,
+  "mean_fanout_degree_of_funders": null
+ },
+ "140865163": {
+  "wallets": 600,
+  "pos": 37,
+  "feature_auc": {
+   "siblings": 0.484,
+   "same_script": 0.505,
+   "same_slot": 0.438,
+   "diversity": 0.494
+  },
+  "baseline_auc": 0.444,
+  "by_funder_kind": {
+   "contract funder": {
+    "wallets": 389,
+    "labelled_1": 0,
+    "rate": 0.0
+   },
+   "funder nonce 1k-100k": {
+    "wallets": 26,
+    "labelled_1": 15,
+    "rate": 0.577
+   },
+   "funder nonce < 1k": {
+    "wallets": 6,
+    "labelled_1": 0,
+    "rate": 0.0
+   },
+   "funder nonce >= 100k": {
+    "wallets": 179,
+    "labelled_1": 22,
+    "rate": 0.123
+   }
+  },
+  "auc_of_hub_funded_flag": 0.658,
+  "siblings_auc_within_hub_funded": 0.466,
+  "siblings_auc_within_other": 0.616,
+  "mean_fanout_degree_of_funders": null
+ },
+ "140865722": {
+  "wallets": 600,
+  "pos": 38,
+  "feature_auc": {
+   "siblings": 0.291,
+   "same_script": 0.362,
+   "same_slot": 0.417,
+   "diversity": 0.354
+  },
+  "baseline_auc": 0.257,
+  "by_funder_kind": {
+   "contract funder": {
+    "wallets": 385,
+    "labelled_1": 4,
+    "rate": 0.01
+   },
+   "funder nonce 1k-100k": {
+    "wallets": 14,
+    "labelled_1": 2,
+    "rate": 0.143
+   },
+   "funder nonce < 1k": {
+    "wallets": 2,
+    "labelled_1": 0,
+    "rate": 0.0
+   },
+   "funder nonce >= 100k": {
+    "wallets": 199,
+    "labelled_1": 32,
+    "rate": 0.161
+   }
+  },
+  "auc_of_hub_funded_flag": 0.772,
+  "siblings_auc_within_hub_funded": 0.365,
+  "siblings_auc_within_other": 0.408,
+  "mean_fanout_degree_of_funders": null
+ },
+ "140894171": {
+  "wallets": 358,
+  "pos": 40,
+  "feature_auc": {
+   "siblings": 0.475,
+   "same_script": 0.382,
+   "same_slot": 0.421,
+   "diversity": 0.379
+  },
+  "baseline_auc": 0.389,
+  "by_funder_kind": {
+   "contract funder": {
+    "wallets": 162,
+    "labelled_1": 6,
+    "rate": 0.037
+   },
+   "funder nonce 1k-100k": {
+    "wallets": 2,
+    "labelled_1": 0,
+    "rate": 0.0
+   },
+   "funder nonce < 1k": {
+    "wallets": 17,
+    "labelled_1": 0,
+    "rate": 0.0
+   },
+   "funder nonce >= 100k": {
+    "wallets": 177,
+    "labelled_1": 34,
+    "rate": 0.192
+   }
+  },
+  "auc_of_hub_funded_flag": 0.7,
+  "siblings_auc_within_hub_funded": 0.542,
+  "siblings_auc_within_other": 0.575,
+  "mean_fanout_degree_of_funders": 14.3,
+  "collectors": {
+   "count": 6,
+   "nonce_ge_100k": 3,
+   "nonce_lt_1k": 0,
+   "is_a_funder_of_the_cohort": 2,
+   "cohort_senders_each": [
+    12,
+    8,
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  "labelled_sent_back_to_own_funder": 2,
+  "top_funder_share_of_positives": 0.2
+ }
+}

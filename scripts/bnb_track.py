@@ -149,6 +149,7 @@ def build(block: int):
     collectors = set(eoas([c for c, s in senders.items() if len(s) >= FANIN]))
     labels = {a: int(any(t["src"] == a and t["dst"] in collectors for t in later)) for a in cohort}
     return dict(block=block, window=[w0, w1], horizon=[w1 + 1, w1 + HORIZON], fanouts=len(fanouts),
+                fanout_degree={f: len(recips[f]) for f in fanouts}, collector_list=sorted(collectors), later=later,
                 cohort=cohort, evidence=evidence, labels=labels, collectors=len(collectors), later_txs=len(later))
 
 
@@ -156,13 +157,17 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--block", type=int, default=None, help="window end; default = head - HORIZON - 20")
     ap.add_argument("--out", default=str(ROOT / "results" / "bnb"))
+    ap.add_argument("--holdout", action="store_true", help="save the raw pull to data/bnb/holdout only; no scoring")
     a = ap.parse_args()
     head = int(rpc("eth_blockNumber", []), 16)
     block = a.block or head - HORIZON - 20
     d = build(block)
-    raw = ROOT / "data" / "bnb"
+    raw = ROOT / "data" / "bnb" / ("holdout" if a.holdout else "dev")
     raw.mkdir(parents=True, exist_ok=True)
     (raw / f"raw_{block}.json").write_text(json.dumps(d))  # real addresses: local only
+    if a.holdout:  # kept blind until the final one-time scoring
+        print("holdout saved", block, len(d["cohort"]))
+        return
 
     key = secrets.token_bytes(32)  # never published: pseudonyms can't be reversed by hashing chain addresses
     H = lambda x: "w" + hmac.new(key, x.lower().encode(), hashlib.sha256).hexdigest()[:16]  # noqa: E731
