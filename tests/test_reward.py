@@ -111,3 +111,43 @@ def test_round_with_no_miners_does_not_crash():
     ch = build_challenge("seed", 0, batch_size=40, difficulty=0.4)
     out = ValidatorCore().step(ch, [], [])
     assert len(out["valid"]) == 0
+
+
+def _copy_round(core, hotkeys, regs, rows, y):
+    from sybil_sieve.challenge import Challenge  # noqa: F401
+    return R.score_batch(np.vstack(rows), np.ones(len(rows), bool), np.arange(len(y)), y, core._priority(hotkeys, regs))
+
+
+def test_copy_group_pays_the_member_with_history_not_the_older_hotkey():
+    from sybil_sieve.validator_core import ValidatorCore
+    rng = np.random.default_rng(1)
+    y = (rng.random(300) < 0.4).astype(float)
+    good = np.clip(y * 0.9 + 0.05 + rng.normal(0, 0.05, 300), 0, 1)
+    weak = np.clip(0.5 + (y - 0.5) * 0.3 + rng.normal(0, 0.2, 300), 0, 1)
+    core = ValidatorCore()
+    core.history = {"leader": R.skill(good, y), "old_weak": R.skill(weak, y)}
+    # the weak miner registered first (block 1), then copies the later leader (block 9)
+    out = _copy_round(core, ["old_weak", "leader"], [1, 9], [good.copy(), good.copy()], y)
+    assert out["copy_groups"] and out["reward"][1] > 0 and out["reward"][0] == 0
+
+
+def test_copiers_without_history_get_nothing_and_ties_split():
+    from sybil_sieve.validator_core import ValidatorCore
+    rng = np.random.default_rng(2)
+    y = (rng.random(300) < 0.4).astype(float)
+    good = np.clip(y * 0.9 + 0.05 + rng.normal(0, 0.05, 300), 0, 1)
+    core = ValidatorCore()
+    core.history = {"leader": R.skill(good, y)}
+    out = _copy_round(core, ["leader", "c1", "c2"], [5, 6, 7], [good, good.copy(), good.copy()], y)
+    assert out["reward"][0] > 0 and out["reward"][1] == out["reward"][2] == 0
+    # no priority information at all: the old even split
+    even = R.score_batch(np.vstack([good, good.copy()]), np.ones(2, bool), np.arange(300), y)
+    assert even["reward"][0] == even["reward"][1] > 0
+
+
+def test_history_is_frozen_while_in_a_copy_group():
+    from sybil_sieve.validator_core import ValidatorCore
+    core = ValidatorCore()
+    core.history = {"a": 0.5}
+    core._remember(["a", "b"], dict(copy_groups=[[0, 1]], skill=np.array([0.9, 0.9])), np.array([True, True]))
+    assert core.history == {"a": 0.5}

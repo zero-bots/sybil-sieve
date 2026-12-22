@@ -78,7 +78,8 @@ async def main():
             req = LabelRequest(round=rnd, addresses=ch.addresses, txs=ch.txs)
             eps = [("127.0.0.1:" + n.axon.rsplit(":", 1)[1]) if a.local_endpoints else n.axon for n in miners]
             res = await transport.query(wallet, [(n.hotkey, ep) for n, ep in zip(miners, eps)], req, a.timeout)
-            step = core.step(ch, [n.hotkey for n in miners], [r for r, _ in res])
+            regs = [n.block_at_registration for n in miners]
+            step = core.step(ch, [n.hotkey for n in miners], [r for r, _ in res], regs)
             row = dict(round=rnd, block=block, wallets=len(ch.addresses),
                        miners=[dict(uid=n.uid, hotkey=n.hotkey, ok=bool(v), skill=round(float(s), 4),
                                     reward=round(float(w), 4), latency=round(t, 3))
@@ -94,7 +95,8 @@ async def main():
                 Path(a.rounds_dir).mkdir(parents=True, exist_ok=True)
                 Path(a.rounds_dir, f"round_{rnd:05d}.json").write_text(json.dumps(dict(
                     round=rnd, block=block, seed=seed, batch=a.batch, difficulty=a.difficulty,
-                    hotkeys=[n.hotkey for n in miners], uids=[n.uid for n in miners], answers=[r for r, _ in res])))
+                    hotkeys=[n.hotkey for n in miners], uids=[n.uid for n in miners], reg_blocks=regs, payout=core.payout,
+                    answers=[r for r, _ in res])))
 
             if rnd % a.weights_every == a.weights_every - 1 and miners:
                 uids = [n.uid for n in mg]

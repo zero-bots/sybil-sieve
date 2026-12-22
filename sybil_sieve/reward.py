@@ -9,7 +9,9 @@ Then:
              With DECAY = 0.5 the factors of ranks 1, 2, 3... sum to < 1, so ANY number of miners that are
              all worse than the leader can never collectively out-earn the leader (clone farms included).
     copy clusters: miners whose answers are near-identical (corr > COPY_CORR or mean abs diff
-             < COPY_TOL) split ONE reward, so N exact clones earn what one miner earns.
+             < COPY_TOL) share ONE reward, so N exact clones earn what one miner earns. With a priority key
+             the whole reward goes to the member with the best skill history from rounds when it was not in
+             a copy group (registration block breaks ties); a copier with no history of its own gets nothing.
 """
 from __future__ import annotations
 
@@ -93,8 +95,19 @@ def copy_groups(preds: np.ndarray, valid: np.ndarray) -> list[list[int]]:
     return list(groups.values())
 
 
-def score_batch(preds: np.ndarray, valid: np.ndarray, labelled_idx: np.ndarray, y: np.ndarray) -> dict:
+def group_payee(g: list[int], priority) -> list[int]:
+    """Members of a copy group that get its reward: the best (history, -registration_block), or all if tied."""
+    if priority is None:
+        return list(g)
+    best = max(priority[i] for i in g)
+    return [i for i in g if priority[i] == best]
+
+
+def score_batch(preds: np.ndarray, valid: np.ndarray, labelled_idx: np.ndarray, y: np.ndarray,
+                priority: list | None = None) -> dict:
     """
+    priority:     optional per-miner sort key (skill history, -registration block). A copy group's reward
+                  then goes to its best-keyed member instead of being split evenly (see sim/copy_priority.py)
     preds:        (miners, wallets) bot-probabilities; rows of invalid miners are ignored
     valid:        (miners,) bool - responded on time with a well-formed answer
     labelled_idx: indices of wallets whose label is known *now* (planted, or delayed label that matured)
@@ -122,7 +135,10 @@ def score_batch(preds: np.ndarray, valid: np.ndarray, labelled_idx: np.ndarray, 
     reward = sharp.copy()
     for g in groups:
         if len(g) > 1:
-            reward[g] = sharp[g].max() / len(g)
+            payee = group_payee(g, priority)
+            top = sharp[g].max()
+            reward[g] = 0.0
+            reward[payee] = top / len(payee)
     reward[~valid] = 0.0
     return dict(skill=sk, unique=uq, raw=raw, sharp=sharp, reward=reward, copy_groups=[g for g in groups if len(g) > 1])
 

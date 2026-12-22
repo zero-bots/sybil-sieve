@@ -27,13 +27,33 @@ Every number in this file comes from a file in `results/` or from a command list
     **It does not fix this.** The farm still earns 1.8–5.8× the copied miner alone at every strength tried, and
     it takes reward from honest second-tier models: at full strength slot_only drops to 0. We are keeping the
     current scoring.
-  - The same run found a second weakness: 3 exact or lightly noised copies of the *leader* cut the leader's reward
-    from 0.78 to 0.20 (exact) or 0.38 (sd 0.1), because a copy group splits one reward evenly. Copying a leader
-    live needs its answers inside the round, so it means collusion or a leaked model.
-  - Tested next (quick run, same seeds, not yet in the validator): inside a copy group, pay the earliest-registered
-    hotkey instead of splitting evenly. This keeps the leader at 0.80 when copied, at every noise level, and an
-    exact-clone farm at 1.00× the original. Noisy farms still earn 1.82×. Next: detect noisy copies from errors
-    they share over many rounds, not one.
+  - The same run found a second weakness: copies of the *leader* cut the leader's reward, because a copy group
+    split one reward evenly. **Fixed (23 Dec 2026):** a copy group's reward now goes to the member with the best
+    skill history from rounds when it was not in any copy group (the registration block only breaks ties).
+    We compared three rules on the same 20 seeds ([COPY_PRIORITY.md](../results/COPY_PRIORITY.md), mean reward
+    per round after copying starts):
+
+    | Scenario | even split (old) | earliest registration | best history (shipped) |
+    |---|---|---|---|
+    | A: 3 later hotkeys copy the leader exactly: leader / each copier | 0.200 / 0.200 | 0.801 / 0 | **0.801 / 0** |
+    | A, copies with noise sd 0.1: leader | 0.438 | 0.801 | **0.801** |
+    | B: an older weak hotkey copies a newer leader exactly: leader / copier | 0.401 / 0.401 | 0 / 0.802 | **0.802 / 0** |
+    | B, noise sd 0.1: leader / copier | 0.641 / 0.396 | 0.480 / 0.557 | **0.802 / 0.235** |
+    | Honest miners, no copying: graph / baseline / slot_only | 0.844 / 0.393 / 0.124 | same | **same** |
+
+    "Earliest registration" fails B: an old weak hotkey would take a new leader's whole reward.
+  - **Still open (scenario D):** a brand-new leader with no history, copied from its very first round by an
+    established miner. Then the established miner is paid (exact copy: 0.841 to the copier, 0 to the leader;
+    sd 0.1: 0.502 / 0.584). This needs the leader's answers from round one.
+  - **How would a copier get the answers at all?** Answers go privately to the validator over signed HTTP, and
+    miners only answer hotkeys with a validator permit. Live copying therefore needs one of these: the same
+    operator running both hotkeys (a sybil, where even split and rank decay already cap the gain), a leaked
+    model, or a proxy the leader runs for someone else. Published round files are not such a leak. They come
+    out after the round is scored, and every round uses fresh addresses from a fresh seed, so last round's
+    answers say nothing about this round's wallets. They do show a miner's past behaviour, which someone could
+    imitate over time. An imitation is a different model, though, and earns only what its own skill earns.
+  - Round files record which payout rule produced them (`payout`). Files from before this change replay with
+    the even split, so `verify_rounds.py` still matches them exactly.
 - **Cheap attacks score zero:** constant, all-bot, inverted and timed-out miners get exactly 0; random gets
   0.0003 (same table).
 
@@ -48,7 +68,7 @@ Every number in this file comes from a file in `results/` or from a command list
 - **Current SDK.** Built on bittensor 11.3.11 (no Axon/Dendrite): its own pydantic protocol over
   `bittensor.http_auth` signed HTTP, with the `ServeAxon` and `SetWeights` intents. Unregistered callers are
   refused by miners.
-- **Tests:** `pytest` (21 tests: reward math, challenge generation, transport, empty rounds).
+- **Tests:** `pytest` (24 tests: reward math, challenge generation, transport, empty rounds).
 
 ## Market and use case (15)
 
@@ -73,7 +93,7 @@ per-query score. Details in [GTM.md](GTM.md).
 ## What is not done yet (by the final, 19 Jan 2027)
 
 - A testnet NetUID: the subnet is scripted (`scripts/testnet_up.sh`) and waiting for test TAO.
-- A fix for noisy clones and leader copying: leave-one-out was tested and did not work (see above). Time-priority payment inside copy groups is next.
+- A fix for noisy clones (leave-one-out did not work, see above). Leader copying is fixed except scenario D.
 - A real BNB Chain data track, with labels from what wallets did later. Named wallets are never called bots.
 
 ## Prior work, disclosed

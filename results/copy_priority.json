@@ -1,0 +1,224 @@
+[
+  {
+    "scenario": "A",
+    "sigma": 0.0,
+    "rule": "even",
+    "rewards": {
+      "leader": 0.20017902800722087,
+      "baseline": 0.04666481554904549,
+      "copier1": 0.20017902800722087,
+      "copier2": 0.20017902800722087,
+      "copier3": 0.20017902800722087
+    }
+  },
+  {
+    "scenario": "A",
+    "sigma": 0.0,
+    "rule": "earliest",
+    "rewards": {
+      "leader": 0.8007161120288835,
+      "baseline": 0.04666481554904549,
+      "copier1": 0.0,
+      "copier2": 0.0,
+      "copier3": 0.0
+    }
+  },
+  {
+    "scenario": "A",
+    "sigma": 0.0,
+    "rule": "record",
+    "rewards": {
+      "leader": 0.8007161120288835,
+      "baseline": 0.04666481554904549,
+      "copier1": 0.0,
+      "copier2": 0.0,
+      "copier3": 0.0
+    }
+  },
+  {
+    "scenario": "A",
+    "sigma": 0.1,
+    "rule": "even",
+    "rewards": {
+      "leader": 0.43765725479467993,
+      "baseline": 0.04666481554904549,
+      "copier1": 0.2151632313718586,
+      "copier2": 0.2417560166871961,
+      "copier3": 0.20869416736694432
+    }
+  },
+  {
+    "scenario": "A",
+    "sigma": 0.1,
+    "rule": "earliest",
+    "rewards": {
+      "leader": 0.8008407016163464,
+      "baseline": 0.04666481554904549,
+      "copier1": 0.10727732697996648,
+      "copier2": 0.10756354748725494,
+      "copier3": 0.08758909413711129
+    }
+  },
+  {
+    "scenario": "A",
+    "sigma": 0.1,
+    "rule": "record",
+    "rewards": {
+      "leader": 0.8008407016163464,
+      "baseline": 0.04666481554904549,
+      "copier1": 0.10727732697996648,
+      "copier2": 0.10756354748725494,
+      "copier3": 0.08758909413711129
+    }
+  },
+  {
+    "scenario": "B",
+    "sigma": 0.0,
+    "rule": "even",
+    "rewards": {
+      "weak_old": 0.401096917062716,
+      "baseline": 0.18665926219618195,
+      "leader": 0.401096917062716
+    }
+  },
+  {
+    "scenario": "B",
+    "sigma": 0.0,
+    "rule": "earliest",
+    "rewards": {
+      "weak_old": 0.802193834125432,
+      "baseline": 0.18665926219618195,
+      "leader": 0.0
+    }
+  },
+  {
+    "scenario": "B",
+    "sigma": 0.0,
+    "rule": "record",
+    "rewards": {
+      "weak_old": 0.0,
+      "baseline": 0.18665926219618195,
+      "leader": 0.802193834125432
+    }
+  },
+  {
+    "scenario": "B",
+    "sigma": 0.1,
+    "rule": "even",
+    "rewards": {
+      "weak_old": 0.3962320932402496,
+      "baseline": 0.18665926219618195,
+      "leader": 0.6410742512387216
+    }
+  },
+  {
+    "scenario": "B",
+    "sigma": 0.1,
+    "rule": "earliest",
+    "rewards": {
+      "weak_old": 0.5574551651804158,
+      "baseline": 0.18665926219618195,
+      "leader": 0.4798511792985555
+    }
+  },
+  {
+    "scenario": "B",
+    "sigma": 0.1,
+    "rule": "record",
+    "rewards": {
+      "weak_old": 0.23500902130008344,
+      "baseline": 0.18665926219618195,
+      "leader": 0.8022973231788878
+    }
+  },
+  {
+    "scenario": "D",
+    "sigma": 0.0,
+    "rule": "even",
+    "rewards": {
+      "established": 0.42033605402573143,
+      "slot": 0.12435385473236926,
+      "leader": 0.42033605402573143
+    }
+  },
+  {
+    "scenario": "D",
+    "sigma": 0.0,
+    "rule": "earliest",
+    "rewards": {
+      "established": 0.8406721080514629,
+      "slot": 0.12435385473236926,
+      "leader": 0.0
+    }
+  },
+  {
+    "scenario": "D",
+    "sigma": 0.0,
+    "rule": "record",
+    "rewards": {
+      "established": 0.8406721080514629,
+      "slot": 0.12435385473236926,
+      "leader": 0.0
+    }
+  },
+  {
+    "scenario": "D",
+    "sigma": 0.1,
+    "rule": "even",
+    "rewards": {
+      "established": 0.4152690977891454,
+      "slot": 0.12435385473236926,
+      "leader": 0.6712456712670904
+    }
+  },
+  {
+    "scenario": "D",
+    "sigma": 0.1,
+    "rule": "earliest",
+    "rewards": {
+      "established": 0.5847990236269737,
+      "slot": 0.12435385473236926,
+      "leader": 0.5017157454292621
+    }
+  },
+  {
+    "scenario": "D",
+    "sigma": 0.1,
+    "rule": "record",
+    "rewards": {
+      "established": 0.502209746893418,
+      "slot": 0.12435385473236926,
+      "leader": 0.584305022162818
+    }
+  },
+  {
+    "scenario": "control",
+    "sigma": 0.0,
+    "rule": "even",
+    "rewards": {
+      "leader": 0.844366413292834,
+      "baseline": 0.3929096219328572,
+      "slot": 0.12435385473236926
+    }
+  },
+  {
+    "scenario": "control",
+    "sigma": 0.0,
+    "rule": "earliest",
+    "rewards": {
+      "leader": 0.844366413292834,
+      "baseline": 0.3929096219328572,
+      "slot": 0.12435385473236926
+    }
+  },
+  {
+    "scenario": "control",
+    "sigma": 0.0,
+    "rule": "record",
+    "rewards": {
+      "leader": 0.844366413292834,
+      "baseline": 0.3929096219328572,
+      "slot": 0.12435385473236926
+    }
+  }
+]

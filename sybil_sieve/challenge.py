@@ -65,10 +65,11 @@ class LabelBook:
     """Holds miner answers on delayed wallets until their labels mature."""
     pending: list[dict] = field(default_factory=list)
 
-    def hold(self, ch: Challenge, preds: np.ndarray, valid: np.ndarray, hotkeys: list[str]):
+    def hold(self, ch: Challenge, preds: np.ndarray, valid: np.ndarray, hotkeys: list[str], reg_blocks=None):
         idx = np.where(ch.status == DELAYED)[0]
         self.pending.append(dict(reveal=ch.round + DELAY, preds=preds[:, idx].copy(), valid=valid.copy(),
-                                 y=ch.labels[idx].copy(), hotkeys=list(hotkeys)))
+                                 y=ch.labels[idx].copy(), hotkeys=list(hotkeys),
+                                 reg_blocks=list(reg_blocks) if reg_blocks is not None else None))
 
     def mature(self, rnd: int) -> list[dict]:
         ready = [p for p in self.pending if p["reveal"] <= rnd]

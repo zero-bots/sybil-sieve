@@ -32,11 +32,12 @@ def main() -> int:
         r = json.loads(line) if line.strip() else {}
         if "set_weights" in r:
             sets[r["set_weights"]["round"]] = r["set_weights"]
-    core, checked, worst = ValidatorCore(), 0, 0.0
+    core, checked, worst = None, 0, 0.0
     for f in files:
         rd = json.loads(f.read_text())
+        core = core or ValidatorCore(payout=rd.get("payout", "even"))  # files written before 23 Dec 2026 used the even split
         ch = build_challenge(rd["seed"], rd["round"], batch_size=rd["batch"], difficulty=rd["difficulty"])
-        core.step(ch, rd["hotkeys"], rd["answers"])
+        core.step(ch, rd["hotkeys"], rd["answers"], rd.get("reg_blocks"))
         sw = sets.get(rd["round"])
         if sw:
             mine = core.weights(sw["hotkeys"])
