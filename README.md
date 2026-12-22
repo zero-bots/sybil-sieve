@@ -34,7 +34,7 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
    ![final weights](results/final_weights.png)
 
    - The best honest model (`graph`) earns **0.717** of the weight.
-   - The public baseline and 2 exact clones of it were detected as copies in **40/40** rounds. The three share one reward: 0.078 each, 0.233 together.
+   - The public baseline and 2 exact clones of it were detected as copies in **40/40** rounds. They are paid as one: with equal histories the three tie and split it, 0.078 each, 0.233 together.
    - All 7 adversarial miners together earn **0.0495**: random, constant, all-bot, inverted, slow, noisy and single-signal.
    - Constant, all-bot, inverted and timed-out miners earn exactly **0**.
    - Rerun on 23 Dec 2026 with the shipped copy-group rule. In 4 of 40 rounds the graph model's answers were close
@@ -74,7 +74,7 @@ validator: secret seed + block -> challenge (planted farms | delayed wallets | f
         -> signed POST /label to every miner (btauth/1, receiver-bound, replay-protected)
         <- {P(bot), reason code} per wallet
         -> skill = 0.6*(2*AUC-1) + 0.4*(1-LogLoss/ln2); +15% unique-catch bonus
-        -> rank decay 0.5**rank; near-identical answers split one reward; EMA per hotkey
+        -> rank decay 0.5**rank; a near-identical copy group is paid once, to its member with the best own history; EMA per hotkey
         -> every 5 rounds: bt.SetWeights -> Yuma consensus -> emission
 ```
 

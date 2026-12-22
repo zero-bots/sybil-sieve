@@ -74,7 +74,8 @@ rank_i     = number of valid miners with raw strictly above raw_i
 sharp_i    = raw_i * 0.5 ** rank_i                              # winner-takes-most
 
 copies     = groups with corr(p_a, p_b) > 0.98 or mean|p_a - p_b| < 0.02, over ALL batch wallets
-reward_i   = sharp_i, except each copy group splits max(sharp) of the group equally
+reward_i   = sharp_i, except each copy group gets max(sharp) of the group once, paid to the member
+             with the best skill history from rounds outside any group (ties: registration block, then split)
              timeouts, malformed answers, NaN, out-of-range or missing wallets -> reward 0
 ```
 
@@ -101,7 +102,7 @@ populations in `test_no_farm_of_weaker_miners_outearns_the_leader`.
 | 1 | Answer 0.5 / random / all-bot / inverted | skill is defined to be 0 for all four | unit tests, local run table |
 | 2 | Memorise answers across rounds | fresh addresses every round from a validator-private seed | `test_challenge_deterministic_per_secret_and_fresh_per_round` |
 | 3 | Learn which wallets are scored and answer only those | hidden planted / delayed / filler mix; missing any wallet voids the whole answer | `protocol.to_vector`, `test_to_vector_rejects_bad_answers` |
-| 4 | Run the public baseline on N hotkeys | exact and near-exact clones split one reward | local run: baseline plus 2 clones detected in every round |
+| 4 | Run the public baseline on N hotkeys | exact and near-exact clones are paid once, to the member with the best own history; copiers get 0 | local run: baseline plus 2 clones detected in every round |
 | 5 | Clones with added noise to dodge detection | noise up to 0.05 sd is still caught by correlation (20/20 rounds). Above that, noise costs skill, and rank decay keeps the farm below any better model: it earns about 1.7-1.8x a solo run, never more than the leader | `results/clone_attack.png`, attack table in SUMMARY |
 | 6 | Copy another miner's live answers | responses are private (validator to miner over signed HTTP); there is no shared mempool of answers to copy | transport design |
 | 7 | Spoof a validator to probe the task or DoS miners | btauth signatures bound to the receiver, with replay store and validator-permit policy | `test_signed_roundtrip_policy_and_tamper` |
