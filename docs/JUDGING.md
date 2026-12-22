@@ -21,10 +21,17 @@ Every number in this file comes from a file in `results/` or from a command list
   all worse than the leader can never out-earn it together. This is property-tested on 200 random populations
   (`tests/test_reward.py`). In the 40-round local run, the baseline and 2 exact copies were detected in
   40/40 rounds and shared 0.383, while the best honest model earned 0.566 ([SUMMARY](../results/SUMMARY.md)).
-- **Known weakness, stated openly:** copies with added noise (sd ≥ 0.1) slip past copy detection. Such a farm
-  earned 1.79× what one solo copy would (clone-attack table in [SUMMARY](../results/SUMMARY.md)), though
-  still less than the leader. The fix in progress is leave-one-out ensemble scoring: a miner is paid for what
-  the ensemble loses without it, so a noisy clone adds about nothing.
+- **Known weaknesses, stated openly.** Copies with added noise (sd ≥ 0.1) slip past copy detection. Such a farm
+  earned 1.79× what the copied miner earns alone, though still less than the leader.
+  - We tested leave-one-out ensemble scoring as a fix (`sim/loo.py`, [LOO.md](../results/LOO.md), same seeds).
+    **It does not fix this.** The farm still earns 1.8–5.8× the copied miner alone at every strength tried, and
+    it takes reward from honest second-tier models: at full strength slot_only drops to 0. We are keeping the
+    current scoring.
+  - The same run found a second weakness: 3 exact or lightly noised copies of the *leader* cut the leader's reward
+    from 0.78 to 0.20 (exact) or 0.38 (sd 0.1), because a copy group splits one reward evenly. Copying a leader
+    live needs its answers inside the round, so it means collusion or a leaked model.
+  - Next fix to test: inside a copy group, pay the earliest-registered hotkey instead of splitting evenly. Detect
+    noisy copies from errors shared over many rounds instead of a single round.
 - **Cheap attacks score zero:** constant, all-bot, inverted and timed-out miners get exactly 0; random gets
   0.0003 (same table).
 
@@ -64,7 +71,7 @@ per-query score. Details in [GTM.md](GTM.md).
 ## What is not done yet (by the final, 19 Jan 2027)
 
 - A testnet NetUID: the subnet is scripted (`scripts/testnet_up.sh`) and waiting for test TAO.
-- Leave-one-out scoring against noisy clones, with honest before/after numbers.
+- A fix for noisy clones and leader copying: leave-one-out was tested and did not work (see above). Time-priority payment inside copy groups is next.
 - A real BNB Chain data track, with labels from what wallets did later. Named wallets are never called bots.
 
 ## Prior work, disclosed
