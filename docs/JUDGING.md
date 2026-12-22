@@ -30,8 +30,10 @@ Every number in this file comes from a file in `results/` or from a command list
   - The same run found a second weakness: 3 exact or lightly noised copies of the *leader* cut the leader's reward
     from 0.78 to 0.20 (exact) or 0.38 (sd 0.1), because a copy group splits one reward evenly. Copying a leader
     live needs its answers inside the round, so it means collusion or a leaked model.
-  - Next fix to test: inside a copy group, pay the earliest-registered hotkey instead of splitting evenly. Detect
-    noisy copies from errors shared over many rounds instead of a single round.
+  - Tested next (quick run, same seeds, not yet in the validator): inside a copy group, pay the earliest-registered
+    hotkey instead of splitting evenly. This keeps the leader at 0.80 when copied, at every noise level, and an
+    exact-clone farm at 1.00× the original. Noisy farms still earn 1.82×. Next: detect noisy copies from errors
+    they share over many rounds, not one.
 - **Cheap attacks score zero:** constant, all-bot, inverted and timed-out miners get exactly 0; random gets
   0.0003 (same table).
 
