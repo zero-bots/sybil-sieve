@@ -103,3 +103,11 @@ def test_no_farm_of_weaker_miners_outearns_the_leader():
         s = R.sharpen(raw, np.ones(n, bool))
         lead = raw.argmax()
         assert s.sum() - s[lead] < s[lead] + 1e-12
+
+
+def test_round_with_no_miners_does_not_crash():
+    from sybil_sieve.challenge import build_challenge
+    from sybil_sieve.validator_core import ValidatorCore
+    ch = build_challenge("seed", 0, batch_size=40, difficulty=0.4)
+    out = ValidatorCore().step(ch, [], [])
+    assert len(out["valid"]) == 0

@@ -13,3 +13,4 @@ coldkey*
 hotkey*
 .env
 *.mnemonic
+logs/

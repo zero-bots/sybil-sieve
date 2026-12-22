@@ -26,7 +26,7 @@ class ValidatorCore:
 
     def step(self, ch: Challenge, hotkeys: list[str], answers: list[dict | None]) -> dict:
         vecs = [to_vector(ch.addresses, a) for a in answers]
-        valid = np.array([v is not None for v in vecs])
+        valid = np.array([v is not None for v in vecs], dtype=bool)  # dtype: an empty round must stay boolean
         preds = np.vstack([v if v is not None else np.full(len(ch.addresses), 0.5) for v in vecs]) \
             if vecs else np.zeros((0, len(ch.addresses)))
         idx = np.where(ch.status == PLANTED)[0]

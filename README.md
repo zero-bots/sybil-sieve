@@ -17,6 +17,15 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
 
 ## Judge in 60 seconds
 
+0. **It runs on a real subtensor chain, and anyone can check the weights.** On a local 3-authority
+   subtensor, the subnet ran 1 validator and 3 miners for 17 rounds and set weights 5 times. The stored
+   weight row read back from chain storage matches what the validator sent
+   ([results/localnet_proof.json](results/localnet_proof.json)). The published round files
+   ([results/localnet/](results/localnet/)) recompute all 5 weight vectors exactly with
+   `python scripts/verify_rounds.py --rounds results/localnet/rounds --log results/localnet/rounds.jsonl`.
+   Flipping one miner's answers in one round makes it fail. How to rerun: [docs/LOCALNET.md](docs/LOCALNET.md).
+   Scored against each judging criterion: [docs/JUDGING.md](docs/JUDGING.md).
+
 1. **It works end to end.** One validator and 11 miners exchanged real hotkey-signed
    HTTP for 40 rounds through the same `ValidatorCore` the testnet validator runs.
    That was 6,400 wallet labels in total. The weights it produced
@@ -100,7 +109,7 @@ on 2026-12-15.
 
 ## Testnet status
 
-The neurons connect to testnet and read the metagraph. Subnet creation is
+Localnet: done (see above). The neurons connect to testnet and read the metagraph. Subnet creation is
 scripted, and it is waiting for test TAO: the faucet is disabled and test TAO is
 handed out on Discord. The netuid and a metagraph snapshot will be added here
 once it is live.

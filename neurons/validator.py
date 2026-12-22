@@ -19,6 +19,7 @@ from pathlib import Path
 
 import bittensor as bt
 from bittensor.wallet import Wallet
+from bittensor._transport.errors import StorageFunctionNotFound
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sybil_sieve import transport  # noqa: E402
@@ -45,6 +46,8 @@ def parse():
     ap.add_argument("--log-json", default=None, help="append per-round results here (testnet evidence)")
     ap.add_argument("--local-endpoints", action="store_true",
                     help="dial miners on 127.0.0.1:<published port> (validator and miners on one host behind NAT)")
+    ap.add_argument("--rounds-dir", default=None,
+                    help="publish one JSON per round (revealed seed + every answer) so anyone can recompute the weights")
     ap.add_argument("--dry-run", action="store_true", help="plan SetWeights but do not submit")
     return ap.parse_args()
 
@@ -69,7 +72,9 @@ async def main():
                 sys.exit(f"validator hotkey {me} is not registered on netuid {a.netuid}")
             miners = [n for n in mg if n.axon and not n.axon.startswith("0.0.0.0") and n.hotkey != me]
             block = await client.block()
-            ch = build_challenge(f"{secret}:{block}", rnd, batch_size=a.batch, difficulty=a.difficulty)
+            # Fresh seed per round when publishing rounds: revealing it afterwards gives miners nothing for the next round.
+            seed = secrets.token_hex(16) if a.rounds_dir else f"{secret}:{block}"
+            ch = build_challenge(seed, rnd, batch_size=a.batch, difficulty=a.difficulty)
             req = LabelRequest(round=rnd, addresses=ch.addresses, txs=ch.txs)
             eps = [("127.0.0.1:" + n.axon.rsplit(":", 1)[1]) if a.local_endpoints else n.axon for n in miners]
             res = await transport.query(wallet, [(n.hotkey, ep) for n, ep in zip(miners, eps)], req, a.timeout)
@@ -85,6 +90,11 @@ async def main():
                 with open(a.log_json, "a") as f:
                     f.write(json.dumps(row) + "\n")
             core.save(state)
+            if a.rounds_dir:
+                Path(a.rounds_dir).mkdir(parents=True, exist_ok=True)
+                Path(a.rounds_dir, f"round_{rnd:05d}.json").write_text(json.dumps(dict(
+                    round=rnd, block=block, seed=seed, batch=a.batch, difficulty=a.difficulty,
+                    hotkeys=[n.hotkey for n in miners], uids=[n.uid for n in miners], answers=[r for r, _ in res])))
 
             if rnd % a.weights_every == a.weights_every - 1 and miners:
                 uids = [n.uid for n in mg]
@@ -93,8 +103,22 @@ async def main():
                 if a.dry_run:
                     log.info("dry-run SetWeights plan: %s", await client.plan(intent, wallet))
                 elif sum(w) > 0:
-                    r = await client.execute(intent, wallet)
+                    try:
+                        r = await client.execute(intent, wallet)
+                    except StorageFunctionNotFound as e:
+                        # The intent's preflight reads storage that older runtimes (e.g. a pinned localnet) lack;
+                        # send the same vector as the raw extrinsic, max-upscaled to u16 like the SDK does.
+                        log.info("SetWeights intent unsupported by this runtime (%s); using raw set_weights", e)
+                        top = max(w)
+                        r = await client.submit_call(bt.calls.SubtensorModule.set_weights(
+                            netuid=a.netuid, dests=uids, weights=[round(x / top * 65535) for x in w], version_key=0),
+                            wallet, signer="hotkey")
                     log.info("SetWeights %s %s", "ok" if r.success else "FAILED", "" if r.success else r.error)
+                    if a.log_json:  # what was submitted, so it can be compared with what the chain stored
+                        with open(a.log_json, "a") as f:
+                            f.write(json.dumps(dict(set_weights=dict(round=rnd, block=await client.block(), uids=uids, hotkeys=[n.hotkey for n in mg],
+                                                                     weights=w, ok=bool(r.success),
+                                                                     error=None if r.success else str(r.error)))) + "\n")
             rnd += 1
             await asyncio.sleep(a.interval)
 
