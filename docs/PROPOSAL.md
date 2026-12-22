@@ -1,6 +1,6 @@
 # Sybil Sieve: subnet proposal
 
-*Bittensor Global Subnet Hackathon 2026. Built by the ZeroBots developer (zerobots.network, contact@zerobots.network).*
+*2026 Bittensor Global Hackathon (HackQuest). Built by the ZeroBots developer (zerobots.network, contact@zerobots.network).*
 
 ## Problem and use case
 
