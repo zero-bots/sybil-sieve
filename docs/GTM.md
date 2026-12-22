@@ -37,7 +37,7 @@
 | When | What |
 |---|---|
 | Hackathon checkpoint (25 Dec 2026) | Working prototype: local subtensor run with weights read back from chain, verifiable round files |
-| Final (19 Jan 2027) | Testnet NetUID, leave-one-out scoring, a real BNB Chain data track |
+| Final (19 Jan 2027) | Testnet NetUID; BNB Chain data track with longer windows and reviewed label rules (first check done 23 Dec 2026, see results/bnb/BNB.md) |
 | After | Score API pilot with ZeroBots quests, then outside quest and airdrop teams |
 
 ## Rules we keep

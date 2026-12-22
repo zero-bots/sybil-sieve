@@ -98,3 +98,9 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--m
   th, td { padding: 9px 8px; }
   .hide-sm { display: none; }
 }
+
+.explorer-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-bottom: 8px; }
+.explorer-bar input[type=range] { flex: 1 1 220px; accent-color: var(--lime); min-height: 32px; }
+.explorer-bar .note { color: var(--mute); font-size: 14px; }
+#rnd-groups { color: var(--mute); font-size: 14px; margin: 0 0 12px; }
+@media (max-width: 520px) { .rk { display: none; } #rnd-rows td, #explorer th { padding: 8px 8px; } }

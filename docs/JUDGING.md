@@ -67,7 +67,7 @@ Every number in this file comes from a file in `results/` or from a command list
 - **Current SDK.** Built on bittensor 11.3.11 (no Axon/Dendrite): its own pydantic protocol over
   `bittensor.http_auth` signed HTTP, with the `ServeAxon` and `SetWeights` intents. Unregistered callers are
   refused by miners.
-- **Tests:** `pytest` (24 tests: reward math, challenge generation, transport, empty rounds).
+- **Tests:** `pytest` (26 tests: reward math, copy-group payout, challenge generation, transport, empty rounds, BNB labeller).
 
 ## Market and use case (15)
 

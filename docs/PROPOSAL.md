@@ -66,6 +66,6 @@ one reward. Everything is unit-tested in `tests/`.
 |---|---|---|
 | Local | Signed-HTTP run with 11 miners (honest and adversarial), charts | done ([results](../results/SUMMARY.md)) |
 | Testnet | Subnet created, 1 validator and 3 miners, weights on chain | scripted (`scripts/testnet_up.sh`); needs test TAO, see [TESTNET.md](TESTNET.md) |
-| v2 data | Real Solana evidence packs; delayed labels from post-hoc rules; planted farms executed on devnet | planned |
-| v2 scoring | Leave-one-out ensemble contribution against noisy clone farms | planned |
+| v2 data | Real BNB Chain evidence packs (first check: `results/bnb/BNB.md`); delayed labels from post-hoc rules; planted farms executed on testnet | started |
+| v2 scoring | A fix for noisy clone farms (leave-one-out tested and rejected, `results/LOO.md`) | open |
 | v3 product | Bot-score API sold to airdrop, quest and launchpad teams; consented verified-human labels | planned |

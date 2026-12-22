@@ -119,12 +119,12 @@ the subnet relies on three things:
 2. The per-UID registration burn and the 256-slot cap.
 3. The unique-catch bonus, which pays diverse models over correlated ones.
 
-Section 6 lists the planned v2 fix: marginal-contribution (leave-one-out ensemble)
-scoring.
+Leave-one-out (marginal-contribution) scoring was tested as a fix and rejected: it did not cut the
+noisy-farm ratio and pushed an honest weak model to 0 (`results/LOO.md`).
 
 ## 6. Roadmap from testnet to production
 
 1. **v1 (this repo)**: synthetic plus delayed labels, signed HTTP, `SetWeights` on testnet.
-2. **v2 real data**: the evidence pack is pulled from Solana RPC for real claimant lists. Delayed labels come from deterministic post-hoc rules: sweep-to-collector, same-slot sandwich patterns, and confirmed farm lists published after airdrops. Planted farms are executed on Solana devnet so their footprints look like real transactions.
-3. **v2 scoring**: leave-one-out ensemble contribution on top of rank decay, against noisy clone farms.
+2. **v2 real data**: the evidence pack is pulled from BNB Chain RPC (first check on 3 real windows: `results/bnb/BNB.md`). Delayed labels come from deterministic post-hoc rules: sweep-to-collector, same-slot sandwich patterns, and confirmed farm lists published after airdrops. Planted farms are executed on a testnet so their footprints look like real transactions.
+3. **v2 scoring**: a better answer to noisy clone farms (leave-one-out was tested and rejected; open).
 4. **v3 product**: a validator-run "bot score API" for airdrops, quest platforms and launchpads. Paid queries flow back to the subnet. Customers can opt-in verified humans (with consent) as a third label source.

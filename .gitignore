@@ -15,3 +15,4 @@ hotkey*
 *.mnemonic
 logs/
 screens-proof/
+/data/

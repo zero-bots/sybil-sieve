@@ -1,0 +1,39 @@
+{
+  "chain": "BNB Smart Chain",
+  "token": "USDT (BEP-20)",
+  "rpc_reads_only": true,
+  "window_blocks": [
+    140864765,
+    140864885
+  ],
+  "horizon_blocks": [
+    140864886,
+    140872385
+  ],
+  "fanout_senders": 72,
+  "cohort": 600,
+  "evidence_txs": 2303,
+  "later_txs": 2916,
+  "collectors": 7,
+  "labelled_sweep": 73,
+  "labelled_no_sweep": 527,
+  "miners": {
+    "graph": {
+      "auc": 0.301,
+      "skill": 0.0
+    },
+    "baseline": {
+      "auc": 0.305,
+      "skill": 0.0
+    },
+    "slot_only": {
+      "auc": 0.404,
+      "skill": 0.161
+    },
+    "random": {
+      "auc": 0.459,
+      "skill": 0.0
+    }
+  },
+  "rule": "label 1 = within 7500 blocks sent USDT to a plain account that received from >= 5 cohort wallets"
+}

@@ -41,6 +41,10 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
      enough to the baseline group to be grouped with it. The old even split then cut graph's reward to a quarter;
      the new rule pays graph, the only member with its own history (about 0.21 → 0.84 in those 4 rounds). Mostly because of that, graph's weight rose from 0.566 to
      0.717. The old run is kept as [even split (old rule)](results/even-split-old-rule/SUMMARY.md).
+   - **First check on real BNB Chain data.** Three windows of real USDT transfers (600 wallets each, public
+     RPC reads only), with a label held back until later: did the wallet sweep funds to a shared collector? Our
+     heuristics scored **worse than a coin flip** (AUC 0.25-0.46) on all three, so real data is much harder than
+     the synthetic farms. Only totals are published; no wallet is named. [results/bnb/BNB.md](results/bnb/BNB.md).
 
 2. **The incentive math has a proof, not only a test.** Rewards are rank-decayed
    (`0.5**rank`). Any number of miners that are all worse than the leader can
