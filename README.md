@@ -33,10 +33,14 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
 
    ![final weights](results/final_weights.png)
 
-   - The best honest model (`graph`) earns **0.566** of the weight.
-   - The public baseline and 2 exact clones of it were detected as copies in **40/40** rounds. The three split one reward: 0.128 each, 0.383 together.
-   - All 7 adversarial miners together earn **0.051**: random, constant, all-bot, inverted, slow, noisy and single-signal.
+   - The best honest model (`graph`) earns **0.717** of the weight.
+   - The public baseline and 2 exact clones of it were detected as copies in **40/40** rounds. The three share one reward: 0.078 each, 0.233 together.
+   - All 7 adversarial miners together earn **0.0495**: random, constant, all-bot, inverted, slow, noisy and single-signal.
    - Constant, all-bot, inverted and timed-out miners earn exactly **0**.
+   - Rerun on 23 Dec 2026 with the shipped copy-group rule. In 4 of 40 rounds the graph model's answers were close
+     enough to the baseline group to be grouped with it. The old even split then cut graph's reward to a quarter;
+     the new rule pays graph, the only member with its own history (about 0.21 → 0.84 in those 4 rounds). Mostly because of that, graph's weight rose from 0.566 to
+     0.717. The old run is kept as [even split (old rule)](results/even-split-old-rule/SUMMARY.md).
 
 2. **The incentive math has a proof, not only a test.** Rewards are rank-decayed
    (`0.5**rank`). Any number of miners that are all worse than the leader can

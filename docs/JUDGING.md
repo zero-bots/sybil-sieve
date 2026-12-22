@@ -19,8 +19,7 @@ Every number in this file comes from a file in `results/` or from a command list
   and 20% filler (never scored). On the wire all three look the same. See [DESIGN.md](DESIGN.md).
 - **Clone farms can't beat the leader.** Rewards decay by rank (`0.5**rank`). Any number of miners that are
   all worse than the leader can never out-earn it together. This is property-tested on 200 random populations
-  (`tests/test_reward.py`). In the 40-round local run, the baseline and 2 exact copies were detected in
-  40/40 rounds and shared 0.383, while the best honest model earned 0.566 ([SUMMARY](../results/SUMMARY.md)).
+  (`tests/test_reward.py`). In the 40-round local run (rerun 23 Dec 2026 with the shipped payout rule), the baseline and 2 exact copies were detected in 40/40 rounds and shared 0.233, while the best honest model earned 0.717 ([SUMMARY](../results/SUMMARY.md)).
 - **Known weaknesses, stated openly.** Copies with added noise (sd ≥ 0.1) slip past copy detection. Such a farm
   earned 1.79× what the copied miner earns alone, though still less than the leader.
   - We tested leave-one-out ensemble scoring as a fix (`sim/loo.py`, [LOO.md](../results/LOO.md), same seeds).
@@ -55,7 +54,7 @@ Every number in this file comes from a file in `results/` or from a command list
   - Round files record which payout rule produced them (`payout`). Files from before this change replay with
     the even split, so `verify_rounds.py` still matches them exactly.
 - **Cheap attacks score zero:** constant, all-bot, inverted and timed-out miners get exactly 0; random gets
-  0.0003 (same table).
+  0.0002 (same table).
 
 ## Technical implementation (25)
 
@@ -86,7 +85,7 @@ per-query score. Details in [GTM.md](GTM.md).
 ## Scalability (10)
 
 - Validator work per round is linear in batch size × miners. The 40-round, 11-miner local run shipped 53,637
-  transactions in 280.7 s on one machine ([SUMMARY](../results/SUMMARY.md)).
+  transactions in 280.8 s on one machine ([SUMMARY](../results/SUMMARY.md)).
 - Challenges are generated from a seed, so many validators can run independent batches with no shared state.
 - Published round files make auditing cheap: one replay checks a validator's whole history.
 

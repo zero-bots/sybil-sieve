@@ -28,55 +28,35 @@ sys.path.insert(0, str(ROOT))
 from sim.report import vec  # noqa: E402
 from sybil_sieve import reward as R  # noqa: E402
 from sybil_sieve.challenge import build_challenge  # noqa: E402
+from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
 
-ALPHA = 0.1
 START = 10
 
 
-def pay(rule: str, sharp: np.ndarray, groups: list[list[int]], reg: list[int], hist: np.ndarray) -> np.ndarray:
-    out = sharp.copy()
-    for g in groups:
-        if len(g) < 2:
-            continue
-        top = sharp[g].max()
-        out[g] = 0.0
-        if rule == "even":
-            out[g] = top / len(g)
-        elif rule == "earliest":
-            out[min(g, key=lambda i: reg[i])] = top
-        else:  # record
-            out[max(g, key=lambda i: (hist[i], -reg[i]))] = top
-    return out
-
-
 def simulate(rule, roster, base, sd, rng):
-    """roster: list of (name, reg_block, strategy, copies_from_or_None, active_from_round)."""
-    n = len(roster)
-    hist = np.zeros(n)
-    got = np.zeros(n); cnt = 0
+    """roster: list of (name, reg_block, strategy, copies_from_or_None, active_from_round).
+    Payout goes through the validator's own code: reward.score_batch with ValidatorCore's priority/history."""
+    core = ValidatorCore(payout="even" if rule == "even" else "record")
+    got = {m[0]: 0.0 for m in roster}; cnt = 0
     for r, (V, y) in enumerate(base):
-        act = [i for i, m in enumerate(roster) if r >= m[4]]
+        act = [m for m in roster if r >= m[4]]
         P = []
-        for i in act:
-            name, _, strat, src, _ = roster[i]
+        for name, _, strat, src, _ in act:
             if src is not None and r >= START:
                 v = V[roster[src][2]]
                 P.append(np.clip(v + rng.normal(0, sd, len(v)), 0, 1) if sd else v.copy())
             else:
                 P.append(V[strat])
-        P = np.vstack(P)
-        ok = np.ones(len(act), bool)
-        out = R.score_batch(P, ok, np.arange(P.shape[1]), y)
-        groups = R.copy_groups(P, ok)
-        in_group = {i for g in groups if len(g) > 1 for i in g}
-        rew = pay(rule, out["sharp"], groups, [roster[i][1] for i in act], hist[act])
-        for k, i in enumerate(act):
-            if k not in in_group:
-                hist[i] = ALPHA * out["skill"][k] + (1 - ALPHA) * hist[i] if hist[i] else out["skill"][k]
-            if r >= START:
-                got[i] += rew[k]
-        cnt += r >= START
-    return {roster[i][0]: float(got[i] / cnt) for i in range(n)}
+        P, ok = np.vstack(P), np.ones(len(act), bool)
+        hks, regs = [m[0] for m in act], [m[1] for m in act]
+        prio = [(0, -b) for b in regs] if rule == "earliest" else core._priority(hks, regs)
+        out = R.score_batch(P, ok, np.arange(P.shape[1]), y, prio)
+        core._remember(hks, out, ok)
+        if r >= START:
+            cnt += 1
+            for k, hk in enumerate(hks):
+                got[hk] += float(out["reward"][k])
+    return {n: v / cnt for n, v in got.items()}
 
 
 def main():

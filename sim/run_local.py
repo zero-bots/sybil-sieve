@@ -52,6 +52,14 @@ def handler_for(name: str, strategy: str):
     return handle
 
 
+def _commit() -> str:
+    import subprocess
+    try:
+        return subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return "unknown"
+
+
 async def main(rounds: int, secret: str, base_port: int, out: Path):
     tmp = tempfile.mkdtemp(prefix="sybil-sieve-wallets-")   # keys never touch the repo
     vali = throwaway_wallet(tmp, "validator")
@@ -90,7 +98,8 @@ async def main(rounds: int, secret: str, base_port: int, out: Path):
     out.mkdir(parents=True, exist_ok=True)
     result = dict(miners=names, honest=sorted(HONEST), rounds=rounds, secret_hint="sha256(secret:round) seeds",
                   stranger_refused=refused, seconds=round(time.time() - t_start, 1), log=log,
-                  final_weights=dict(zip(names, core.weights(hotkeys).round(5).tolist())))
+                  final_weights=dict(zip(names, core.weights(hotkeys).round(5).tolist())),
+                  payout=core.payout, code_commit=_commit())
     (out / "local_run.json").write_text(json.dumps(result, indent=1))
     return result
 
