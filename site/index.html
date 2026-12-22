@@ -45,7 +45,7 @@
       <span>Sybil Sieve<small>by ZeroBots</small></span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#how">How it works</a><a href="#incentive">Incentives</a><a href="#results">Results</a><a href="#status">Status</a><a href="#run">Run it</a>
+      <a href="#how">How it works</a><a href="#incentive">Incentives</a><a href="#results">Results</a><a href="#proof">Proof</a><a href="#status">Status</a><a href="#run">Run it</a>
     </nav>
     <button class="toggle" id="theme" type="button" aria-label="Switch colour theme">Light theme</button>
   </header>
@@ -207,10 +207,46 @@
     </div>
   </section>
 
+  <section id="proof" aria-labelledby="proof-h">
+    <h2 id="proof-h">Localnet proof: weights on a real chain, and anyone can recompute them</h2>
+    <p class="sub">A <b>local</b> subtensor chain (3 authorities, fast-runtime) on one machine, <b>not the public testnet</b>. Subnet netuid 2, 1 validator and 3 miners, dev accounts only. The wallets being scored are synthetic; the chain, the hotkey-signed HTTP, the scoring and the <code>set_weights</code> transactions are real.</p>
+    <div class="grid">
+      <div class="card stat"><div class="v">17</div><div class="k">scoring rounds, 160 wallets each</div></div>
+      <div class="card stat"><div class="v">5</div><div class="k"><code>set_weights</code> transactions on chain</div></div>
+      <div class="card stat"><div class="v ok">match</div><div class="k">chain row vs sent weights, max diff 1.8e-6 (u16 rounding)</div></div>
+      <div class="card stat"><div class="v ok">5/5</div><div class="k">weight sets recomputed exactly from published round files</div></div>
+    </div>
+    <div class="two" style="margin-top:16px">
+      <div class="tablewrap"><table>
+        <thead><tr><th>Last weight set (round 14)</th><th class="num">uid 1 graph</th><th class="num">uid 2 baseline</th><th class="num">uid 3 baseline</th></tr></thead>
+        <tbody>
+          <tr><td>Sent by the validator</td><td class="num">0.6133</td><td class="num">0.1934</td><td class="num">0.1934</td></tr>
+          <tr class="hi"><td>Read back from chain storage</td><td class="num">0.6133</td><td class="num">0.1934</td><td class="num">0.1934</td></tr>
+        </tbody>
+      </table></div>
+      <div class="card">
+        <h3>Check it yourself</h3>
+        <p>Each round file holds that round's seed (revealed after the round, fresh every round) and every miner's answer. <code>verify_rounds.py</code> rebuilds the challenges and replays the scoring from zero, with no chain and no secrets, then compares every published weight vector. Flip 40 answers of one miner in one round and it reports <b>MISMATCH</b>.</p>
+      </div>
+    </div>
+<pre style="margin-top:16px"><code>python scripts/verify_rounds.py --rounds results/localnet/rounds --log results/localnet/rounds.jsonl
+# round 14: published [0.0, 0.6133, 0.1934, 0.1934] recomputed [0.0, 0.6133, 0.1934, 0.1934] MATCH
+# 17 rounds replayed, 5 weight sets checked, max diff 0.00e+00</code></pre>
+    <h3>Caveats, in plain words</h3>
+    <ul class="list">
+      <li>The localnet node is an older subtensor build than the SDK we use (bittensor 11.3.11). For registration, staking and setting weights we sent the plain chain calls instead of the SDK's higher-level helpers, which read data the older node doesn't have. The weights are the same vector either way.</li>
+      <li>Commit-reveal is off on the localnet, because a local chain has no drand beacon to reveal hidden weights. It stays on for testnet.</li>
+      <li>The chain refuses private IP addresses, so miners publish a placeholder address and the validator connects to them on the same machine.</li>
+      <li>The public testnet NetUID is still pending (test TAO). How to rerun all of this: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/LOCALNET.md">LOCALNET.md</a>. Raw proof: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/localnet_proof.json">localnet_proof.json</a>.</li>
+    </ul>
+    <p class="sub">How it scores on each judging criterion: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/JUDGING.md">JUDGING.md</a>. Who pays and how we reach them: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/GTM.md">GTM.md</a>.</p>
+  </section>
+
   <section id="status" aria-labelledby="status-h">
     <h2 id="status-h">Honest status</h2>
     <div class="grid">
-      <div class="card"><h3><span class="pill pos">done</span></h3><p>Subnet code on bittensor 11.3.11, 20 passing tests, and the 40-round local run above over real signed HTTP.</p></div>
+      <div class="card"><h3><span class="pill pos">done</span></h3><p>Subnet code on bittensor 11.3.11, 21 passing tests, and the 40-round local run above over real signed HTTP.</p></div>
+      <div class="card"><h3><span class="pill pos">done</span></h3><p>Localnet: the subnet ran on a local subtensor chain; weights read back from chain storage match, and published round files recompute them exactly (see <a href="#proof">Proof</a>).</p></div>
       <div class="card"><h3><span class="pill pos">done</span></h3><p>The neurons connect to testnet and read the metagraph. Subnet creation, miner registration and staking are scripted in <code>scripts/testnet_up.sh</code>.</p></div>
       <div class="card"><h3><span class="pill warn">pending</span></h3><p>Testnet registration is waiting for test TAO: the faucet is disabled and test TAO is handed out on Discord. <code>btcli subnets create-cost</code> reported 1 test TAO on 15 Dec 2026. The netuid and a metagraph snapshot will be published once it is live.</p></div>
       <div class="card"><h3><span class="pill warn">roadmap</span></h3><p>v2: evidence from Solana RPC for real claimant lists, delayed labels from post-hoc rules and published farm lists, leave-one-out scoring. v3: a validator-run bot-score API for airdrops, quests and launchpads.</p></div>
@@ -245,6 +281,9 @@ btcli -n test subnets metagraph --netuid &lt;n&gt;</code></pre>
       <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/PROPOSAL.md">Subnet proposal</a></li>
       <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/TESTNET.md">Testnet deployment steps</a></li>
       <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/SUMMARY.md">Full results</a></li>
+      <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/JUDGING.md">How it meets each judging criterion</a></li>
+      <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/GTM.md">Go-to-market</a></li>
+      <li><a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/LOCALNET.md">Localnet run steps</a></li>
       <li><a href="https://hackquest.io/hackathons/2026-Bittensor-Global-Hackathon">2026 Bittensor Global Hackathon</a></li>
     </ul>
   </section>
