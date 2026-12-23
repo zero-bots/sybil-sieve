@@ -1,0 +1,83 @@
+{
+ "140903301": {
+  "wallets": 372,
+  "label_v1_pos": 18,
+  "label_v2_pos": 0,
+  "collectors": 3,
+  "collectors_kept_v2": 0,
+  "auc_graph_v1": 0.274,
+  "auc_graph_v2": 0.5,
+  "auc_baseline_v1": 0.295,
+  "auc_baseline_v2": 0.5,
+  "auc_random_v1": 0.431,
+  "auc_random_v2": 0.5,
+  "auc_hub_funded_flag_v1": 0.794,
+  "auc_hub_funded_flag_v2": 0.5,
+  "rate_v1_contract_funded": {
+   "wallets": 202,
+   "rate": 0.0
+  },
+  "rate_v1_hub_funded": {
+   "wallets": 164,
+   "rate": 0.11
+  },
+  "rate_v1_eoa_funded": {
+   "wallets": 6,
+   "rate": 0.0
+  }
+ },
+ "140912431": {
+  "wallets": 600,
+  "label_v1_pos": 23,
+  "label_v2_pos": 0,
+  "collectors": 3,
+  "collectors_kept_v2": 0,
+  "auc_graph_v1": 0.226,
+  "auc_graph_v2": 0.5,
+  "auc_baseline_v1": 0.249,
+  "auc_baseline_v2": 0.5,
+  "auc_random_v1": 0.493,
+  "auc_random_v2": 0.5,
+  "auc_hub_funded_flag_v1": 0.826,
+  "auc_hub_funded_flag_v2": 0.5,
+  "rate_v1_contract_funded": {
+   "wallets": 462,
+   "rate": 0.009
+  },
+  "rate_v1_hub_funded": {
+   "wallets": 120,
+   "rate": 0.158
+  },
+  "rate_v1_eoa_funded": {
+   "wallets": 18,
+   "rate": 0.0
+  }
+ },
+ "140921561": {
+  "wallets": 364,
+  "label_v1_pos": 15,
+  "label_v2_pos": 0,
+  "collectors": 2,
+  "collectors_kept_v2": 0,
+  "auc_graph_v1": 0.209,
+  "auc_graph_v2": 0.5,
+  "auc_baseline_v1": 0.21,
+  "auc_baseline_v2": 0.5,
+  "auc_random_v1": 0.532,
+  "auc_random_v2": 0.5,
+  "auc_hub_funded_flag_v1": 0.86,
+  "auc_hub_funded_flag_v2": 0.5,
+  "rate_v1_contract_funded": {
+   "wallets": 228,
+   "rate": 0.0
+  },
+  "rate_v1_hub_funded": {
+   "wallets": 113,
+   "rate": 0.133
+  },
+  "rate_v1_eoa_funded": {
+   "wallets": 23,
+   "rate": 0.0
+  }
+ }
+}

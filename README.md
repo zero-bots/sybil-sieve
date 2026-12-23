@@ -44,7 +44,7 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
    - **First check on real BNB Chain data.** Three windows of real USDT transfers (600 wallets each, public
      RPC reads only), with a label held back until later: did the wallet sweep funds to a shared collector? Our
      heuristics scored **worse than a coin flip** (AUC 0.25-0.46) on all three, so real data is much harder than
-     the synthetic farms. Dev analysis: they flag contract batch payouts, while the label mostly marks wallets withdrawn from exchange-like hot wallets (details and a blind holdout plan in BNB.md). Only totals are published; no wallet is named. [results/bnb/BNB.md](results/bnb/BNB.md).
+     the synthetic farms. Dev analysis: they flag contract batch payouts, while the label mostly marks wallets withdrawn from exchange-like hot wallets ; a blind holdout of 3 later windows confirmed it (heuristics 0.21–0.30, "big-service funder" flag 0.79–0.86, stricter label empty), so this label does not measure farming and the next step is a better ground truth. Only totals are published; no wallet is named. [results/bnb/BNB.md](results/bnb/BNB.md).
 
 2. **The incentive math has a proof, not only a test.** Rewards are rank-decayed
    (`0.5**rank`). Any number of miners that are all worse than the leader can

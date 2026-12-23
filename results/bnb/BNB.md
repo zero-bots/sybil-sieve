@@ -71,6 +71,26 @@ are scored once by `scripts/bnb_holdout.py`, which reports per window:
 Expected if the dev explanation holds: baseline and graph stay below 0.5 on v1; the contract-funded label rate
 stays far below the hub-funded rate; the hub flag scores above 0.5. Results go below as they come out.
 
+### Holdout results (scored once, 23 Dec 2026)
+
+| Window end block | Wallets | v1 positives | graph v1 | baseline v1 | random v1 | hub flag v1 | Label rate: contract / hub / plain funder |
+|---|---|---|---|---|---|---|---|
+| 140903301 | 372 | 18 | 0.274 | 0.295 | 0.431 | 0.794 | 0% / 11.0% / 0% |
+| 140912431 | 600 | 23 | 0.226 | 0.249 | 0.493 | 0.826 | 0.9% / 15.8% / 0% |
+| 140921561 | 364 | 15 | 0.209 | 0.210 | 0.532 | 0.860 | 0% / 13.3% / 0% |
+
+- All three pre-registered expectations held: graph and baseline stay below 0.5 on v1 (0.21–0.30, lower
+  than on dev), the contract-funded label rate (0–0.9%) stays far below the hub-funded rate (11–16%), and the
+  hub flag alone scores 0.79–0.86.
+- The stricter label v2 has **no positives** in any holdout window: every "collector" (2–3 per window) either
+  has 100,000+ transactions or funded the cohort itself. So v2 AUC is undefined (the script prints 0.5 as a
+  placeholder; it is not a result). On these windows, every v1 positive is a wallet sending USDT back to a big
+  service or to its own funder, not to an independent collector.
+- Conclusion: the one-hour "sweep to a shared collector" label does not measure farming on BNB Chain USDT.
+  The low AUC says the label is wrong, not that the heuristics are anti-correlated with bots. We do not flip
+  the score's sign. A usable real-data label needs longer history (archive RPC) or outside ground truth, such
+  as a published post-airdrop sybil list. That is the next step for the BNB track.
+
 ## Privacy
 
 Only the aggregate numbers above are published. The raw pull (real addresses) and the pseudonymised challenge
