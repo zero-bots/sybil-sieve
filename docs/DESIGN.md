@@ -95,6 +95,34 @@ So any set of miners that all score below the leader earns less in total than th
 leader, however many hotkeys it runs. This is property-tested on 200 random
 populations in `test_no_farm_of_weaker_miners_outearns_the_leader`.
 
+### 4b. Payout by contribution (`sybil_sieve/contribution.py`)
+
+Since 26 Dec 2026 the validator no longer pays by rank. `sharp_i` and `reward_i` above are kept only so that older
+round files can be replayed (`payout` = `record` or `even`). Skill, history and copy detection work as before.
+
+```
+v(S)      = skill of one combined answer: logistic regression on the log-odds of the miners in S,
+            fitted on earlier labelled batches and tested on this one
+admitted  = walk by skill history, best first; miner i joins if v(S + i) - v(S) averages > 0.004 over
+            its recent batches and is at least 4 standard errors above 0 (6 batches minimum)
+reward_i  = Shapley share of v(admitted) * min(1, own skill / own skill after recalibration)
+```
+
+A clone is made from its source's answer, so it can't hold information about the labels that the source lacks. Noise
+does not change that. Together the miners are paid at most v(admitted), whatever the number of hotkeys.
+In 6 x 40 simulated rounds, farms of 3 to 19 clones that earned up to 1.6x one hotkey's share under rank decay changed their
+operator's share by at most +0.02 in any run ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The Shapley split is
+also used by aml-subnet, another entry in this hackathon; this implementation is our own.
+
+What it costs:
+
+- **Close to winner-takes-all when one model covers the others.** In the general-model simulation `graph` takes the
+  whole reward and `baseline` gets 0, because it adds nothing. Different specialists do share (0.37 / 0.58 / 0.05).
+- **Order matters for overlapping models.** If two models mostly overlap, the one with the better history gets most.
+- **Nothing is paid for about the first 4 rounds**, and a new miner needs 6 labelled batches before it can earn.
+- An operator with several really different models is paid for each. That is intended.
+- A new leader copied from its very first round still has no history to protect it (scenario D in JUDGING.md).
+
 ## 5. Attacks and defences
 
 | # | Attack | Defence | Evidence |
@@ -120,12 +148,14 @@ the subnet relies on three things:
 2. The per-UID registration burn and the 256-slot cap.
 3. The unique-catch bonus, which pays diverse models over correlated ones.
 
-Leave-one-out (marginal-contribution) scoring was tested as a fix and rejected: it did not cut the
+(These three points describe the earlier rank-decay payout. Contribution payout, section 4b, now covers this case.)
+
+Leave-one-out scoring on a plain average was tested as a fix and rejected: it did not cut the
 noisy-farm ratio and pushed an honest weak model to 0 (`results/LOO.md`).
 
 ## 6. Roadmap from testnet to production
 
 1. **v1 (this repo)**: synthetic plus delayed labels, signed HTTP, `SetWeights` on testnet.
 2. **v2 real data**: the evidence pack is pulled from BNB Chain RPC (first check on 3 real windows: `results/bnb/BNB.md`). Delayed labels come from deterministic post-hoc rules: sweep-to-collector, same-slot sandwich patterns, and confirmed farm lists published after airdrops. Planted farms are executed on a testnet so their footprints look like real transactions.
-3. **v2 scoring**: a better answer to noisy clone farms (leave-one-out was tested and rejected; open).
+3. **v2 scoring**: noisy clone farms: contribution payout, section 4b.
 4. **v3 product**: a validator-run "bot score API" for airdrops, quest platforms and launchpads. Paid queries flow back to the subnet. Customers can opt-in verified humans (with consent) as a third label source.

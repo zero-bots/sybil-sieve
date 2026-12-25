@@ -20,7 +20,11 @@ Every number in this file comes from a file in `results/` or from a command list
 - **Clone farms can't beat the leader.** Rewards decay by rank (`0.5**rank`). Any number of miners that are
   all worse than the leader can never out-earn it together. This is property-tested on 200 random populations
   (`tests/test_reward.py`). In the 40-round local run (rerun 23 Dec 2026 with the shipped payout rule), the baseline and 2 exact copies were detected in 40/40 rounds and shared 0.233, while the best honest model earned 0.717 ([SUMMARY](../results/SUMMARY.md)).
-- **Known weaknesses, stated openly.** Copies with added noise (sd ≥ 0.1) slip past copy detection. Such a farm
+- **Update, 26 Dec 2026: noisy clones no longer pay.** The validator now pays each miner for what it adds to a
+  combined answer ([DESIGN.md](DESIGN.md) 4b). Farms of 3 to 19 clones changed their operator's share of emission by at
+  most +0.02 in any of 6 simulated runs ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The price is that one model that
+  covers all others takes nearly everything. The local run in SUMMARY.md and the points below used the earlier rule.
+- **Known weaknesses of the earlier rule, stated openly.** Copies with added noise (sd ≥ 0.1) slip past copy detection. Such a farm
   earned 1.79× what the copied miner earns alone, though still less than the leader.
   - We tested leave-one-out ensemble scoring as a fix (`sim/loo.py`, [LOO.md](../results/LOO.md), same seeds).
     **It does not fix this.** The farm still earns 1.8–5.8× the copied miner alone at every strength tried, and
@@ -92,8 +96,9 @@ per-query score. Details in [GTM.md](GTM.md).
 ## What is not done yet (by the final, 19 Jan 2027)
 
 - A testnet NetUID: the subnet is scripted (`scripts/testnet_up.sh`) and waiting for test TAO.
-- A fix for noisy clones (leave-one-out did not work, see above). Leader copying is fixed except scenario D.
-- A real BNB Chain data track, with labels from what wallets did later. Named wallets are never called bots.
+- Leader copying is fixed except scenario D.
+- Real data: on Hop's published sybil list (30,000 Arbitrum wallets) the shipped graph miner reaches a mean AUC of
+  0.798 ([HOP.md](../results/hop/HOP.md)). A BNB Chain track is still open, with labels from what wallets did later. Named wallets are never called bots.
 
 ## Prior work, disclosed
 

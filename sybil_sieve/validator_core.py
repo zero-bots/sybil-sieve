@@ -9,15 +9,19 @@ import numpy as np
 
 from . import reward
 from .challenge import PLANTED, Challenge, LabelBook
+from .contribution import Contribution
 from .protocol import to_vector
 
 ALPHA = 0.1
 
 
 class ValidatorCore:
-    def __init__(self, alpha: float = ALPHA, payout: str = "record"):
+    def __init__(self, alpha: float = ALPHA, payout: str = "contribution"):
         self.alpha = alpha
-        self.payout = payout  # "record": copy-group reward to the best history; "even": split (pre-23 Dec 2026 rounds)
+        # "contribution": paid for what a miner adds (see contribution.py). Older round files replay with
+        # "record" (rank decay, copy group paid to its best history) or "even" (copy group splits evenly).
+        self.payout = payout
+        self.contribution = Contribution()
         self.scores: dict[str, float] = {}      # keyed by hotkey: a uid re-registered by someone else starts at 0
         self.book = LabelBook()
         self.history: dict[str, float] = {}     # skill EMA from rounds where the miner was NOT in a copy group
@@ -38,21 +42,27 @@ class ValidatorCore:
                 prev = self.history.get(hk)
                 self.history[hk] = float(out["skill"][i]) if prev is None else self.alpha * float(out["skill"][i]) + (1 - self.alpha) * prev
 
+    def _score(self, hotkeys, preds, valid, idx, y, reg_blocks) -> dict:
+        priority = self._priority(hotkeys, reg_blocks)
+        out = reward.score_batch(preds, valid, idx, y, priority)
+        if self.payout == "contribution":
+            out["reward"] = self.contribution.score(hotkeys, preds[:, idx], valid, y, out["skill"], priority)
+        return out
+
     def step(self, ch: Challenge, hotkeys: list[str], answers: list[dict | None], reg_blocks: list[int] | None = None) -> dict:
         vecs = [to_vector(ch.addresses, a) for a in answers]
         valid = np.array([v is not None for v in vecs], dtype=bool)  # dtype: an empty round must stay boolean
         preds = np.vstack([v if v is not None else np.full(len(ch.addresses), 0.5) for v in vecs]) \
             if vecs else np.zeros((0, len(ch.addresses)))
         idx = np.where(ch.status == PLANTED)[0]
-        now = reward.score_batch(preds, valid, idx, ch.labels[idx], self._priority(hotkeys, reg_blocks))
+        now = self._score(hotkeys, preds, valid, idx, ch.labels[idx], reg_blocks)
         self._remember(hotkeys, now, valid)
         # copy detection uses every wallet, including filler the miner can't tell apart
         self._apply(hotkeys, now["reward"])
         self.book.hold(ch, preds, valid, hotkeys, reg_blocks)
         matured = []
         for p in self.book.mature(ch.round):
-            out = reward.score_batch(p["preds"], p["valid"], np.arange(len(p["y"])), p["y"],
-                                     self._priority(p["hotkeys"], p.get("reg_blocks")))
+            out = self._score(p["hotkeys"], p["preds"], p["valid"], np.arange(len(p["y"])), p["y"], p.get("reg_blocks"))
             self._apply(p["hotkeys"], out["reward"])
             matured.append(out)
         return dict(valid=valid, now=now, matured=matured, preds=preds)
@@ -61,9 +71,11 @@ class ValidatorCore:
         return reward.to_weights(np.array([self.scores.get(hk, 0.0) for hk in hotkeys]))
 
     def save(self, path: Path):
-        path.write_text(json.dumps({"scores": self.scores, "history": self.history}))
+        path.write_text(json.dumps({"scores": self.scores, "history": self.history,
+                                    "contribution": self.contribution.dump()}))
 
     def load(self, path: Path):
         if path.exists():
             d = json.loads(path.read_text())
             self.scores, self.history = d.get("scores", {}), d.get("history", {})
+            self.contribution.restore(d.get("contribution", {}))

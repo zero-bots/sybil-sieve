@@ -151,3 +151,63 @@ def test_history_is_frozen_while_in_a_copy_group():
     core.history = {"a": 0.5}
     core._remember(["a", "b"], dict(copy_groups=[[0, 1]], skill=np.array([0.9, 0.9])), np.array([True, True]))
     assert core.history == {"a": 0.5}
+
+
+def _contribution_world(rounds=30, n=70):
+    """A strong model, a different weaker one, and labels, for `rounds` batches."""
+    rng = np.random.default_rng(5)
+    for _ in range(rounds):
+        y = (rng.random(n) < 0.5).astype(float)
+        a = np.clip(0.5 + (y - 0.5) * 0.5 + rng.normal(0, 0.25, n), 0.02, 0.98)
+        b = np.clip(0.5 + (y - 0.5) * 0.4 + rng.normal(0, 0.25, n), 0.02, 0.98)
+        yield y, a, b
+
+
+def _run_contribution(rows, rounds=30, history=None):
+    from sybil_sieve.validator_core import ValidatorCore
+    rng, core, total = np.random.default_rng(6), ValidatorCore(), None
+    core.history = dict(history or {})
+    for y, a, b in _contribution_world(rounds):
+        P = np.vstack([f(a, b, rng) for _, f in rows])
+        hks, ok = [h for h, _ in rows], np.ones(len(rows), bool)
+        out = core._score(hks, P, ok, np.arange(len(y)), y, list(range(len(rows))))
+        core._remember(hks, out, ok)
+        total = out["reward"] if total is None else total + out["reward"]
+        assert out["reward"].sum() <= 1 + 1e-9 and (out["reward"] >= 0).all()
+    return dict(zip(hks, total)), core
+
+
+def _noisy(sd):
+    return lambda a, b, rng: np.clip(a + rng.normal(0, sd, len(a)), 0, 1)
+
+
+def test_contribution_pays_different_models_but_not_noisy_clones():
+    honest = [("a", lambda a, b, r: a), ("b", lambda a, b, r: b)]
+    alone, _ = _run_contribution(honest)
+    assert alone["a"] > 0 and alone["b"] > 0
+    farm, _ = _run_contribution(honest + [(f"c{k}", _noisy(0.15)) for k in range(6)])
+    # whoever runs "a" gains nothing by adding six noisy clones of it
+    assert farm["a"] + sum(farm[f"c{k}"] for k in range(6)) < 1.02 * alone["a"]
+    assert farm["b"] == pytest.approx(alone["b"], rel=0.05)
+
+
+def test_contribution_keeps_paying_a_leader_copied_by_an_older_hotkey():
+    got, _ = _run_contribution([("old", _noisy(0.1)), ("leader", lambda a, b, r: a)], history={"leader": 0.6, "old": 0.1})
+    assert got["leader"] > 0 and got["old"] < 0.05 * got["leader"]
+
+
+def test_contribution_ignores_uninformed_answers():
+    got, _ = _run_contribution([("a", lambda a, b, r: a), ("const", lambda a, b, r: np.full(len(a), 0.5)),
+                                ("rand", lambda a, b, r: r.random(len(a)))])
+    assert got["const"] == 0 and got["rand"] < 0.02 * got["a"]
+
+
+def test_validator_state_survives_a_restart(tmp_path):
+    from sybil_sieve.validator_core import ValidatorCore
+    _, core = _run_contribution([("a", lambda a, b, r: a), ("b", lambda a, b, r: b)], rounds=12)
+    core.save(tmp_path / "s.json")
+    back = ValidatorCore()
+    back.load(tmp_path / "s.json")
+    y, a, b = next(iter(_contribution_world(1)))
+    args = (["a", "b"], np.vstack([a, b]), np.ones(2, bool), np.arange(len(y)), y, [0, 1])
+    assert core._score(*args)["reward"].tolist() == back._score(*args)["reward"].tolist()
