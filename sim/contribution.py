@@ -21,7 +21,7 @@ from sybil_sieve import baseline  # noqa: E402
 from sybil_sieve.challenge import build_challenge  # noqa: E402
 from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
 
-ROUNDS, LAST, SECRETS = 40, 20, ("attack", "s1", "s2", "s3", "s4", "s5")
+ROUNDS, LAST, SECRETS = 40, 20, ("attack", "s1", "s2", "s3", "s4", "s5", *(f"fresh{i}" for i in range(6)))
 MODELS = {"graph": dict(two_hop=True), "baseline": {}, "slot": dict(only="SAME_SLOT"),
           "fund": dict(only="FUNDING_TREE", two_hop=True), "script": dict(only="SAME_SCRIPT")}
 
@@ -161,6 +161,9 @@ def main():
             md.append(f"| {name} | {m} | {avg[f'record|{name}'][i]:.3f} | {avg[f'contribution|{name}'][i]:.3f} |")
     (ROOT / "results" / "CONTRIBUTION.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
+    gains = [r[f"contribution|{n}"][1] - r[f"contribution|{n}"][0] for r in runs for n in FARMS]
+    print("largest gain in one run", max(gains), "largest mean gain",
+          max(avg[f"contribution|{n}"][1] - avg[f"contribution|{n}"][0] for n in FARMS))
 
 
 if __name__ == "__main__":

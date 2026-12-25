@@ -86,11 +86,14 @@ def charts(run, sweep, attack):
               ("baseline + 2 clones (sum)", W[:, [idx["baseline"], idx["copy_1"], idx["copy_2"]]].sum(1), ORANGE),
               ("7 adversarial miners (sum)", W[:, [idx[n] for n in names if n not in honest]].sum(1), GRAY)]
     fig, ax = plt.subplots(figsize=(7, 4))
+    last = None
     for label, y, c in series:
         ax.plot(range(len(y)), y, color=c, lw=2)
-        ax.text(len(y) - 0.5, y[-1], " " + label, color=INK, va="center", fontsize=9)
+        at = y[-1] if last is None or abs(last - y[-1]) > 0.06 else last + 0.06   # keep end labels apart
+        ax.text(len(y) - 0.5, at, " " + label, color=INK, va="center", fontsize=9)
+        last = at
     ax.axvline(3, color="#cccccc", lw=1, ls="--")
-    ax.text(3.2, ax.get_ylim()[1] * 0.95, "delayed labels start maturing", color=INK2, fontsize=8)
+    ax.text(11, 0.62, "delayed labels start maturing", color=INK2, fontsize=8)
     ax.set_xlabel("round"); ax.set_ylabel("weight share")
     ax.set_xlim(0, len(y) * 1.45)
     ax.set_title("Who earns emission, round by round (real signed-HTTP run)", color=INK, fontsize=10, loc="left")

@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="assets/logo-512.png">
 <meta property="og:title" content="Sybil Sieve · a Bittensor subnet that finds bot wallets">
 <meta property="og:description" content="Miners return P(bot) per wallet; validators score them against planted farms and delayed labels. 2026 Bittensor Global Hackathon entry.">
-<meta property="og:image" content="https://raw.githubusercontent.com/zero-bots/sybil-sieve/main/results/final_weights.png">
+<meta property="og:image" content="https://sieve.zerobots.network/charts/share-contribution.png">
 <link rel="preload" href="fonts/space-grotesk-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <script>
   // set theme before paint: saved choice, else the OS preference
@@ -45,7 +45,7 @@
       <span>Sybil Sieve<small>by ZeroBots</small></span>
     </a>
     <nav class="links" aria-label="Sections">
-      <a href="#how">How it works</a><a href="#incentive">Incentives</a><a href="#results">Results</a><a href="#explorer">Explorer</a><a href="#bnb">BNB data</a><a href="#attacks">Attacks</a><a href="#proof">Proof</a><a href="#mine">Mine</a><a href="#status">Status</a><a href="#run">Run it</a>
+      <a href="#how">How it works</a><a href="#incentive">Incentives</a><a href="#results">Results</a><a href="#explorer">Explorer</a><a href="#real">Real wallets</a><a href="#attacks">Attacks</a><a href="#proof">Proof</a><a href="#mine">Mine</a><a href="#status">Status</a><a href="#run">Run it</a>
     </nav>
     <button class="toggle" id="theme" type="button" aria-label="Switch colour theme">Light theme</button>
   </header>
@@ -53,7 +53,7 @@
   <div class="hero">
     <p class="eyebrow">2026 Bittensor Global Hackathon · HackQuest</p>
     <h1>Bot wallets farm every airdrop. <span>A subnet that keeps catching them.</span></h1>
-    <p class="lead">Airdrops, quests and launchpads pay per wallet, and farms answer with hundreds of scripted wallets each. Sybil Sieve turns sybil detection into an open Bittensor competition: miners return <b>P(bot)</b> and a reason code for every wallet, and validators grade them against ground truth the miners cannot see. Accurate, calibrated models earn emission. Uninformed answers and clone farms earn nothing, or less than the leader.</p>
+    <p class="lead">Airdrops, quests and launchpads pay per wallet, and farms answer with hundreds of scripted wallets each. Sybil Sieve turns sybil detection into an open Bittensor competition: miners return <b>P(bot)</b> and a reason code for every wallet, and validators grade them against ground truth the miners cannot see. Accurate, calibrated models earn emission. Uninformed answers earn nothing, and running clones barely changes a miner's share.</p>
     <div class="btns">
       <a class="btn primary" href="https://github.com/zero-bots/sybil-sieve">Source on GitHub</a>
       <a class="btn" href="#results">Local-run results</a>
@@ -63,10 +63,10 @@
 
   <section id="facts" aria-label="Key facts">
     <div class="grid">
-      <div class="card stat"><div class="v ok">0.717</div><div class="k">weight earned by the best honest model (graph) after 40 rounds</div></div>
-      <div class="card stat"><div class="v ok">40 / 40</div><div class="k">rounds in which the baseline and its 2 exact clones were detected as copies</div></div>
-      <div class="card stat"><div class="v bad">0.0495</div><div class="k">combined weight of all 7 adversarial miners</div></div>
-      <div class="card stat"><div class="v">26 / 26 tests</div><div class="k"><code>pytest</code> on 23 Dec 2026: scoring, copy-group payout, challenges, protocol, signed transport, BNB labeller</div></div>
+      <div class="card stat"><div class="v ok">0.798</div><div class="k">mean AUC on 30,000 real wallets against Hop's published sybil list (0.5 is a coin flip)</div></div>
+      <div class="card stat"><div class="v ok">+0.006</div><div class="k">emission share a specialist gains on average by adding 19 noisy clones, in simulation (0.24 under our old payout)</div></div>
+      <div class="card stat"><div class="v">0</div><div class="k">combined weight of the baseline, its 2 clones and 7 weak or adversarial miners after 40 rounds</div></div>
+      <div class="card stat"><div class="v">31 / 31 tests</div><div class="k"><code>pytest</code> on 26 Dec 2026: scoring, contribution payout, challenges, protocol, signed transport, BNB labeller</div></div>
     </div>
   </section>
 
@@ -75,7 +75,7 @@
     <p class="sub">Built on <b>bittensor 11.3.11</b>. v11 removed Axon, Dendrite and Synapse, so the subnet has its own pydantic protocol, signs every request with <code>bittensor.http_auth</code> (btauth/1, receiver-bound, replay-protected) and uses the <code>ServeAxon</code> and <code>SetWeights</code> intents.</p>
     <div class="two">
       <div class="card">
-        <svg class="chart diagram" viewBox="0 0 360 600" role="img" aria-label="Flow: the validator builds a challenge from a secret seed and the block, sends a signed POST /label with the evidence pack to every miner, miners return P(bot) and a reason code per wallet, the validator scores skill, applies rank decay and copy detection, keeps an EMA per hotkey, and every 5 rounds sets weights; Yuma consensus turns weights into emission.">
+        <svg class="chart diagram" viewBox="0 0 360 600" role="img" aria-label="Flow: the validator builds a challenge from a secret seed and the block, sends a signed POST /label with the evidence pack to every miner, miners return P(bot) and a reason code per wallet, the validator scores skill, pays each miner for what it adds to the combined answer, keeps an EMA per hotkey, and every 5 rounds sets weights; Yuma consensus turns weights into emission.">
           <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="var(--mute)"/></marker></defs>
           <rect class="box hl" x="2" y="2" width="356" height="92" rx="12"/>
           <text x="180" y="30" text-anchor="middle" style="font-weight:700">Validator builds a challenge</text>
@@ -94,8 +94,8 @@
           <rect class="box" x="2" y="260" width="356" height="132" rx="12"/>
           <text x="180" y="288" text-anchor="middle" style="font-weight:700">Validator scores</text>
           <text class="m" x="180" y="312" text-anchor="middle">skill = 0.6·(2·AUC−1) + 0.4·(1−LogLoss/ln2)</text>
-          <text class="m" x="180" y="334" text-anchor="middle">+15% unique-catch bonus</text>
-          <text class="m" x="180" y="356" text-anchor="middle">rank decay 0.5^rank · a copy group is paid once</text>
+          <text class="m" x="180" y="334" text-anchor="middle">combined answer of all paid miners</text>
+          <text class="m" x="180" y="356" text-anchor="middle">each is paid for what it adds to it</text>
           <text class="m" x="180" y="378" text-anchor="middle">EMA per hotkey</text>
           <path class="arrow" d="M180,392 L180,424" marker-end="url(#ah)"/>
           <text class="m" x="190" y="413">every 5 rounds</text>
@@ -132,16 +132,16 @@
 
   <section id="incentive" aria-labelledby="inc-h">
     <h2 id="inc-h">Incentive and anti-gaming</h2>
-    <p class="sub">Uninformed answers score exactly 0. Rewards are rank-decayed (<code>0.5^rank</code>), and since the sum of <code>0.5^r</code> for r ≥ 1 is below 1, any number of miners that are all worse than the leader can never out-earn the leader together. That bound is property-tested on 200 random populations.</p>
+    <p class="sub">Uninformed answers score exactly 0. For everyone else the validator builds one combined answer from the miners' answers, fitted on earlier batches and tested on the new one, and pays each miner for what it adds (a Shapley share). A clone knows nothing its source does not, so it adds nothing, with or without noise.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Attack</th><th>Defence</th></tr></thead>
       <tbody>
         <tr><td>Answer 0.5, random, all-bot or inverted</td><td>skill is defined to be 0 for all four</td></tr>
         <tr><td>Memorise answers across rounds</td><td>fresh addresses every round from a validator-private seed</td></tr>
         <tr><td>Answer only the wallets that are scored</td><td>hidden planted / delayed / filler mix; missing any wallet voids the whole answer</td></tr>
-        <tr><td>Run the public baseline on many hotkeys</td><td>exact and near-exact clones are paid once, to the member with the best own history</td></tr>
-        <tr><td>Copy the leader to take part of its reward</td><td>a copy group pays only the member with the best skill history from before it was copying or being copied</td></tr>
-        <tr><td>Clones with added noise</td><td>noise up to 0.05 sd is still caught (20/20 rounds); above that, noise costs skill and rank decay keeps the farm below the leader</td></tr>
+        <tr><td>Run the public baseline on many hotkeys</td><td>a clone adds nothing to the combined answer, so it is not paid</td></tr>
+        <tr><td>Copy the leader to take part of its reward</td><td>miners join the combined answer in order of proven skill, and a newcomer has to prove itself first</td></tr>
+        <tr><td>Clones with added noise</td><td>noise holds no information about the labels, so it does not count as a contribution</td></tr>
         <tr><td>Copy another miner's live answers</td><td>answers travel privately, validator to miner, over signed HTTP</td></tr>
         <tr><td>Spoof a validator</td><td>btauth signatures bound to the receiver, replay store, validator-permit policy</td></tr>
         <tr><td>Slow or no answer</td><td>timeout means reward 0 that round</td></tr>
@@ -149,30 +149,30 @@
         <tr><td>Weight-copying validators</td><td>Yuma consensus clipping and commit-reveal through <code>SetWeights</code></td></tr>
       </tbody>
     </table></div>
-    <p class="note" style="margin-top:10px"><b>Known limit:</b> clones with heavy noise (sd ≥ 0.1) look like a different, slightly worse model. They still earn less than the leader. We tested leave-one-out scoring as a fix; it did not help and hurt honest weak models, so it is not shipped (see <a href="#attacks">Attack lab</a>). Full math: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/DESIGN.md">DESIGN.md</a>.</p>
+    <p class="note" style="margin-top:10px"><b>Known limit:</b> when one model covers all the others, it takes nearly everything. And a brand-new leader that is copied from its very first round has no history to protect it (see <a href="#attacks">Attack lab</a>). Full math: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/DESIGN.md">DESIGN.md</a>.</p>
   </section>
 
   <section id="results" aria-labelledby="res-h">
     <h2 id="res-h">Results from a real local run</h2>
-    <p class="sub">One validator and 11 miners exchanged real hotkey-signed HTTP for 40 rounds, through the same <code>ValidatorCore</code> the testnet validator runs: 6,400 wallet labels requested, 53,637 transactions shipped, 280.8 s wall time. An unregistered caller was refused by the miner. The wallets are synthetic (generated farms and humans); the network, signing and scoring are real. Numbers from <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/SUMMARY.md">results/SUMMARY.md</a>, rerun on 23 Dec 2026 with the shipped payout rule (a copy group pays its member with the best own history). The earlier run with the even split is kept as <a href="https://github.com/zero-bots/sybil-sieve/tree/main/results/even-split-old-rule">even split (old rule)</a>.</p>
+    <p class="sub">One validator and 11 miners exchanged real hotkey-signed HTTP for 40 rounds, through the same <code>ValidatorCore</code> the testnet validator runs: 6,400 wallet labels requested, 53,637 transactions shipped, 281.1 s wall time. An unregistered caller was refused by the miner. The wallets are synthetic (generated farms and humans); the network, signing and scoring are real. Numbers from <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/SUMMARY.md">results/SUMMARY.md</a>, rerun on 26 Dec 2026 with the contribution payout. Under the earlier rank decay, graph earned 0.717; that run is kept as <a href="https://github.com/zero-bots/sybil-sieve/tree/main/results/rank-decay-old-rule">rank decay (old rule)</a>.</p>
 
     <div class="two">
       <div class="card">
         <h3>Final weights</h3>
         <div class="bars" id="bars">
-          <div class="bar"><span>graph</span><div class="track"><div class="fill" style="width:71.74%"></div></div><span class="w">0.7174</span></div>
-          <div class="bar"><span>baseline</span><div class="track"><div class="fill copy" style="width:7.77%"></div></div><span class="w">0.0777</span></div>
-          <div class="bar"><span>copy_1</span><div class="track"><div class="fill copy" style="width:7.77%"></div></div><span class="w">0.0777</span></div>
-          <div class="bar"><span>copy_2</span><div class="track"><div class="fill copy" style="width:7.77%"></div></div><span class="w">0.0777</span></div>
-          <div class="bar"><span>noisy</span><div class="track"><div class="fill adv" style="width:3.31%"></div></div><span class="w">0.0331</span></div>
-          <div class="bar"><span>slot_only</span><div class="track"><div class="fill adv" style="width:1.61%"></div></div><span class="w">0.0161</span></div>
-          <div class="bar"><span>random</span><div class="track"><div class="fill adv" style="width:.02%"></div></div><span class="w">0.0002</span></div>
+          <div class="bar"><span>graph</span><div class="track"><div class="fill" style="width:100%"></div></div><span class="w">1.0000</span></div>
+          <div class="bar"><span>baseline</span><div class="track"></div><span class="w">0</span></div>
+          <div class="bar"><span>copy_1</span><div class="track"></div><span class="w">0</span></div>
+          <div class="bar"><span>copy_2</span><div class="track"></div><span class="w">0</span></div>
+          <div class="bar"><span>noisy</span><div class="track"></div><span class="w">0</span></div>
+          <div class="bar"><span>slot_only</span><div class="track"></div><span class="w">0</span></div>
+          <div class="bar"><span>random</span><div class="track"></div><span class="w">0</span></div>
           <div class="bar"><span>constant</span><div class="track"></div><span class="w">0</span></div>
           <div class="bar"><span>always_bot</span><div class="track"></div><span class="w">0</span></div>
           <div class="bar"><span>inverted</span><div class="track"></div><span class="w">0</span></div>
           <div class="bar"><span>slowpoke</span><div class="track"></div><span class="w">0</span></div>
         </div>
-        <p class="legend note" style="margin-top:12px"><span class="pill pos">honest model</span> <span class="pill warn">baseline + clones</span> <span class="pill neg">adversarial</span></p>
+<p class="note" style="margin-top:12px">Close to winner-takes-all, because graph covers everything the other models know. Miners with really different signals share: three specialists earn 0.38, 0.57 and 0.05 in <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/CONTRIBUTION.md">simulation</a>.</p>
       </div>
       <div class="tablewrap"><table>
         <thead><tr><th>Miner</th><th class="num">Mean skill (planted)</th><th class="num">Answered</th></tr></thead>
@@ -181,9 +181,9 @@
           <tr><td>baseline</td><td class="num">0.861</td><td class="num">40/40</td></tr>
           <tr><td>copy_1</td><td class="num">0.861</td><td class="num">40/40</td></tr>
           <tr><td>copy_2</td><td class="num">0.861</td><td class="num">40/40</td></tr>
-          <tr><td>noisy</td><td class="num">0.723</td><td class="num">40/40</td></tr>
+          <tr><td>noisy</td><td class="num">0.739</td><td class="num">40/40</td></tr>
           <tr><td>slot_only</td><td class="num">0.596</td><td class="num">40/40</td></tr>
-          <tr><td>random</td><td class="num">0.031</td><td class="num">40/40</td></tr>
+          <tr><td>random</td><td class="num">0.046</td><td class="num">40/40</td></tr>
           <tr><td>constant</td><td class="num">0.000</td><td class="num">40/40</td></tr>
           <tr><td>always_bot</td><td class="num">0.000</td><td class="num">40/40</td></tr>
           <tr><td>inverted</td><td class="num">0.000</td><td class="num">40/40</td></tr>
@@ -194,10 +194,10 @@
 
     <h3>Charts generated by <code>sim/report.py</code></h3>
     <div class="two">
-      <figure class="shot light"><img src="charts/weights_over_rounds.png" width="1050" height="600" loading="lazy" alt="Line chart of weight share per round over 40 rounds: the graph miner stays between about 0.65 and 0.72, baseline plus 2 clones between about 0.23 and 0.30, and the 7 adversarial miners together around 0.05."><figcaption>Who earns emission, round by round.</figcaption></figure>
-      <figure class="shot light"><img src="charts/final_weights.png" width="1050" height="630" loading="lazy" alt="Bar chart of final weights per miner after 40 rounds, matching the table: graph 0.717, baseline and two clones 0.078 each, adversarial miners near or at zero."><figcaption>Final weights after 40 rounds.</figcaption></figure>
+      <figure class="shot light"><img src="charts/weights_over_rounds.png" width="1050" height="600" loading="lazy" alt="Line chart of weight share per round over 40 rounds: nothing is paid for the first 4 rounds, then the graph miner climbs to 1.0 while the baseline, its clones and the adversarial miners fall to 0."><figcaption>Who earns emission, round by round.</figcaption></figure>
+      <figure class="shot light"><img src="charts/final_weights.png" width="1050" height="630" loading="lazy" alt="Bar chart of final weights per miner after 40 rounds, matching the table: graph 1.0, every other miner 0."><figcaption>Final weights after 40 rounds.</figcaption></figure>
       <figure class="shot light"><img src="charts/skill_vs_difficulty.png" width="1050" height="600" loading="lazy" alt="Skill versus farm difficulty from 0 to 1: graph miner falls from 0.950 to 0.902, baseline from 0.948 to 0.623, slot_only from 0.728 to 0.494, random stays near 0."><figcaption>Harder farms separate better models: at difficulty 1.0, graph 0.902 vs baseline 0.623.</figcaption></figure>
-      <figure class="shot light"><img src="charts/clone_attack.png" width="1050" height="600" loading="lazy" alt="Clone attack: a farm of the baseline plus 3 noisy clones. Up to 0.05 noise the clones are flagged in 20 of 20 rounds; with more noise they escape detection but the farm reward stays below the graph miner's reward."><figcaption>Clone farm vs leader: the farm never out-earns the best model.</figcaption></figure>
+      <figure class="shot light"><img src="charts/clone_attack.png" width="1050" height="600" loading="lazy" alt="Bar chart: emission share an operator gains by adding clones. Under the old rank decay the farms gain about 0.15 to 0.27; under the contribution payout they gain 0.006 or less."><figcaption>What an operator gains by adding clones, old payout and new.</figcaption></figure>
     </div>
 
     <h3>Graph miner: share of wallets flagged as bot (10 challenges)</h3>
@@ -225,8 +225,29 @@
     </div>
   </section>
 
+  <section id="real" aria-labelledby="real-h">
+    <h2 id="real-h">Real wallets: Hop's published sybil list</h2>
+    <p class="sub">In 2022 Hop removed wallets it judged to be sybils from its airdrop and published the list. We took 30,000 wallets from that airdrop with activity on Arbitrum, 26.1% of them on the list, and ran our miners exactly as shipped. Nothing was tuned on this data, and all 60 batches of 500 wallets are counted.</p>
+    <div class="tablewrap"><table>
+      <thead><tr><th>Miner</th><th class="num">Mean AUC</th><th class="num">Batches above 0.5</th><th class="num">Flagged, on the list</th><th class="num">Flagged, kept airdrop</th></tr></thead>
+      <tbody>
+        <tr class="hi"><td>graph</td><td class="num">0.798</td><td class="num">59 / 60</td><td class="num">74.9%</td><td class="num">20.3%</td></tr>
+        <tr><td>baseline</td><td class="num">0.705</td><td class="num">59 / 60</td><td class="num">37.9%</td><td class="num">5.9%</td></tr>
+        <tr><td>same script only</td><td class="num">0.669</td><td class="num">59 / 60</td><td class="num">30.4%</td><td class="num">5.2%</td></tr>
+        <tr><td>funding only</td><td class="num">0.556</td><td class="num">46 / 60</td><td class="num">6.2%</td><td class="num">0.4%</td></tr>
+        <tr><td>same slot only</td><td class="num">0.543</td><td class="num">44 / 60</td><td class="num">0.8%</td><td class="num">0.0%</td></tr>
+      </tbody>
+    </table></div>
+    <ul class="list" style="margin-top:16px">
+      <li><b>The better synthetic model is also the better real one.</b> Skill on planted farms carries over to real wallets.</li>
+      <li><b>It can rank wallets for review, not exclude them.</b> It also flags one in five wallets that kept their airdrop. Some may be farms Hop missed, but we can't tell.</li>
+      <li>Hop's list is a set of decisions, not proof, and it covers one airdrop. Simply counting transactions reaches 0.670, so part of the signal is that farm wallets do little.</li>
+      <li>Only totals are published; no wallet is named. Method and limits: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/hop/HOP.md">results/hop/HOP.md</a>.</li>
+    </ul>
+  </section>
+
   <section id="bnb" aria-labelledby="bnb-h">
-    <h2 id="bnb-h">First check on real BNB Chain data</h2>
+    <h2 id="bnb-h">An earlier check that failed: BNB Chain</h2>
     <p class="sub">Three windows of real USDT transfers on BNB Smart Chain, read on 23 Dec 2026 through a free public RPC (reads only). Each window: 600 wallets that received from a one-to-many sender, every transfer touching them, and a label held back until later: did the wallet then send to one account that also collects from at least 5 other wallets in the group? That pattern is how farms sweep. The label is about later behaviour, not about who owns a wallet.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Window end block</th><th class="num">Evidence txs</th><th class="num">Labelled 1 / 600</th><th class="num">AUC graph</th><th class="num">AUC baseline</th><th class="num">AUC random</th></tr></thead>
@@ -239,8 +260,8 @@
     <ul class="list" style="margin-top:16px">
       <li><b>Our heuristics did worse than a coin flip (AUC 0.5) on all three windows.</b> Wallets they call farm-like were less likely to sweep later.</li>
       <li><b>Why, from a closer look at development windows:</b> the heuristics flag wallets paid through batch contracts (one funder, equal amounts, same block), and those almost never sweep within the hour (0–4%). The label instead mostly marks wallets withdrawn from large exchange-like hot wallets (12–22%), and some of its “collectors” are such services themselves. So the label partly measures money going back to big services. Our first guess (exchange withdrawals look farm-like) was wrong. A blind holdout of later windows checked this (next line).</li>
-      <li><b>Blind holdout (3 later windows, scored once):</b> all three predictions held. The heuristics scored 0.21–0.30 against the label, the “came from a big service” flag alone scored 0.79–0.86, and with big services and own funders removed no wallet was left marked. So this one-hour label does not measure farming on BNB Chain, and we do not flip the score to make it look good. Next: a longer-history or outside ground-truth label.</li>
-      <li>So real data is far harder than the synthetic farms, and the baseline that wins the local run would earn nothing here. That is the room miners compete for.</li>
+      <li><b>Blind holdout (3 later windows, scored once):</b> all three predictions held. The heuristics scored 0.21–0.30 against the label, the “came from a big service” flag alone scored 0.79–0.86, and with big services and own funders removed no wallet was left marked. So this one-hour label does not measure farming on BNB Chain, and we do not flip the score to make it look good. The outside label we needed is the Hop list <a href="#real">above</a>.</li>
+      <li>So real data is far harder than the synthetic farms, and these heuristics would earn nothing against this label. That is the room miners compete for.</li>
       <li>The label rule is a weak proxy over about 7,500 blocks (the free RPC keeps only ~10,000 blocks of logs). It needs longer windows, more rules and known farm lists before it pays anyone. The windows are minutes apart, so they overlap.</li>
       <li>Only these totals are published. Real addresses and the per-wallet data stay on the machine that ran the script; no wallet is named or judged. Method: <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/bnb/BNB.md">results/bnb/BNB.md</a>.</li>
     </ul>
@@ -248,17 +269,17 @@
 
   <section id="attacks" aria-labelledby="atk-h">
     <h2 id="atk-h">Attack lab</h2>
-    <p class="sub">Each attack below was run against the shipped scoring, with the numbers its script printed. “Leader” is the best honest model; a reward of 0.80 means it kept its full share.</p>
+    <p class="sub">Each attack below was run against the shipped scoring. Copy and clone results are average shares of emission over 12 simulated runs of 40 rounds.</p>
     <div class="tablewrap"><table>
       <thead><tr><th>Attack</th><th>What happened</th><th>Result</th><th>Source</th></tr></thead>
       <tbody>
-        <tr><td>3 new accounts copy the leader's answers</td><td>leader keeps 0.801 per round; each copier gets 0 (even split would give all four 0.200)</td><td><span class="pill pos">stopped</span></td><td><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/COPY_PRIORITY.md">COPY_PRIORITY</a> A</td></tr>
-        <tr><td>An older weak account copies a newer leader</td><td>leader keeps 0.802; the copier gets 0 (paying the earliest registration would hand the copier 0.802)</td><td><span class="pill pos">stopped</span></td><td>COPY_PRIORITY B</td></tr>
-        <tr><td>Copy a new leader from its very first round</td><td>with no history to compare, the copier is paid instead (0.841)</td><td><span class="pill neg">open</span></td><td>COPY_PRIORITY D, <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/JUDGING.md">JUDGING</a></td></tr>
-        <tr><td>Run the public baseline on 3 extra keys, exact copies</td><td>flagged in 20/20 rounds; the farm earns 1.03× one miner alone</td><td><span class="pill pos">stopped</span></td><td><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/SUMMARY.md">SUMMARY</a> clone table</td></tr>
-        <tr><td>Same, with noise added (sd 0.1–0.3)</td><td>escapes the copy check; the farm earns 1.73–1.84× one miner alone, still below the leader (0.65–0.69 vs 0.78–0.79)</td><td><span class="pill warn">limited</span></td><td>SUMMARY clone table</td></tr>
-        <tr><td>Leave-one-out scoring as a fix for noisy clones</td><td>did not help (farm/alone rose to 1.79–5.76) and pushed an honest weak model to 0, so it was not shipped</td><td><span class="pill warn">rejected fix</span></td><td><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/LOO.md">LOO</a></td></tr>
-        <tr><td>Answer 0.5 / random / all-bot / inverted</td><td>0, 0.0002, 0 and 0 final weight in the 40-round run</td><td><span class="pill pos">stopped</span></td><td>SUMMARY</td></tr>
+        <tr><td>3 new accounts copy the leader's answers</td><td>leader keeps 1.000 and the copiers 0; with noise added, 0.996 and 0.004</td><td><span class="pill pos">stopped</span></td><td><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/CONTRIBUTION.md">CONTRIBUTION</a> A</td></tr>
+        <tr><td>An older weak account copies a newer leader</td><td>leader keeps 1.000, the copier 0, with or without noise</td><td><span class="pill pos">stopped</span></td><td>CONTRIBUTION B</td></tr>
+        <tr><td>Copy a new leader from its very first round</td><td>with no history to compare, an established copier takes 0.915 (exact) or 0.513 (noisy)</td><td><span class="pill neg">open</span></td><td>CONTRIBUTION D, <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/JUDGING.md">JUDGING</a></td></tr>
+        <tr><td>Run the public baseline on 3 extra keys, exact copies</td><td>the baseline adds nothing to graph, so the farm earns 0.001, like one key alone</td><td><span class="pill pos">stopped</span></td><td><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/SUMMARY.md">SUMMARY</a> clone table</td></tr>
+        <tr><td>2 to 19 disguised clones of a specialist (noise, remapped or blanked answers)</td><td>the operator gains less than 0.01 on average and 0.043 in the worst single run; under the old payout 19 noisy clones gained 0.24</td><td><span class="pill pos">stopped</span></td><td>SUMMARY clone table</td></tr>
+        <tr><td>Leave-one-out scoring as a fix for noisy clones</td><td>did not help (farm/alone rose to 1.79–5.76), so we built the contribution payout instead</td><td><span class="pill warn">rejected fix</span></td><td><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/LOO.md">LOO</a></td></tr>
+        <tr><td>Answer 0.5 / random / all-bot / inverted</td><td>0 final weight for all four in the 40-round run</td><td><span class="pill pos">stopped</span></td><td>SUMMARY</td></tr>
         <tr><td>Skip slow wallets / time out</td><td>a missing answer voids the round; slowpoke earned 0</td><td><span class="pill pos">stopped</span></td><td>SUMMARY</td></tr>
         <tr><td>Change one miner's answers in a published round file</td><td>the replay check prints MISMATCH (diff 2.4e-2)</td><td><span class="pill pos">caught</span></td><td><a href="#proof">Proof</a></td></tr>
       </tbody>
@@ -267,7 +288,7 @@
 
   <section id="proof" aria-labelledby="proof-h">
     <h2 id="proof-h">Localnet proof: weights on a real chain, and anyone can recompute them</h2>
-    <p class="sub">A <b>local</b> subtensor chain (3 authorities, fast-runtime) on one machine, <b>not the public testnet</b>. Subnet netuid 2, 1 validator and 3 miners, dev accounts only. The wallets being scored are synthetic; the chain, the hotkey-signed HTTP, the scoring and the <code>set_weights</code> transactions are real.</p>
+    <p class="sub">A <b>local</b> subtensor chain (3 authorities, fast-runtime) on one machine, <b>not the public testnet</b>. Subnet netuid 2, 1 validator and 3 miners, dev accounts only. This run is from 23 Dec 2026 and used the earlier rank-decay payout; the check replays it with that rule. The wallets being scored are synthetic; the chain, the hotkey-signed HTTP, the scoring and the <code>set_weights</code> transactions are real.</p>
     <div class="grid">
       <div class="card stat"><div class="v">17</div><div class="k">scoring rounds, 160 wallets each</div></div>
       <div class="card stat"><div class="v">5</div><div class="k"><code>set_weights</code> transactions on chain</div></div>
@@ -302,7 +323,7 @@
 
   <section id="mine" aria-labelledby="mine-h">
     <h2 id="mine-h">Mining guide</h2>
-    <p class="sub">A miner is one HTTP handler. The validator sends a batch of wallet addresses plus every transaction touching them; the miner answers with a bot probability per wallet. Beat the public baseline on hard farms and you earn more than it.</p>
+    <p class="sub">A miner is one HTTP handler. The validator sends a batch of wallet addresses plus every transaction touching them; the miner answers with a bot probability per wallet. Find farms the other miners miss and you earn.</p>
     <div class="two">
       <div class="card">
         <h3>What you receive and return</h3>
@@ -323,8 +344,8 @@
         <ol class="steps">
           <li>Only some wallets have known answers (planted farms now, later behaviour for delayed wallets). You can't tell which, so answer all of them. A missing or out-of-range answer voids the round.</li>
           <li>Skill = 60% ranking (how well your scores put bots above humans, AUC) + 40% calibration (log loss). Constant, random and inverted answers score 0.</li>
-          <li>Miners are ranked by skill each round and paid <code>0.5^rank</code>, so only being better than others pays.</li>
-          <li>If your answers match another miner's, the group is paid once, to the member with the best history from before the copying.</li>
+          <li>You are paid for what your answers add to the combined answer. A new signal pays; a weaker version of someone else's does not. A new miner needs 6 scored batches before it can earn.</li>
+          <li>If your answers match another miner's, the one with the better proven history counts first and the copy adds nothing.</li>
         </ol>
         <p>Start from <code>sybil_sieve/baseline.py</code>: funding tree, same script, same time slot. The <code>graph</code> model adds 2-hop funding roots and fuzzy script matching.</p>
       </div>
@@ -338,11 +359,11 @@ python neurons/miner.py --netuid &lt;n&gt; --network test \
   <section id="status" aria-labelledby="status-h">
     <h2 id="status-h">Honest status</h2>
     <div class="grid">
-      <div class="card"><h3><span class="pill pos">done</span></h3><p>Subnet code on bittensor 11.3.11, 26 passing tests, and the 40-round local run above over real signed HTTP.</p></div>
+      <div class="card"><h3><span class="pill pos">done</span></h3><p>Subnet code on bittensor 11.3.11, 31 passing tests, and the 40-round local run above over real signed HTTP.</p></div>
       <div class="card"><h3><span class="pill pos">done</span></h3><p>Localnet: the subnet ran on a local subtensor chain; weights read back from chain storage match, and published round files recompute them exactly (see <a href="#proof">Proof</a>).</p></div>
       <div class="card"><h3><span class="pill pos">done</span></h3><p>The neurons connect to testnet and read the metagraph. Subnet creation, miner registration and staking are scripted in <code>scripts/testnet_up.sh</code>.</p></div>
       <div class="card"><h3><span class="pill warn">pending</span></h3><p>Testnet registration is waiting for test TAO: the faucet is disabled and test TAO is handed out on Discord. <code>btcli subnets create-cost</code> reported 1 test TAO on 15 Dec 2026. The netuid and a metagraph snapshot will be published once it is live.</p></div>
-      <div class="card"><h3><span class="pill warn">roadmap</span></h3><p>v2: longer BNB Chain windows through an archive RPC, more delayed-label rules and published farm lists; first real-data check is <a href="#bnb">above</a>. v3: a validator-run bot-score API for airdrops, quests and launchpads.</p></div>
+      <div class="card"><h3><span class="pill warn">roadmap</span></h3><p>v2: longer BNB Chain windows through an archive RPC, more delayed-label rules and more published sybil lists (<a href="#real">Hop</a> is the first). v3: a validator-run bot-score API for airdrops, quests and launchpads.</p></div>
     </div>
   </section>
 
@@ -356,6 +377,7 @@ python3 -m venv .venv &amp;&amp; . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q                  # unit tests
 python sim/run_local.py --rounds 40  # 11 miners, ~5 min
+python sim/contribution.py           # clone farms
 python sim/report.py                 # charts + SUMMARY.md</code></pre>
 <pre><code># testnet (needs ~5 test TAO, see docs/TESTNET.md)
 bash scripts/testnet_up.sh create

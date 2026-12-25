@@ -36,7 +36,7 @@
         document.getElementById('rnd-v').textContent = r.round + 1;
         document.getElementById('rnd-meta').textContent = r.wallets + ' wallets, ' + r.bots + ' bots, ' + r.txs.toLocaleString('en') + ' transactions';
         document.getElementById('rnd-groups').textContent = r.copy_groups.length
-          ? 'Copy groups this round: ' + r.copy_groups.map(function (g) { return g.join(' + '); }).join('; ') + '. Each group is paid once, to its member with the best own history.'
+          ? 'Copy groups this round: ' + r.copy_groups.map(function (g) { return g.join(' + '); }).join('; ') + '. A copy adds nothing to the combined answer.'
           : 'No copy groups this round.';
         var idx = d.miners.map(function (_, i) { return i; }).sort(function (a, b) { return r.weights[b] - r.weights[a]; });
         rows.innerHTML = idx.map(function (i, k) {

@@ -103,21 +103,21 @@ round files can be replayed (`payout` = `record` or `even`). Skill, history and 
 ```
 v(S)      = skill of one combined answer: logistic regression on the log-odds of the miners in S,
             fitted on earlier labelled batches and tested on this one
-admitted  = walk by skill history, best first; miner i joins if v(S + i) - v(S) averages > 0.004 over
+admitted  = walk by skill history - 0.2 / sqrt(rounds seen), best first; miner i joins if v(S + i) - v(S) averages > 0.004 over
             its recent batches and is at least 4 standard errors above 0 (6 batches minimum)
 reward_i  = Shapley share of v(admitted) * min(1, own skill / own skill after recalibration)
 ```
 
 A clone is made from its source's answer, so it can't hold information about the labels that the source lacks. Noise
 does not change that. Together the miners are paid at most v(admitted), whatever the number of hotkeys.
-In 6 x 40 simulated rounds, farms of 2 to 19 clones that earned up to 1.6x one hotkey's share under rank decay changed their
-operator's share by at most +0.02 in any run ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The Shapley split is
+In 12 simulated runs of 40 rounds, farms of 2 to 19 clones that earned up to 1.6x one hotkey's share under rank decay raised their
+operator's share by less than 0.01 on average and 0.043 at worst ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The Shapley split is
 also used by aml-subnet, another entry in this hackathon; this implementation is our own.
 
 What it costs:
 
 - **Close to winner-takes-all when one model covers the others.** In the general-model simulation `graph` takes the
-  whole reward and `baseline` gets 0, because it adds nothing. Different specialists do share (0.37 / 0.58 / 0.05).
+  whole reward and `baseline` gets 0, because it adds nothing. Different specialists do share (0.38 / 0.57 / 0.05).
 - **Order matters for overlapping models.** If two models mostly overlap, the one with the better history gets most.
 - **Nothing is paid for about the first 4 rounds**, and a new miner needs 6 labelled batches before it can earn.
 - An operator with several really different models is paid for each. That is intended.

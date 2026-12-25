@@ -37,7 +37,7 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
      combined answer, and here no other miner does: the baseline uses the same signals, only less well.
    - The public baseline, 2 exact clones of it, a noisy copy and 6 other weak or adversarial miners earn **0**.
    - This is close to winner-takes-all, and we say so. Miners with really different signals do share: in simulation
-     three specialists earn 0.37 / 0.58 / 0.05 ([CONTRIBUTION.md](results/CONTRIBUTION.md)).
+     three specialists earn 0.38 / 0.57 / 0.05 ([CONTRIBUTION.md](results/CONTRIBUTION.md)).
    - Rerun on 26 Dec 2026 with the contribution payout. Under the earlier rank decay graph earned 0.717; that run is
      kept as [rank decay (old rule)](results/rank-decay-old-rule/SUMMARY.md).
    - **It ranks real wallets too.** On the sybil list Hop published for its airdrop (30,000 Arbitrum wallets, 60
@@ -50,8 +50,8 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
      the synthetic farms. Dev analysis: they flag contract batch payouts, while the label mostly marks wallets withdrawn from exchange-like hot wallets ; a blind holdout of 3 later windows confirmed it (heuristics 0.21–0.30, "big-service funder" flag 0.79–0.86, stricter label empty), so this label does not measure farming and the next step is a better ground truth. Only totals are published; no wallet is named. [results/bnb/BNB.md](results/bnb/BNB.md).
 
 2. **Clones do not pay.** Miners are paid for what they add to one combined answer, tested on batches it was not
-   fitted on. A clone, with or without noise, adds nothing its source did not. Across 15 farm types and 6 simulated
-   runs, extra clones changed the operator's share by at most +0.02:
+   fitted on. A clone, with or without noise, adds nothing its source did not. Across 15 farm types and 12
+   simulated runs each, extra clones raised the operator's share by less than 0.01 on average and 0.043 at worst:
 
    ![clone farms](results/clone_attack.png)
 
