@@ -211,3 +211,13 @@ def test_validator_state_survives_a_restart(tmp_path):
     y, a, b = next(iter(_contribution_world(1)))
     args = (["a", "b"], np.vstack([a, b]), np.ones(2, bool), np.arange(len(y)), y, [0, 1])
     assert core._score(*args)["reward"].tolist() == back._score(*args)["reward"].tolist()
+
+
+def test_newcomer_does_not_start_ahead_of_a_proven_miner():
+    from sybil_sieve.validator_core import ValidatorCore
+    core, both = ValidatorCore(), np.array([True, True])
+    for _ in range(20):
+        core._remember(["proven"], dict(copy_groups=[], skill=np.array([0.8])), both[:1])
+    core._remember(["proven", "new"], dict(copy_groups=[], skill=np.array([0.8, 0.95])), both)
+    proven, new = core._priority(["proven", "new"], None)
+    assert core.history["new"] > core.history["proven"] and new < proven

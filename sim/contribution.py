@@ -89,6 +89,29 @@ def shares(w, payout, rows, seed):
     return np.mean(got[-LAST:], 0)
 
 
+def leader_copied(w, payout, case, sd):
+    """Another operator copies the leader. Mean weight over the last rounds: (leader, all copiers).
+    A: three new hotkeys, B: an older weak miner, both from round 10. D: the leader itself is new at round 10
+    and an established miner copies it from its first round."""
+    rows = {"A": [("leader", "graph", 0), ("baseline", "baseline", 0), *((f"copier{k}", "slot", 10) for k in range(3))],
+            "B": [("copier", "slot", 0), ("baseline", "baseline", 0), ("leader", "graph", 0)],
+            "D": [("copier", "baseline", 0), ("slot", "slot", 0), ("leader", "graph", 10)]}[case]
+    core, rng, got = ValidatorCore(payout=payout), np.random.default_rng(7), []
+    for ch, v in w:
+        act = [(i, r) for i, r in enumerate(rows) if ch.round >= r[2]]
+        ans = []
+        for _, (hk, model, _) in act:
+            p = v[model]
+            if hk.startswith("copier") and ch.round >= 10:
+                p = np.clip(v["graph"] + (rng.normal(0, sd, len(p)) if sd else 0), 0, 1)
+            ans.append({"predictions": dict(zip(ch.addresses, p.tolist())), "reasons": {}})
+        hks = [r[0] for _, r in act]
+        core.step(ch, hks, ans, [i for i, _ in act])
+        weights = dict(zip(hks, core.weights(hks)))
+        got.append((weights.get("leader", 0.0), sum(x for h, x in weights.items() if h.startswith("copier"))))
+    return np.mean(got[-LAST:], 0).tolist()
+
+
 def one(secret):
     w, res = world(secret), {}
     for payout in ("record", "contribution"):
@@ -101,6 +124,9 @@ def one(secret):
         base = [(m, m, None) for m in rivals] + [("own", main_model, None)]
         res[f"{payout}|split"] = (float(shares(w, payout, base, 7)[-1]),
                                   float(shares(w, payout, base + [("x" + m, m, None) for m in extra], 7)[len(rivals):].sum()))
+        for case in "ABD":
+            for sd in (0.0, 0.1):
+                res[f"{payout}|copied {case} {sd}"] = leader_copied(w, payout, case, sd)
         for name, models in HONEST.items():
             res[f"{payout}|{name}"] = shares(w, payout, [(m, m, None) for m in models], 7).tolist()
     return res
@@ -122,6 +148,13 @@ def main():
     o, c = avg["record|split"], avg["contribution|split"]
     md += ["", f"Known limit, really different models: an operator running graph plus two other models earns {c[1]:.3f} against "
            f"{c[0]:.3f} with graph alone (old payout: {o[1]:.3f} against {o[0]:.3f}). Those models add information, so they are paid."]
+    md += ["", "Someone else copies the leader (share of emission: leader / all copiers). A: three new hotkeys from round 10. "
+           "B: an older, weaker miner from round 10. D: the leader is new at round 10 and an established miner copies it at once.", "",
+           "| case | noise sd | old: leader / copiers | new: leader / copiers |", "|---|---|---|---|"]
+    for case in "ABD":
+        for sd in (0.0, 0.1):
+            o, c = avg[f"record|copied {case} {sd}"], avg[f"contribution|copied {case} {sd}"]
+            md.append(f"| {case} | {sd} | {o[0]:.3f} / {o[1]:.3f} | {c[0]:.3f} / {c[1]:.3f} |")
     md += ["", "Honest miners only:", "", "| population | miner | old | new |", "|---|---|---|---|"]
     for name, models in HONEST.items():
         for i, m in enumerate(models):

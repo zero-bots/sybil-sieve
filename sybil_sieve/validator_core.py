@@ -13,6 +13,7 @@ from .contribution import Contribution
 from .protocol import to_vector
 
 ALPHA = 0.1
+UNPROVEN = 0.2   # contribution payout: a miner seen n times is ordered by history - UNPROVEN / sqrt(n)
 
 
 class ValidatorCore:
@@ -24,6 +25,7 @@ class ValidatorCore:
         self.contribution = Contribution()
         self.scores: dict[str, float] = {}      # keyed by hotkey: a uid re-registered by someone else starts at 0
         self.book = LabelBook()
+        self.seen: dict[str, int] = {}          # number of rounds behind each history value
         self.history: dict[str, float] = {}     # skill EMA from rounds where the miner was NOT in a copy group
 
     def _apply(self, hotkeys: list[str], rewards: np.ndarray):
@@ -33,12 +35,16 @@ class ValidatorCore:
     def _priority(self, hotkeys: list[str], reg_blocks: list[int] | None) -> list[tuple] | None:
         if self.payout == "even":
             return None
-        return [(round(self.history.get(hk, 0.0), 9), -(reg_blocks[i] if reg_blocks else 0)) for i, hk in enumerate(hotkeys)]
+        own = {hk: self.history.get(hk, 0.0) for hk in hotkeys}
+        if self.payout == "contribution":  # so a newcomer's lucky first round can't put it ahead of a proven miner
+            own = {hk: h - UNPROVEN / max(1, self.seen.get(hk, 0)) ** 0.5 for hk, h in own.items()}
+        return [(round(own[hk], 9), -(reg_blocks[i] if reg_blocks else 0)) for i, hk in enumerate(hotkeys)]
 
     def _remember(self, hotkeys: list[str], out: dict, valid: np.ndarray):
         grouped = {i for g in out["copy_groups"] for i in g}
         for i, hk in enumerate(hotkeys):
             if valid[i] and i not in grouped:  # frozen while copying or being copied
+                self.seen[hk] = self.seen.get(hk, 0) + 1
                 prev = self.history.get(hk)
                 self.history[hk] = float(out["skill"][i]) if prev is None else self.alpha * float(out["skill"][i]) + (1 - self.alpha) * prev
 
@@ -71,11 +77,12 @@ class ValidatorCore:
         return reward.to_weights(np.array([self.scores.get(hk, 0.0) for hk in hotkeys]))
 
     def save(self, path: Path):
-        path.write_text(json.dumps({"scores": self.scores, "history": self.history,
+        path.write_text(json.dumps({"scores": self.scores, "history": self.history, "seen": self.seen,
                                     "contribution": self.contribution.dump()}))
 
     def load(self, path: Path):
         if path.exists():
             d = json.loads(path.read_text())
             self.scores, self.history = d.get("scores", {}), d.get("history", {})
+            self.seen = d.get("seen", {})
             self.contribution.restore(d.get("contribution", {}))

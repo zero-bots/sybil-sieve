@@ -5,12 +5,12 @@
 | farm | old: one hotkey | old: farm | new: one hotkey | new: farm | new: worst secret, farm minus one hotkey |
 |---|---|---|---|---|---|
 | runner-up, 3 clones, noise sd 0.0 | 0.292 | 0.291 | 0.000 | 0.001 | +0.000 |
-| runner-up, 3 clones, noise sd 0.1 | 0.292 | 0.436 | 0.000 | 0.001 | +0.000 |
-| runner-up, 3 clones, noise sd 0.2 | 0.292 | 0.441 | 0.000 | 0.001 | +0.000 |
+| runner-up, 3 clones, noise sd 0.1 | 0.292 | 0.436 | 0.000 | 0.001 | +0.003 |
+| runner-up, 3 clones, noise sd 0.2 | 0.292 | 0.441 | 0.000 | 0.001 | +0.003 |
 | runner-up, 3 clones, noise sd 0.3 | 0.292 | 0.427 | 0.000 | 0.001 | +0.000 |
-| runner-up, 19 clones, noise sd 0.1 | 0.292 | 0.449 | 0.000 | 0.001 | +0.000 |
-| runner-up, 19 clones, noise sd 0.2 | 0.292 | 0.463 | 0.000 | 0.001 | +0.000 |
-| leader, 3 clones, noise sd 0.1 | 0.708 | 0.959 | 1.000 | 1.000 | +0.000 |
+| runner-up, 19 clones, noise sd 0.1 | 0.292 | 0.449 | 0.000 | 0.001 | +0.005 |
+| runner-up, 19 clones, noise sd 0.2 | 0.292 | 0.463 | 0.000 | 0.001 | +0.003 |
+| leader, 3 clones, noise sd 0.1 | 0.708 | 0.959 | 1.000 | 0.978 | +0.000 |
 | leader, 3 clones, noise sd 0.2 | 0.708 | 0.910 | 1.000 | 1.000 | +0.000 |
 | leader, 19 clones, noise sd 0.2 | 0.708 | 0.978 | 1.000 | 1.000 | +0.000 |
 | specialist, 3 clones, noise sd 0.1 | 0.535 | 0.774 | 0.366 | 0.366 | +0.002 |
@@ -21,6 +21,17 @@
 | specialist, 2 clones, opposite noise | 0.535 | 0.664 | 0.366 | 0.366 | +0.002 |
 
 Known limit, really different models: an operator running graph plus two other models earns 1.000 against 1.000 with graph alone (old payout: 0.697 against 0.640). Those models add information, so they are paid.
+
+Someone else copies the leader (share of emission: leader / all copiers). A: three new hotkeys from round 10. B: an older, weaker miner from round 10. D: the leader is new at round 10 and an established miner copies it at once.
+
+| case | noise sd | old: leader / copiers | new: leader / copiers |
+|---|---|---|---|
+| A | 0.0 | 0.940 / 0.000 | 1.000 / 0.000 |
+| A | 0.1 | 0.521 / 0.432 | 0.993 / 0.006 |
+| B | 0.0 | 0.820 / 0.004 | 1.000 / 0.000 |
+| B | 0.1 | 0.675 / 0.176 | 1.000 / 0.000 |
+| D | 0.0 | 0.000 / 0.865 | 0.095 / 0.903 |
+| D | 0.1 | 0.645 / 0.246 | 0.438 / 0.552 |
 
 Honest miners only:
 
