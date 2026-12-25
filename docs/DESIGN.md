@@ -110,7 +110,7 @@ reward_i  = Shapley share of v(admitted) * min(1, own skill / own skill after re
 
 A clone is made from its source's answer, so it can't hold information about the labels that the source lacks. Noise
 does not change that. Together the miners are paid at most v(admitted), whatever the number of hotkeys.
-In 6 x 40 simulated rounds, farms of 3 to 19 clones that earned up to 1.6x one hotkey's share under rank decay changed their
+In 6 x 40 simulated rounds, farms of 2 to 19 clones that earned up to 1.6x one hotkey's share under rank decay changed their
 operator's share by at most +0.02 in any run ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The Shapley split is
 also used by aml-subnet, another entry in this hackathon; this implementation is our own.
 
@@ -130,25 +130,25 @@ What it costs:
 | 1 | Answer 0.5 / random / all-bot / inverted | skill is defined to be 0 for all four | unit tests, local run table |
 | 2 | Memorise answers across rounds | fresh addresses every round from a validator-private seed | `test_challenge_deterministic_per_secret_and_fresh_per_round` |
 | 3 | Learn which wallets are scored and answer only those | hidden planted / delayed / filler mix; missing any wallet voids the whole answer | `protocol.to_vector`, `test_to_vector_rejects_bad_answers` |
-| 4 | Run the public baseline on N hotkeys | exact and near-exact clones are paid once, to the member with the best own history; copiers get 0 | local run: baseline plus 2 clones detected in every round |
-| 5 | Clones with added noise to dodge detection | noise up to 0.05 sd is still caught by correlation (20/20 rounds). Above that, noise costs skill, and rank decay keeps the farm below any better model: it earns about 1.7-1.8x a solo run, never more than the leader | `results/clone_attack.png`, attack table in SUMMARY |
+| 4 | Run the public baseline on N hotkeys | a clone adds nothing to an answer that already holds its source, so it is not admitted | local run: both clones earn 0 |
+| 5 | Clones with added noise to dodge detection | miners are paid for what they add to the combined answer (4b); noise adds nothing, so extra hotkeys do not raise the operator's share | `results/CONTRIBUTION.md`, `results/clone_attack.png` |
 | 6 | Copy another miner's live answers | responses are private (validator to miner over signed HTTP); there is no shared mempool of answers to copy | transport design |
 | 7 | Spoof a validator to probe the task or DoS miners | btauth signatures bound to the receiver, with replay store and validator-permit policy | `test_signed_roundtrip_policy_and_tamper` |
 | 8 | Slow / no answer | timeout leads to reward 0 that round | `slowpoke` in the local run |
 | 9 | Overfit to the generator's quirks instead of real behaviour | 40% of the score comes from delayed labels; roadmap moves these to real on-chain outcomes (section 6) | design; generator is open, so overfitting it is visible |
 | 10 | Validator collusion, or weight-copying validators | Yuma consensus clips weights that deviate from the stake-weighted consensus. With commit-reveal enabled on the subnet (the SDK's `SetWeights` handles it), weights stay hidden until reveal, so copiers are always one period behind | Bittensor protocol |
 
-**Known limit.** Clones with heavy noise (sd >= 0.1) are statistically
+**Limit of copy detection.** Clones with heavy noise (sd >= 0.1) are statistically
 indistinguishable from a different, slightly worse model. Correlations measured
 between honest models of different design were 0.89 to 0.95, so the correlation
 threshold cannot go lower without punishing honest miners. Against such farms
-the subnet relies on three things:
+the earlier payout relied on three things:
 
 1. Rank decay: the farm earns less than the leader in every case.
 2. The per-UID registration burn and the 256-slot cap.
 3. The unique-catch bonus, which pays diverse models over correlated ones.
 
-(These three points describe the earlier rank-decay payout. Contribution payout, section 4b, now covers this case.)
+Contribution payout (section 4b) now covers this case directly.
 
 Leave-one-out scoring on a plain average was tested as a fix and rejected: it did not cut the
 noisy-farm ratio and pushed an honest weak model to 0 (`results/LOO.md`).

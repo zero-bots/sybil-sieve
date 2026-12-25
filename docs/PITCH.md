@@ -11,24 +11,26 @@ farms learn those rules fast. What is missing is a bot score that keeps improvin
 - **Validators** generate secret wallet-transaction graphs with planted farms and delayed labels, send each miner
   a signed batch, and score the answers.
 - **Miners** return `P(bot)` and a reason code for every wallet, using any method.
-- **Score:** 60% ranking quality (AUC) + 40% calibration (log loss), a bonus for catching bots few others catch,
-  rank decay, and an EMA per hotkey. Near-identical answers form a copy group that is paid once, to its member with
-  the best own history, so cloning one good model does not multiply reward.
+- **Score:** 60% ranking quality (AUC) + 40% calibration (log loss). Each miner is paid for what it adds to one
+  combined answer, with an EMA per hotkey. A clone adds nothing, so running more hotkeys does not raise the reward.
 
 ## Evidence (all from the repo's own output)
-- 40-round local run, 11 miners: the graph miner ends with weight 0.7174. The baseline and its two exact copies
-  share 0.2331 (0.0777 each). Seven bad or adversarial miners together get 0.0495. The copy group was detected in
-  40/40 rounds. (`results/SUMMARY.md`)
+- Clone farms, 15 types with 2 to 19 clones, 6 simulated runs: extra clones changed the operator's share of emission
+  by at most +0.02. Under our earlier rank decay the same farms gained up to 0.27. (`results/CONTRIBUTION.md`)
+- Real wallets: on Hop's published sybil list (30,000 Arbitrum wallets) the untuned graph miner reaches a mean AUC of
+  0.798, above chance in 59 of 60 batches. It also flags 20.3% of wallets that kept their airdrop, so it ranks
+  wallets for review and does not exclude them alone. (`results/hop/HOP.md`)
+- 40-round local run over signed HTTP, 11 miners: the graph miner earns the whole weight, and the baseline, its two
+  copies and seven weak or adversarial miners earn 0. (`results/SUMMARY.md`)
 - On a hard challenge (difficulty 1.0) the graph miner keeps skill 0.902 while the baseline drops to 0.623, so
-  better models earn more as farms get harder.
+  better models stand out more as farms get harder.
 - Real subtensor localnet: weights set by the validator were read back from chain storage and matched within u16
   rounding; every round file replays to the same weights. (`results/localnet_proof.json`, `scripts/verify_rounds.py`)
-- Honest limit: clones that add noise above 0.1 escape copy detection and a 3-clone farm then earns 1.79× a solo
-  miner, not 3×. Closing this is on the roadmap.
+- Honest limit: when one model covers all the others it takes nearly everything. Miners with different signals share.
 - First real-data check (BNB Chain USDT, public RPC): our simple "swept to a shared collector within an hour"
   label turned out not to measure farming. In a blind holdout the heuristics scored AUC 0.21–0.30 against it,
   while a "funded by a big exchange-like account" flag alone scored 0.79–0.86. We published that instead of
-  flipping the score. Better real labels are the next step. (`results/bnb/BNB.md`)
+  flipping the score, then moved to labels published by someone else (Hop, above). (`results/bnb/BNB.md`)
 
 ## Who pays (go-to-market)
 | Buyer | Pain | What they buy |
@@ -50,7 +52,7 @@ farms learn those rules fast. What is missing is a bot score that keeps improvin
 ## Status and milestones
 | When | What |
 |---|---|
-| Now | Working prototype: local subtensor run, weights read back from chain, verifiable round files, 26 tests |
+| Now | Working prototype: local subtensor run, weights read back from chain, verifiable round files, 30 tests |
 | Testnet | Pending: subnet creation is scripted and waits for test TAO. No NetUID yet. |
 | 19 Jan 2027 | Testnet NetUID; BNB Chain track with longer windows and reviewed labels |
 | After | Score API pilot in ZeroBots quests, then outside quest and airdrop teams |

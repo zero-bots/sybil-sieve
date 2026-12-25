@@ -1,6 +1,6 @@
 """Offline experiments (same scoring code, no network) + charts + results/SUMMARY.md.
 Reads results/local_run.json written by sim/run_local.py. Every number in the README
-comes from the files this script writes.
+comes from the files this script writes. Run sim/contribution.py first for the clone-farm table.
 
     python sim/report.py
 """
@@ -45,31 +45,12 @@ def difficulty_sweep(seeds=8):
     return dict(levels=levels, skill=res)
 
 
-def clone_attack(rounds=20, sigmas=(0.0, 0.02, 0.05, 0.1, 0.15, 0.2, 0.3), n_clones=3):
-    """Population: graph (best honest), baseline (honest original), n_clones noisy copies of baseline.
-    Measures the farm's total reward vs what the baseline operator earns alone."""
-    rng = np.random.default_rng(7)
-    chs = [build_challenge("attack", r) for r in range(rounds)]
-    base = {r: (vec("graph", ch), vec("baseline", ch)) for r, ch in enumerate(chs)}
-    rows = []
-    for sd in sigmas:
-        farm, solo, flagged, clone_skill, best = [], [], 0, [], []
-        for r, ch in enumerate(chs):
-            g, b = base[r]
-            clones = [np.clip(b + rng.normal(0, sd, len(b)), 0, 1) if sd else b.copy() for _ in range(n_clones)]
-            P = np.vstack([g, b, *clones])
-            out = reward.score_batch(P, np.ones(len(P), bool), np.arange(len(b)), ch.labels)
-            alone = reward.score_batch(np.vstack([g, b]), np.ones(2, bool), np.arange(len(b)), ch.labels)
-            farm.append(out["reward"][1:].sum())
-            best.append(out["reward"][0])
-            solo.append(alone["reward"][1])
-            flagged += any(1 in grp for grp in out["copy_groups"])
-            clone_skill.append(out["skill"][2:].mean())
-        rows.append(dict(sigma=sd, farm_reward=float(np.mean(farm)), solo_reward=float(np.mean(solo)),
-                         ratio=float(np.mean(farm) / np.mean(solo)) if np.mean(solo) else None,
-                         flagged_rounds=flagged, rounds=rounds, clone_skill=float(np.mean(clone_skill)),
-                         graph_reward=float(np.mean(best))))
-    return rows
+def clone_farms():
+    """Farm results under both payouts, measured by sim/contribution.py. Same operator, one hotkey against many."""
+    mean = json.loads((OUT / "contribution.json").read_text())["mean"]
+    names = [k.split("|")[1] for k in mean if k.startswith("contribution|") and "clones" in k]
+    return [dict(farm=n, old_one=mean[f"record|{n}"][0], old_farm=mean[f"record|{n}"][1],
+                 new_one=mean[f"contribution|{n}"][0], new_farm=mean[f"contribution|{n}"][1]) for n in names]
 
 
 def per_kind(rounds=10):
@@ -125,20 +106,21 @@ def charts(run, sweep, attack):
     ax.set_ylabel("skill (0 = uninformed, 1 = perfect)")
     ax.set_title("Harder farms separate better models from weaker ones", color=INK, fontsize=10, loc="left")
     fig.tight_layout(); fig.savefig(OUT / "skill_vs_difficulty.png"); plt.close(fig)
-    # 4) clone attack
-    fig, ax = plt.subplots(figsize=(7, 4))
-    xs = [r["sigma"] for r in attack]
-    for key, label, c in (("graph_reward", "better honest model (graph), alongside the farm", BLUE),
-                          ("farm_reward", "farm: baseline + 3 noisy clones (sum)", ORANGE),
-                          ("solo_reward", "baseline run once, no farm", GRAY)):
-        y = [r[key] for r in attack]
-        ax.plot(xs, y, color=c, lw=2, marker="o", ms=5)
-        ax.text(xs[-1] + 0.005, y[-1], " " + label, color=INK, va="center", fontsize=8)
-    ax.set_xlim(-0.01, xs[-1] * 1.9)
-    ax.set_xlabel("noise the attacker adds to each clone (std dev) to dodge copy detection")
-    ax.set_ylabel("mean reward per round")
-    ax.set_title("Noisy clone farm vs a better model: exact clones split one reward; noisy ones stay below the leader",
-                 color=INK, fontsize=9, loc="left")
+    # 4) clone farms: what extra hotkeys add, old payout vs new
+    rows = [r for r in attack if "19 clones" in r["farm"] or "noise sd 0.2" in r["farm"]]
+    fig, ax = plt.subplots(figsize=(7, 4.2))
+    y = np.arange(len(rows))[::-1]
+    for off, key, label, c in ((0.18, "old", "rank decay (old payout)", GRAY), (-0.18, "new", "contribution (payout now)", BLUE)):
+        gain = [r[f"{key}_farm"] - r[f"{key}_one"] for r in rows]
+        ax.barh(y + off, gain, height=0.32, color=c, label=label)
+        for yy, g in zip(y + off, gain):
+            ax.text(max(g, 0) + 0.004, yy, f"{g:+.3f}", va="center", color=INK, fontsize=8)
+    ax.set_yticks(y, [r["farm"] for r in rows])
+    ax.set_xlim(-0.01, 0.36)
+    ax.set_xlabel("emission share the operator gains by adding clones")
+    ax.set_title("Noisy clone farms no longer pay", color=INK, fontsize=10, loc="left")
+    ax.legend(frameon=False, fontsize=8, loc="lower center", bbox_to_anchor=(0.4, -0.32), ncol=2)
+    ax.grid(axis="y", visible=False)
     fig.tight_layout(); fig.savefig(OUT / "clone_attack.png"); plt.close(fig)
 
 
@@ -152,11 +134,12 @@ def summary(run, sweep, attack, kinds):
         f"Local run: {run['rounds']} rounds, {len(names)} miners, {sum(l['wallets'] for l in log)} wallet-labels requested, "
         f"{sum(l['txs'] for l in log)} transactions shipped, wall time {run['seconds']} s.",
         f"Unregistered caller refused by miner: {run['stranger_refused']}.",
-        f"Copy-group payout rule: {run.get('payout', 'even')}"
-        + (" (the group's reward goes to its member with the best own skill history)" if run.get("payout") == "record"
-           else " (the group splits one reward evenly)")
+        f"Payout rule: {run.get('payout', 'even')}"
+        + {"record": " (the group's reward goes to its member with the best own skill history)",
+           "even": " (the group splits one reward evenly)",
+           "contribution": " (each miner is paid for what it adds to the combined answer)"}[run.get("payout", "even")]
         + f"; validator code at commit {run.get('code_commit', 'unknown')}. "
-        "The clone-attack table below scores single rounds with no history, so both rules split the same way there.", "",
+        "Runs under the earlier rules are kept in `rank-decay-old-rule/` and `even-split-old-rule/`.", "",
         "| miner | honest | mean skill (planted) | answered | final weight |", "|---|---|---|---|---|"]
     for i, n in enumerate(names):
         lines.append(f"| {n} | {'yes' if n in honest else 'no'} | {S[:, i].mean():.3f} | "
@@ -171,12 +154,11 @@ def summary(run, sweep, attack, kinds):
               "| difficulty | " + " | ".join(sweep["skill"]) + " |", "|---" * (len(sweep["skill"]) + 1) + "|"]
     for j, d in enumerate(sweep["levels"]):
         lines.append(f"| {d} | " + " | ".join(f"{sweep['skill'][s][j]:.3f}" for s in sweep["skill"]) + " |")
-    lines += ["", "## Clone attack (20 challenges; farm = baseline + 3 noisy clones)", "",
-              "| noise sd | clone skill | flagged rounds | farm reward / solo reward | farm reward | graph reward |",
-              "|---|---|---|---|---|---|"]
+    lines += ["", "## Clone farms (from sim/contribution.py)", "",
+              "Share of miner emission for one operator, with one hotkey and with the whole farm.", "",
+              "| farm | old payout: one hotkey | old payout: farm | payout now: one hotkey | payout now: farm |", "|---|---|---|---|---|"]
     for r in attack:
-        lines.append(f"| {r['sigma']} | {r['clone_skill']:.3f} | {r['flagged_rounds']}/{r['rounds']} | {r['ratio']:.2f} | "
-                     f"{r['farm_reward']:.4f} | {r['graph_reward']:.4f} |")
+        lines.append(f"| {r['farm']} | {r['old_one']:.3f} | {r['old_farm']:.3f} | {r['new_one']:.3f} | {r['new_farm']:.3f} |")
     lines += ["", "## Graph miner: share of wallets flagged as bot, by true kind (10 challenges)", "",
               "| kind | flagged | n |", "|---|---|---|"]
     for k, v in sorted(kinds.items()):
@@ -186,7 +168,7 @@ def summary(run, sweep, attack, kinds):
 
 if __name__ == "__main__":
     run = json.loads((OUT / "local_run.json").read_text())
-    sweep, attack, kinds = difficulty_sweep(), clone_attack(), per_kind()
+    sweep, attack, kinds = difficulty_sweep(), clone_farms(), per_kind()
     (OUT / "experiments.json").write_text(json.dumps(dict(sweep=sweep, attack=attack, kinds=kinds), indent=1))
     charts(run, sweep, attack)
     summary(run, sweep, attack, kinds)

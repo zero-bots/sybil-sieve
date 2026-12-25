@@ -22,7 +22,7 @@ which is exactly what a Bittensor subnet is good at.
    (planted farms, delayed-label wallets,  ---- signed POST /label (btauth/1) --->  features / graph model
     filler; evidence pack of all txs)      <--- {P(bot), reason code} per wallet ---
   score: AUC + log-loss skill, unique catches,
-  rank decay, copy-group split, EMA per hotkey
+  paid by contribution, EMA per hotkey
   delayed labels mature after 3 rounds -> scored
   every 5 rounds: bt.SetWeights  ------------------> chain / Yuma consensus -> emission
 ```
@@ -39,7 +39,7 @@ which is exactly what a Bittensor subnet is good at.
 ## Incentive and reward mechanism
 
 Accurate, calibrated answers are paid. Uninformed answers earn exactly 0. A model
-that beats the field earns more than any number of weaker clones combined. Full
+earns for what it adds, so clones of it earn nothing extra. Full
 math and attack table: [DESIGN.md](DESIGN.md).
 
 ## Scoring methodology
@@ -47,8 +47,8 @@ math and attack table: [DESIGN.md](DESIGN.md).
 The skill score is `0.6 * (2*AUC - 1) + 0.4 * (1 - LogLoss/ln2)` on labelled
 wallets. Answers are judged against two kinds of truth: planted labels, scored
 immediately, and delayed labels, scored after 3 rounds. A 15% unique-catch bonus
-is added. Rewards are rank-decayed (`0.5**rank`), and near-identical answers split
-one reward. Everything is unit-tested in `tests/`.
+is added for the history used to order miners. Rewards are the share each miner adds to one combined answer
+([DESIGN.md](DESIGN.md) 4b). Everything is unit-tested in `tests/`.
 
 ## Expected users and ecosystem value
 
@@ -67,5 +67,5 @@ one reward. Everything is unit-tested in `tests/`.
 | Local | Signed-HTTP run with 11 miners (honest and adversarial), charts | done ([results](../results/SUMMARY.md)) |
 | Testnet | Subnet created, 1 validator and 3 miners, weights on chain | scripted (`scripts/testnet_up.sh`); needs test TAO, see [TESTNET.md](TESTNET.md) |
 | v2 data | Real BNB Chain evidence packs (first check: `results/bnb/BNB.md`); delayed labels from post-hoc rules; planted farms executed on testnet | started |
-| v2 scoring | A fix for noisy clone farms (leave-one-out tested and rejected, `results/LOO.md`) | open |
+| v2 scoring | Contribution payout, so noisy clone farms do not pay (`results/CONTRIBUTION.md`) | done |
 | v3 product | Bot-score API sold to airdrop, quest and launchpad teams; consented verified-human labels | planned |

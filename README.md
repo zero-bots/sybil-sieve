@@ -8,8 +8,8 @@ Airdrops, quests and launchpads lose their budgets to farms of scripted wallets.
 Sybil Sieve turns sybil detection into an open competition. Miners return
 `P(bot)` plus a reason code for each wallet. Validators score them against planted
 farms and against labels that only mature rounds later. Accurate, calibrated
-models earn emission; uninformed answers and clone farms earn nothing or less
-than the leader.
+models earn emission. Uninformed answers earn nothing, and running clones of a
+model does not raise its operator's share.
 
 Built on **bittensor 11.3.11**, the current SDK. v11 removed Axon, Dendrite and
 Synapse, so the subnet uses its own pydantic protocol with `bittensor.http_auth`
@@ -33,25 +33,27 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
 
    ![final weights](results/final_weights.png)
 
-   - The best honest model (`graph`) earns **0.717** of the weight.
-   - The public baseline and 2 exact clones of it were detected as copies in **40/40** rounds. They are paid as one: with equal histories the three tie and split it, 0.078 each, 0.233 together.
-   - All 7 adversarial miners together earn **0.0495**: random, constant, all-bot, inverted, slow, noisy and single-signal.
-   - Constant, all-bot, inverted and timed-out miners earn exactly **0**.
-   - Rerun on 23 Dec 2026 with the shipped copy-group rule. In 4 of 40 rounds the graph model's answers were close
-     enough to the baseline group to be grouped with it. The old even split then cut graph's reward to a quarter;
-     the new rule pays graph, the only member with its own history (about 0.21 → 0.84 in those 4 rounds). Mostly because of that, graph's weight rose from 0.566 to
-     0.717. The old run is kept as [even split (old rule)](results/even-split-old-rule/SUMMARY.md).
+   - The best model (`graph`) earns **all** of the weight. The payout goes to miners that add something to the
+     combined answer, and here no other miner does: the baseline uses the same signals, only less well.
+   - The public baseline, 2 exact clones of it, a noisy copy and 6 other weak or adversarial miners earn **0**.
+   - This is close to winner-takes-all, and we say so. Miners with really different signals do share: in simulation
+     three specialists earn 0.37 / 0.58 / 0.05 ([CONTRIBUTION.md](results/CONTRIBUTION.md)).
+   - Rerun on 26 Dec 2026 with the contribution payout. Under the earlier rank decay graph earned 0.717; that run is
+     kept as [rank decay (old rule)](results/rank-decay-old-rule/SUMMARY.md).
+   - **It ranks real wallets too.** On the sybil list Hop published for its airdrop (30,000 Arbitrum wallets, 60
+     batches) the shipped graph miner reaches a mean AUC of **0.798**, above 0.5 in 59 of 60 batches, with nothing
+     tuned. It also flags 20.3% of the wallets that kept their airdrop, so it can't exclude wallets by itself.
+     [results/hop/HOP.md](results/hop/HOP.md).
    - **First check on real BNB Chain data.** Three windows of real USDT transfers (600 wallets each, public
      RPC reads only), with a label held back until later: did the wallet sweep funds to a shared collector? Our
      heuristics scored **worse than a coin flip** (AUC 0.25-0.46) on all three, so real data is much harder than
      the synthetic farms. Dev analysis: they flag contract batch payouts, while the label mostly marks wallets withdrawn from exchange-like hot wallets ; a blind holdout of 3 later windows confirmed it (heuristics 0.21–0.30, "big-service funder" flag 0.79–0.86, stricter label empty), so this label does not measure farming and the next step is a better ground truth. Only totals are published; no wallet is named. [results/bnb/BNB.md](results/bnb/BNB.md).
 
-2. **The incentive math has a proof, not only a test.** Rewards are rank-decayed
-   (`0.5**rank`). Any number of miners that are all worse than the leader can
-   never out-earn the leader together. This is property-tested on 200 random
-   populations, and the clone-farm experiment shows the same:
+2. **Clones do not pay.** Miners are paid for what they add to one combined answer, tested on batches it was not
+   fitted on. A clone, with or without noise, adds nothing its source did not. Across 15 farm types and 6 simulated
+   runs, extra clones changed the operator's share by at most +0.02:
 
-   ![clone attack](results/clone_attack.png)
+   ![clone farms](results/clone_attack.png)
 
 3. **Better models are separated as farms get harder.** Difficulty adds jitter,
    decoy actions, multi-hop funding and CEX-routed funding:
@@ -74,7 +76,7 @@ validator: secret seed + block -> challenge (planted farms | delayed wallets | f
         -> signed POST /label to every miner (btauth/1, receiver-bound, replay-protected)
         <- {P(bot), reason code} per wallet
         -> skill = 0.6*(2*AUC-1) + 0.4*(1-LogLoss/ln2); +15% unique-catch bonus
-        -> rank decay 0.5**rank; a near-identical copy group is paid once, to its member with the best own history; EMA per hotkey
+        -> paid by contribution: Shapley share of what each miner adds to the combined answer; EMA per hotkey
         -> every 5 rounds: bt.SetWeights -> Yuma consensus -> emission
 ```
 
@@ -93,9 +95,12 @@ those human groups (see SUMMARY).
 | `sybil_sieve/generator.py` | synthetic world: humans, human groups, sybil farms with difficulty |
 | `sybil_sieve/challenge.py` | batch builder (planted/delayed/filler) and the delayed-label book |
 | `sybil_sieve/reward.py` | AUC, log-loss, skill, unique catches, rank decay, copy detection, EMA |
+| `sybil_sieve/contribution.py` | payout: combined answer, admission test, Shapley split |
 | `sybil_sieve/validator_core.py` | chain-agnostic validator loop shared by testnet and local run |
 | `sybil_sieve/baseline.py`, `strategies.py` | baseline heuristic miner, graph miner, adversaries |
 | `neurons/miner.py`, `neurons/validator.py` | testnet neurons (`ServeAxon`, metagraph caller policy, `SetWeights`) |
+| `sim/contribution.py` | clone farms under the old and new payout |
+| `scripts/hop_track.py` | real-data check on Hop's published sybil list |
 | `sim/run_local.py`, `sim/report.py` | local end-to-end run, experiments, charts, SUMMARY |
 | `scripts/testnet_up.sh` | create subnet, register 3 miners, stake, run |
 | `tests/` | unit tests for scoring, challenges, protocol and signed transport |
@@ -109,6 +114,7 @@ python3 -m venv .venv && . .venv/bin/activate
 pip install -r requirements.txt
 python -m pytest -q                       # unit tests
 python sim/run_local.py --rounds 40       # real signed HTTP, 11 miners, about 5 minutes
+python sim/contribution.py                # clone farms, about 1 minute
 python sim/report.py                      # experiments + charts + results/SUMMARY.md
 ```
 

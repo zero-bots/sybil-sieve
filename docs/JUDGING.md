@@ -17,19 +17,20 @@ Every number in this file comes from a file in `results/` or from a command list
 - **What is rewarded:** skill on wallets whose label the miner can't see. Each batch has 40% planted wallets
   (scored now), 40% delayed-label wallets (scored 3 rounds later, against the answer frozen when it was given)
   and 20% filler (never scored). On the wire all three look the same. See [DESIGN.md](DESIGN.md).
-- **Clone farms can't beat the leader.** Rewards decay by rank (`0.5**rank`). Any number of miners that are
+- **Earlier rule: clone farms can't beat the leader.** Rewards decayed by rank (`0.5**rank`). Any number of miners that are
   all worse than the leader can never out-earn it together. This is property-tested on 200 random populations
-  (`tests/test_reward.py`). In the 40-round local run (rerun 23 Dec 2026 with the shipped payout rule), the baseline and 2 exact copies were detected in 40/40 rounds and shared 0.233, while the best honest model earned 0.717 ([SUMMARY](../results/SUMMARY.md)).
+  (`tests/test_reward.py`). In the 40-round local run (23 Dec 2026), the baseline and 2 exact copies were detected in 40/40 rounds and shared 0.233, while the best honest model earned 0.717 ([SUMMARY](../results/rank-decay-old-rule/SUMMARY.md)).
 - **Update, 26 Dec 2026: noisy clones no longer pay.** The validator now pays each miner for what it adds to a
-  combined answer ([DESIGN.md](DESIGN.md) 4b). Farms of 3 to 19 clones changed their operator's share of emission by at
+  combined answer ([DESIGN.md](DESIGN.md) 4b). Farms of 2 to 19 clones changed their operator's share of emission by at
   most +0.02 in any of 6 simulated runs ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The price is that one model that
-  covers all others takes nearly everything. The local run in SUMMARY.md and the points below used the earlier rule.
+  covers all others takes nearly everything: in the rerun local run `graph` earns 1.0 ([SUMMARY.md](../results/SUMMARY.md)).
+  The points below describe the earlier rule ([its run](../results/rank-decay-old-rule/SUMMARY.md)).
 - **Known weaknesses of the earlier rule, stated openly.** Copies with added noise (sd ≥ 0.1) slip past copy detection. Such a farm
   earned 1.79× what the copied miner earns alone, though still less than the leader.
   - We tested leave-one-out ensemble scoring as a fix (`sim/loo.py`, [LOO.md](../results/LOO.md), same seeds).
     **It does not fix this.** The farm still earns 1.8–5.8× the copied miner alone at every strength tried, and
-    it takes reward from honest second-tier models: at full strength slot_only drops to 0. We are keeping the
-    current scoring.
+    it takes reward from honest second-tier models: at full strength slot_only drops to 0. We kept
+    rank decay until the contribution payout replaced it.
   - The same run found a second weakness: copies of the *leader* cut the leader's reward, because a copy group
     split one reward evenly. **Fixed (23 Dec 2026):** a copy group's reward now goes to the member with the best
     skill history from rounds when it was not in any copy group (the registration block only breaks ties).
@@ -58,7 +59,7 @@ Every number in this file comes from a file in `results/` or from a command list
   - Round files record which payout rule produced them (`payout`). Files from before this change replay with
     the even split, so `verify_rounds.py` still matches them exactly.
 - **Cheap attacks score zero:** constant, all-bot, inverted and timed-out miners get exactly 0; random gets
-  0.0002 (same table).
+  0 too (SUMMARY.md).
 
 ## Technical implementation (25)
 
@@ -71,7 +72,7 @@ Every number in this file comes from a file in `results/` or from a command list
 - **Current SDK.** Built on bittensor 11.3.11 (no Axon/Dendrite): its own pydantic protocol over
   `bittensor.http_auth` signed HTTP, with the `ServeAxon` and `SetWeights` intents. Unregistered callers are
   refused by miners.
-- **Tests:** `pytest` (26 tests: reward math, copy-group payout, challenge generation, transport, empty rounds, BNB labeller).
+- **Tests:** `pytest` (30 tests: reward math, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller).
 
 ## Market and use case (15)
 
