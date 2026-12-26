@@ -1,0 +1,110 @@
+{
+ "batches": 60,
+ "tested": 40,
+ "sure": {
+  "auc": [
+   0.798,
+   0.7747,
+   0.8206
+  ],
+  "caught": [
+   0.7066,
+   0.6693,
+   0.7407
+  ],
+  "wrong": [
+   0.2055,
+   0.177,
+   0.2331
+  ]
+ },
+ "fitted": {
+  "today’s three clues, fitted": {
+   "auc": 0.7728,
+   "gain": [
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "plus steps in the same order": {
+   "auc": 0.7716,
+   "gain": [
+    -0.0012,
+    -0.0056,
+    0.003
+   ]
+  },
+  "plus money sent to one shared address": {
+   "auc": 0.8,
+   "gain": [
+    0.0272,
+    0.0149,
+    0.0441
+   ]
+  },
+  "plus same odd amounts": {
+   "auc": 0.7795,
+   "gain": [
+    0.0066,
+    0.0024,
+    0.0116
+   ]
+  },
+  "plus all three": {
+   "auc": 0.8017,
+   "gain": [
+    0.0289,
+    0.0172,
+    0.0443
+   ]
+  },
+  "all six and the number of transactions": {
+   "auc": 0.8057,
+   "gain": [
+    0.0329,
+    0.0196,
+    0.049
+   ]
+  },
+  "the same, two models by activity": {
+   "auc": 0.7914,
+   "gain": [
+    0.0186,
+    -0.0188,
+    0.0433
+   ]
+  },
+  "today’s miner, not fitted": {
+   "auc": 0.7726,
+   "gain": null
+  }
+ },
+ "early": {
+  "1": {
+   "auc": 0.7019,
+   "caught": 0.7388,
+   "wrong": 0.4122
+  },
+  "7": {
+   "auc": 0.7252,
+   "caught": 0.7328,
+   "wrong": 0.3531
+  },
+  "30": {
+   "auc": 0.763,
+   "caught": 0.7248,
+   "wrong": 0.2818
+  },
+  "60": {
+   "auc": 0.777,
+   "caught": 0.7195,
+   "wrong": 0.2512
+  },
+  "90": {
+   "auc": 0.7935,
+   "caught": 0.7224,
+   "wrong": 0.2268
+  }
+ }
+}

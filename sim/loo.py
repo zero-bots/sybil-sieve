@@ -39,7 +39,7 @@ def score(P: np.ndarray, y: np.ndarray, L: float) -> np.ndarray:
 
 
 def run(rounds=20, sigmas=(0.0, 0.1, 0.2, 0.3), Ls=(0.0, 0.5, 1.0), n_clones=3):
-    chs = [build_challenge("attack", r) for r in range(rounds)]
+    chs = [build_challenge("attack", r, version=1) for r in range(rounds)]
     base = [(vec("graph", ch), vec("baseline", ch), vec("slot_only", ch), ch.labels) for ch in chs]
     rows = []
     for L in Ls:

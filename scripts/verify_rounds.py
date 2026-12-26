@@ -41,7 +41,8 @@ def main() -> int:
             anchor = anchor or rd["anchor"]
             links.append(rd["link"])
             bad_seed += seed_for(rd["link"], rd["block_hash"]) != rd["seed"] or rd["anchor"] != anchor
-        ch = build_challenge(rd["seed"], rd["round"], batch_size=rd["batch"], difficulty=rd["difficulty"])
+        ch = build_challenge(rd["seed"], rd["round"], batch_size=rd["batch"], difficulty=rd["difficulty"],
+                             version=rd.get("generator", 1))
         core.step(ch, rd["hotkeys"], rd["answers"], rd.get("reg_blocks"))
         sw = sets.get(rd["round"])
         if sw:

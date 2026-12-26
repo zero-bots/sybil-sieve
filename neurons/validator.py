@@ -103,7 +103,7 @@ async def main():
             if a.rounds_dir:
                 Path(a.rounds_dir).mkdir(parents=True, exist_ok=True)
                 Path(a.rounds_dir, f"round_{rnd:05d}.json").write_text(json.dumps(dict(
-                    round=rnd, block=block, block_hash=block_hash, anchor=chain.anchor, link=chain.link(rnd), seed=seed, batch=a.batch, difficulty=a.difficulty,
+                    round=rnd, block=block, block_hash=block_hash, anchor=chain.anchor, link=chain.link(rnd), seed=seed, batch=a.batch, difficulty=a.difficulty, generator=2,
                     hotkeys=[n.hotkey for n in miners], uids=[n.uid for n in miners], reg_blocks=regs, payout=core.payout,
                     answers=[r for r, _ in res])))
 

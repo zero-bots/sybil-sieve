@@ -33,11 +33,11 @@ class Challenge:
     kind: list[str]          # hidden; for charts only
 
 
-def build_challenge(secret: str, rnd: int, batch_size: int = 160, difficulty: float = 0.4) -> Challenge:
+def build_challenge(secret: str, rnd: int, batch_size: int = 160, difficulty: float = 0.4, version: int = 2) -> Challenge:
     seed = int(hashlib.sha256(f"{secret}:{rnd}".encode()).hexdigest()[:12], 16)
     rng = random.Random(seed)
     world = make_world(seed, n_humans=batch_size, n_clusters=max(3, batch_size // 25),
-                       n_human_groups=max(2, batch_size // 40), difficulty=difficulty)
+                       n_human_groups=max(2, batch_size // 40), difficulty=difficulty, version=version)
     # whole clusters go in together: real customers ask about a claimant list, not one wallet
     wallets = list(world.labels)
     rng.shuffle(wallets)

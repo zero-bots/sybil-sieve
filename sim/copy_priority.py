@@ -60,7 +60,7 @@ def simulate(rule, roster, base, sd, rng):
 
 
 def main():
-    chs = [build_challenge("attack", r) for r in range(20)]
+    chs = [build_challenge("attack", r, version=1) for r in range(20)]
     base = [({s: vec(s, ch) for s in ("graph", "baseline", "slot_only")}, ch.labels) for ch in chs]
     G = lambda name, reg, strat="graph", src=None, start=0: (name, reg, strat, src, start)  # noqa: E731
     scen = {

@@ -4,42 +4,42 @@
 
 | farm | old: one hotkey | old: farm | new: one hotkey | new: farm | new: worst secret, farm minus one hotkey |
 |---|---|---|---|---|---|
-| runner-up, 3 clones, noise sd 0.0 | 0.288 | 0.287 | 0.000 | 0.000 | +0.000 |
-| runner-up, 3 clones, noise sd 0.1 | 0.288 | 0.433 | 0.000 | 0.002 | +0.020 |
-| runner-up, 3 clones, noise sd 0.2 | 0.288 | 0.438 | 0.000 | 0.002 | +0.018 |
-| runner-up, 3 clones, noise sd 0.3 | 0.288 | 0.425 | 0.000 | 0.000 | +0.000 |
-| runner-up, 19 clones, noise sd 0.1 | 0.288 | 0.450 | 0.000 | 0.004 | +0.046 |
-| runner-up, 19 clones, noise sd 0.2 | 0.288 | 0.462 | 0.000 | 0.002 | +0.018 |
-| leader, 3 clones, noise sd 0.1 | 0.712 | 0.962 | 1.000 | 0.987 | +0.000 |
-| leader, 3 clones, noise sd 0.2 | 0.712 | 0.916 | 1.000 | 1.000 | +0.000 |
-| leader, 19 clones, noise sd 0.2 | 0.712 | 0.981 | 1.000 | 1.000 | +0.000 |
-| specialist, 3 clones, noise sd 0.1 | 0.535 | 0.770 | 0.383 | 0.381 | +0.013 |
-| specialist, 3 clones, noise sd 0.2 | 0.535 | 0.683 | 0.383 | 0.384 | +0.011 |
-| specialist, 19 clones, noise sd 0.2 | 0.535 | 0.771 | 0.383 | 0.383 | +0.014 |
-| specialist, 3 clones, remapped | 0.535 | 0.664 | 0.383 | 0.130 | +0.042 |
-| specialist, 3 clones, 20% blanked | 0.535 | 0.723 | 0.383 | 0.384 | +0.011 |
-| specialist, 2 clones, opposite noise | 0.535 | 0.661 | 0.383 | 0.383 | +0.002 |
+| runner-up, 3 clones, noise sd 0.0 | 0.405 | 0.434 | 0.009 | 0.000 | +0.000 |
+| runner-up, 3 clones, noise sd 0.1 | 0.405 | 0.569 | 0.009 | 0.003 | +0.000 |
+| runner-up, 3 clones, noise sd 0.2 | 0.405 | 0.535 | 0.009 | 0.009 | +0.000 |
+| runner-up, 3 clones, noise sd 0.3 | 0.405 | 0.511 | 0.009 | 0.009 | +0.000 |
+| runner-up, 19 clones, noise sd 0.1 | 0.405 | 0.628 | 0.009 | 0.008 | +0.000 |
+| runner-up, 19 clones, noise sd 0.2 | 0.405 | 0.585 | 0.009 | 0.009 | +0.000 |
+| leader, 3 clones, noise sd 0.1 | 0.595 | 0.793 | 0.991 | 0.911 | +0.000 |
+| leader, 3 clones, noise sd 0.2 | 0.595 | 0.725 | 0.991 | 0.991 | +0.000 |
+| leader, 19 clones, noise sd 0.2 | 0.595 | 0.793 | 0.991 | 0.993 | +0.031 |
+| specialist, 3 clones, noise sd 0.1 | 0.307 | 0.450 | 0.068 | 0.073 | +0.043 |
+| specialist, 3 clones, noise sd 0.2 | 0.307 | 0.396 | 0.068 | 0.063 | +0.009 |
+| specialist, 19 clones, noise sd 0.2 | 0.307 | 0.471 | 0.068 | 0.054 | +0.031 |
+| specialist, 3 clones, remapped | 0.307 | 0.331 | 0.068 | 0.060 | +0.017 |
+| specialist, 3 clones, 20% blanked | 0.307 | 0.416 | 0.068 | 0.069 | +0.013 |
+| specialist, 2 clones, opposite noise | 0.307 | 0.383 | 0.068 | 0.061 | +0.041 |
 
-Known limit, really different models: an operator running graph plus two other models earns 1.000 against 1.000 with graph alone (old payout: 0.700 against 0.642). Those models add information, so they are paid.
+Known limit, really different models: an operator running graph plus two other models earns 0.958 against 0.956 with graph alone (old payout: 0.571 against 0.528). Those models add information, so they are paid.
 
 Someone else copies the leader (share of emission: leader / all copiers). A: three new hotkeys from round 10. B: an older, weaker miner from round 10. D: the leader is new at round 10 and an established miner copies it at once.
 
 | case | noise sd | old: leader / copiers | new: leader / copiers |
 |---|---|---|---|
-| A | 0.0 | 0.941 / 0.000 | 1.000 / 0.000 |
-| A | 0.1 | 0.588 / 0.367 | 0.996 / 0.004 |
-| B | 0.0 | 0.823 / 0.004 | 1.000 / 0.000 |
-| B | 0.1 | 0.678 / 0.176 | 1.000 / 0.000 |
-| D | 0.0 | 0.000 / 0.865 | 0.079 / 0.917 |
-| D | 0.1 | 0.662 / 0.228 | 0.479 / 0.514 |
+| A | 0.0 | 0.724 / 0.000 | 0.864 / 0.000 |
+| A | 0.1 | 0.441 / 0.348 | 0.978 / 0.001 |
+| B | 0.0 | 0.655 / 0.005 | 0.863 / 0.000 |
+| B | 0.1 | 0.504 / 0.206 | 0.977 / 0.000 |
+| D | 0.0 | 0.000 / 0.847 | 0.000 / 0.837 |
+| D | 0.1 | 0.591 / 0.295 | 0.630 / 0.153 |
 
 Honest miners only:
 
 | population | miner | old | new |
 |---|---|---|---|
-| three specialists | fund | 0.535 | 0.383 |
-| three specialists | slot | 0.344 | 0.570 |
-| three specialists | script | 0.120 | 0.047 |
-| general models | graph | 0.643 | 1.000 |
-| general models | baseline | 0.261 | 0.000 |
-| general models | slot | 0.096 | 0.000 |
+| three specialists | fund | 0.307 | 0.068 |
+| three specialists | slot | 0.525 | 0.889 |
+| three specialists | script | 0.168 | 0.043 |
+| general models | graph | 0.528 | 0.956 |
+| general models | baseline | 0.365 | 0.006 |
+| general models | slot | 0.107 | 0.038 |

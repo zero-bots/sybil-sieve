@@ -1,0 +1,2982 @@
+{
+ "secrets": [
+  "attack",
+  "s1",
+  "s2",
+  "s3",
+  "s4",
+  "s5",
+  "fresh0",
+  "fresh1",
+  "fresh2",
+  "fresh3",
+  "fresh4",
+  "fresh5"
+ ],
+ "mean": {
+  "record|runner-up, 3 clones, noise sd 0.0": [
+   0.288319834145045,
+   0.28748439932902264,
+   0.28748439932902264
+  ],
+  "record|runner-up, 3 clones, noise sd 0.1": [
+   0.288319834145045,
+   0.43289239378134897,
+   0.1965994939607448
+  ],
+  "record|runner-up, 3 clones, noise sd 0.2": [
+   0.288319834145045,
+   0.4383347912168718,
+   0.22276393466957567
+  ],
+  "record|runner-up, 3 clones, noise sd 0.3": [
+   0.288319834145045,
+   0.42478977919996846,
+   0.2329797724121043
+  ],
+  "record|runner-up, 19 clones, noise sd 0.1": [
+   0.288319834145045,
+   0.45005063570540527,
+   0.08210467393290696
+  ],
+  "record|runner-up, 19 clones, noise sd 0.2": [
+   0.288319834145045,
+   0.4617521263157533,
+   0.19197619530957485
+  ],
+  "record|leader, 3 clones, noise sd 0.1": [
+   0.7115928811546944,
+   0.9619671917683074,
+   0.4878528754644733
+  ],
+  "record|leader, 3 clones, noise sd 0.2": [
+   0.7115928811546944,
+   0.9155741130588594,
+   0.5412785752730037
+  ],
+  "record|leader, 19 clones, noise sd 0.2": [
+   0.7115928811546944,
+   0.9813652855199236,
+   0.5104902419921238
+  ],
+  "record|specialist, 3 clones, noise sd 0.1": [
+   0.5354496586529761,
+   0.769651469315971,
+   0.35563895575172366
+  ],
+  "record|specialist, 3 clones, noise sd 0.2": [
+   0.5354496586529761,
+   0.6826325323591158,
+   0.4528277538627758
+  ],
+  "record|specialist, 19 clones, noise sd 0.2": [
+   0.5354496586529761,
+   0.7713852991538869,
+   0.382446818714325
+  ],
+  "record|specialist, 3 clones, remapped": [
+   0.5354496586529761,
+   0.6641725706598397,
+   0.6641725706598397
+  ],
+  "record|specialist, 3 clones, 20% blanked": [
+   0.5354496586529761,
+   0.723090891646458,
+   0.42079467801318166
+  ],
+  "record|specialist, 2 clones, opposite noise": [
+   0.5354496586529761,
+   0.6614083933630217,
+   0.4634204474318693
+  ],
+  "record|split": [
+   0.6424739889912271,
+   0.6995099558224106
+  ],
+  "record|copied A 0.0": [
+   0.9410214660983116,
+   0.0
+  ],
+  "record|copied A 0.1": [
+   0.587632317703571,
+   0.36722405230140276
+  ],
+  "record|copied B 0.0": [
+   0.8226426209889278,
+   0.004310510024960634
+  ],
+  "record|copied B 0.1": [
+   0.6779040229910955,
+   0.17643804056977475
+  ],
+  "record|copied D 0.0": [
+   0.0,
+   0.8650589072790186
+  ],
+  "record|copied D 0.1": [
+   0.6615676900314799,
+   0.2284702077814317
+  ],
+  "record|three specialists": [
+   0.5354496586529761,
+   0.3443462884771901,
+   0.12020405286983367
+  ],
+  "record|general models": [
+   0.6425531703435315,
+   0.26099430246925387,
+   0.09645252718721468
+  ],
+  "contribution|runner-up, 3 clones, noise sd 0.0": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "contribution|runner-up, 3 clones, noise sd 0.1": [
+   0.0,
+   0.0016335745562139979,
+   0.0
+  ],
+  "contribution|runner-up, 3 clones, noise sd 0.2": [
+   0.0,
+   0.0015380580560293109,
+   0.0
+  ],
+  "contribution|runner-up, 3 clones, noise sd 0.3": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "contribution|runner-up, 19 clones, noise sd 0.1": [
+   0.0,
+   0.0038419212066336896,
+   0.0
+  ],
+  "contribution|runner-up, 19 clones, noise sd 0.2": [
+   0.0,
+   0.0015115963812039014,
+   0.0
+  ],
+  "contribution|leader, 3 clones, noise sd 0.1": [
+   1.0,
+   0.9867482805116196,
+   0.03192828135805081
+  ],
+  "contribution|leader, 3 clones, noise sd 0.2": [
+   1.0,
+   1.0,
+   0.995643944026893
+  ],
+  "contribution|leader, 19 clones, noise sd 0.2": [
+   1.0,
+   1.0,
+   0.9959326413406483
+  ],
+  "contribution|specialist, 3 clones, noise sd 0.1": [
+   0.38293418562967396,
+   0.38080952357509595,
+   0.37745091952622306
+  ],
+  "contribution|specialist, 3 clones, noise sd 0.2": [
+   0.38293418562967396,
+   0.3838118378639868,
+   0.38314957157578666
+  ],
+  "contribution|specialist, 19 clones, noise sd 0.2": [
+   0.38293418562967396,
+   0.3831573475439751,
+   0.37667408537385927
+  ],
+  "contribution|specialist, 3 clones, remapped": [
+   0.38293418562967396,
+   0.12973996572417298,
+   0.12853621198207513
+  ],
+  "contribution|specialist, 3 clones, 20% blanked": [
+   0.38293418562967396,
+   0.3843533192723521,
+   0.3792220525127092
+  ],
+  "contribution|specialist, 2 clones, opposite noise": [
+   0.38293418562967396,
+   0.3826232610446551,
+   0.38018010227560434
+  ],
+  "contribution|split": [
+   1.0,
+   1.0
+  ],
+  "contribution|copied A 0.0": [
+   1.0,
+   0.0
+  ],
+  "contribution|copied A 0.1": [
+   0.9963964467098413,
+   0.003603553290158738
+  ],
+  "contribution|copied B 0.0": [
+   1.0,
+   0.0
+  ],
+  "contribution|copied B 0.1": [
+   1.0,
+   0.0
+  ],
+  "contribution|copied D 0.0": [
+   0.07949126364313076,
+   0.9173984861237813
+  ],
+  "contribution|copied D 0.1": [
+   0.479006076283144,
+   0.5141628686544023
+  ],
+  "contribution|three specialists": [
+   0.38293418562967396,
+   0.5697673796572958,
+   0.047298434713030024
+  ],
+  "contribution|general models": [
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ "runs": [
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.30868159206218865,
+    0.3076879902037793,
+    0.3076879902037793
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.30868159206218865,
+    0.44630150167049787,
+    0.2151044850179859
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.30868159206218865,
+    0.44892788099081277,
+    0.23607319181389452
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.30868159206218865,
+    0.43558430666511494,
+    0.2518772666993443
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.30868159206218865,
+    0.46162712020614993,
+    0.05706949860140581
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.30868159206218865,
+    0.47050357837363493,
+    0.20704522625211488
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.6913184079378112,
+    0.9574579008517446,
+    0.46739200803890946
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.6913184079378112,
+    0.9147405959489614,
+    0.530509200726308
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.6913184079378112,
+    0.9787898756380305,
+    0.5018829539421057
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.49790870897418804,
+    0.7043302060560093,
+    0.33802809363760267
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.49790870897418804,
+    0.6342533951084517,
+    0.4233612320957403
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.49790870897418804,
+    0.7033308651627763,
+    0.36874729298496367
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.49790870897418804,
+    0.5853215795386589,
+    0.5853215795386589
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.49790870897418804,
+    0.6732569983659648,
+    0.40252671012207175
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.49790870897418804,
+    0.6220304971279262,
+    0.4330853033291751
+   ],
+   "record|split": [
+    0.6262869751513437,
+    0.6769024098634031
+   ],
+   "record|copied A 0.0": [
+    0.93598213801103,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.37455389899418445,
+    0.5762784101159211
+   ],
+   "record|copied B 0.0": [
+    0.808672182919123,
+    0.0043451242498874065
+   ],
+   "record|copied B 0.1": [
+    0.6436865654263936,
+    0.2039036512603294
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8656776657210076
+   ],
+   "record|copied D 0.1": [
+    0.6514583524169663,
+    0.24292716860291122
+   ],
+   "record|three specialists": [
+    0.49790870897418804,
+    0.39074697592910174,
+    0.1113443150967102
+   ],
+   "record|general models": [
+    0.6262869751513437,
+    0.2803732273838124,
+    0.09333979746484403
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.23018636233965556,
+    0.23018636233965556,
+    0.23018636233965556
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.23018636233965556,
+    0.23018636233965556,
+    0.23018636233965556
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.23018636233965556,
+    0.2438563702611863,
+    0.2284949638093317
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.23018636233965556,
+    0.0,
+    0.0
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.23018636233965556,
+    0.23018636233965556,
+    0.23018636233965556
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.23018636233965556,
+    0.23018636233965556,
+    0.23018636233965556
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.07904500442121723,
+    0.9209549955787828
+   ],
+   "contribution|copied D 0.1": [
+    0.6692491263752565,
+    0.33075087362474354
+   ],
+   "contribution|three specialists": [
+    0.23018636233965556,
+    0.7572975304776532,
+    0.01251610718269117
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.28103934431146765,
+    0.28024599772985787,
+    0.28024599772985787
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.28103934431146765,
+    0.42677714381872267,
+    0.19175371863821583
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.28103934431146765,
+    0.43456227851121415,
+    0.21809637791933206
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.28103934431146765,
+    0.4208856009662554,
+    0.22648862458720992
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.28103934431146765,
+    0.43676087654243095,
+    0.07658573984933387
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.28103934431146765,
+    0.4578821110106487,
+    0.1826116345332828
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7189606556885323,
+    0.9656521140202851,
+    0.600088470173856
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7189606556885323,
+    0.9087323936291842,
+    0.5413616246522883
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7189606556885323,
+    0.9779104875221795,
+    0.5065060849018116
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5477262485058236,
+    0.8041683609460564,
+    0.3272072454201188
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5477262485058236,
+    0.7230731409087355,
+    0.47165857954431295
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5477262485058236,
+    0.8157505108951602,
+    0.37507533390380077
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5477262485058236,
+    0.7003232658101749,
+    0.7003232658101749
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5477262485058236,
+    0.7503960944947318,
+    0.42275514429861116
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5477262485058236,
+    0.6900966923750109,
+    0.4674647178513053
+   ],
+   "record|split": [
+    0.6492023399858332,
+    0.7077333743007344
+   ],
+   "record|copied A 0.0": [
+    0.9437707305935892,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6383024129246445,
+    0.32272555009604914
+   ],
+   "record|copied B 0.0": [
+    0.8282823306378955,
+    0.004232905384989286
+   ],
+   "record|copied B 0.1": [
+    0.683817233531451,
+    0.17785644933330078
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8663647275886858
+   ],
+   "record|copied D 0.1": [
+    0.6574163830748787,
+    0.23355659218457472
+   ],
+   "record|three specialists": [
+    0.5477262485058236,
+    0.3409514540471244,
+    0.11132229744705177
+   ],
+   "record|general models": [
+    0.6492023399858332,
+    0.2543325386893023,
+    0.0964651213248647
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    0.8613911541282013,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.24196470418914945,
+    0.24196470418914945,
+    0.24196470418914945
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.24196470418914945,
+    0.24196470418914945,
+    0.24196470418914945
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.24196470418914945,
+    0.25144953939753345,
+    0.23400441803299282
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.24196470418914945,
+    0.0,
+    0.0
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.24196470418914945,
+    0.25272449436914696,
+    0.2331671236947182
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.24196470418914945,
+    0.24196470418914945,
+    0.24196470418914945
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.0,
+    1.0
+   ],
+   "contribution|copied D 0.1": [
+    0.2702244594057823,
+    0.7297755405942177
+   ],
+   "contribution|three specialists": [
+    0.24196470418914945,
+    0.5503304301170318,
+    0.2077048656938188
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.29891926453965717,
+    0.2980739339428239,
+    0.2980739339428239
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.29891926453965717,
+    0.4348496779205222,
+    0.20613568685475556
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.29891926453965717,
+    0.4449712749663076,
+    0.2334464069855005
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.29891926453965717,
+    0.43210010583576647,
+    0.24202038753936556
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.29891926453965717,
+    0.456950191189649,
+    0.09317618376746098
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.29891926453965717,
+    0.4677667994252165,
+    0.19978328361874986
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7010807354603429,
+    0.9558834272778921,
+    0.4446623427385624
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7010807354603429,
+    0.9062579008675005,
+    0.5363913572601475
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7010807354603429,
+    0.9751307492269508,
+    0.5006320916661273
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5216709745117062,
+    0.7653755947726782,
+    0.37436401432533883
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5216709745117062,
+    0.6622035544094622,
+    0.45569927033386026
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5216709745117062,
+    0.7616035942486611,
+    0.37379004228861135
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5216709745117062,
+    0.6617528460705169,
+    0.6617528460705169
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5216709745117062,
+    0.7066589694537895,
+    0.405081506914948
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5216709745117062,
+    0.6411340981363045,
+    0.4594203678134047
+   ],
+   "record|split": [
+    0.6344167911480567,
+    0.6929043386395568
+   ],
+   "record|copied A 0.0": [
+    0.9371293935324136,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6792926705108305,
+    0.2661532832702433
+   ],
+   "record|copied B 0.0": [
+    0.8150711834795846,
+    0.004156460093023234
+   ],
+   "record|copied B 0.1": [
+    0.6790761085387825,
+    0.1663571523598244
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8661328945942419
+   ],
+   "record|copied D 0.1": [
+    0.6736767327859912,
+    0.2161174295235615
+   ],
+   "record|three specialists": [
+    0.5216709745117062,
+    0.33571522803932896,
+    0.14261379744896488
+   ],
+   "record|general models": [
+    0.6344167911480567,
+    0.2711858106328779,
+    0.09439739821906531
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.4688581648086709,
+    0.4688581648086709,
+    0.4688581648086709
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.4688581648086709,
+    0.4688581648086709,
+    0.4688581648086709
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.4688581648086709,
+    0.4688581648086709,
+    0.4688581648086709
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.4688581648086709,
+    0.22012143242104046,
+    0.22012143242104046
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.4688581648086709,
+    0.4688581648086709,
+    0.4688581648086709
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.4688581648086709,
+    0.4688581648086709,
+    0.4688581648086709
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.0,
+    0.9778309212785737
+   ],
+   "contribution|copied D 0.1": [
+    0.42387848302947606,
+    0.5512805897286952
+   ],
+   "contribution|three specialists": [
+    0.4688581648086709,
+    0.5311418351913291,
+    0.0
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.28863920751555655,
+    0.28782478319849647,
+    0.28782478319849647
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.28863920751555655,
+    0.44420336373055047,
+    0.19498848916486036
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.28863920751555655,
+    0.438339497701812,
+    0.22700992326168587
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.28863920751555655,
+    0.42354762183865485,
+    0.23374932018515868
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.28863920751555655,
+    0.45340610334598175,
+    0.06542988352973489
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.28863920751555655,
+    0.4612907576705836,
+    0.1983374786919379
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7106330618486546,
+    0.9628609544135526,
+    0.39032932554291866
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7106330618486546,
+    0.9133686459734827,
+    0.5439528271902401
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7106330618486546,
+    0.9793672645569105,
+    0.505154625596159
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.49878103185544215,
+    0.726912782252618,
+    0.32631507196577153
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.49878103185544215,
+    0.6400611894492743,
+    0.4261833643797287
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.49878103185544215,
+    0.7243724684624389,
+    0.36788079511259875
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.49878103185544215,
+    0.6068692166585553,
+    0.6068692166585553
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.49878103185544215,
+    0.6839305343119632,
+    0.3983501674594405
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.49878103185544215,
+    0.6157165220487509,
+    0.4354965518028856
+   ],
+   "record|split": [
+    0.6416617840214219,
+    0.6918534415085614
+   ],
+   "record|copied A 0.0": [
+    0.9421834590005327,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6047129502343056,
+    0.3540012473433798
+   ],
+   "record|copied B 0.0": [
+    0.822190128508583,
+    0.0044013375433081805
+   ],
+   "record|copied B 0.1": [
+    0.6755158820502143,
+    0.17822356532916941
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8649616231181216
+   ],
+   "record|copied D 0.1": [
+    0.5510553499004864,
+    0.339220242343909
+   ],
+   "record|three specialists": [
+    0.49878103185544215,
+    0.3828395677775841,
+    0.11837940036697374
+   ],
+   "record|general models": [
+    0.642320183438034,
+    0.26118257276176104,
+    0.09649724380020505
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.019602894674567974,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.01845669667235173,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.04610305447960428,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.018139156574446817,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    0.9999999999999999,
+    0.1586422773221941
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0000000000000002,
+    0.9477273283227159
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    0.9511916960877798
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.41689726143266004,
+    0.41689726143266004,
+    0.41689726143266004
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.41689726143266004,
+    0.41689726143266004,
+    0.41689726143266004
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.41689726143266004,
+    0.42713439002773296,
+    0.4243232631771403
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.41689726143266004,
+    0.10138725855676192,
+    0.10138725855676192
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.41689726143266004,
+    0.41689726143266004,
+    0.41689726143266004
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.41689726143266004,
+    0.41689726143266004,
+    0.41689726143266004
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.11192812437310115,
+    0.8880718756268988
+   ],
+   "contribution|copied D 0.1": [
+    0.27668884383869635,
+    0.7233111561613037
+   ],
+   "contribution|three specialists": [
+    0.41689726143266004,
+    0.4915790008205307,
+    0.09152373774680922
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.2860039131238425,
+    0.2852436262485932,
+    0.2852436262485932
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.2860039131238425,
+    0.43589478926123004,
+    0.1916481810036603
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.2860039131238425,
+    0.4378625041900041,
+    0.21996154557950973
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.2860039131238425,
+    0.42458365241159945,
+    0.23050982263720754
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.2860039131238425,
+    0.4424096290552928,
+    0.11283244252407006
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.2860039131238425,
+    0.46067325625720335,
+    0.18588432197646024
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7139960868761578,
+    0.9587268011692386,
+    0.4801134680238861
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7139960868761578,
+    0.9142843577543316,
+    0.5456226413384
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7139960868761578,
+    0.9803675158220451,
+    0.5102358786369274
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5601287718980152,
+    0.8067914691564722,
+    0.36382348250997615
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5601287718980152,
+    0.7018569584758825,
+    0.4648008958891502
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5601287718980152,
+    0.8012664132982911,
+    0.4128680829427869
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5601287718980152,
+    0.72451376381752,
+    0.72451376381752
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5601287718980152,
+    0.7499541018615477,
+    0.4563620767192555
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5601287718980152,
+    0.6884810695111676,
+    0.49425476760784415
+   ],
+   "record|split": [
+    0.6432919060972033,
+    0.7049260891369896
+   ],
+   "record|copied A 0.0": [
+    0.9407652224223149,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6597534380665852,
+    0.2928212504085195
+   ],
+   "record|copied B 0.0": [
+    0.8238612311899649,
+    0.004407030057240757
+   ],
+   "record|copied B 0.1": [
+    0.6812277133475187,
+    0.17254212453471002
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8631272715759483
+   ],
+   "record|copied D 0.1": [
+    0.6549114472766226,
+    0.2331898436523018
+   ],
+   "record|three specialists": [
+    0.5601287718980152,
+    0.332044823433033,
+    0.10782640466895177
+   ],
+   "record|general models": [
+    0.6432919060972033,
+    0.25852177050205427,
+    0.09818632340074224
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    0.9795882120112334,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.46560416887373063,
+    0.46560416887373063,
+    0.46560416887373063
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.46560416887373063,
+    0.46560416887373063,
+    0.46560416887373063
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.46560416887373063,
+    0.46560416887373063,
+    0.46560416887373063
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.46560416887373063,
+    0.10514697281718728,
+    0.10514697281718728
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.46560416887373063,
+    0.46560416887373063,
+    0.46560416887373063
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.46560416887373063,
+    0.46560416887373063,
+    0.46560416887373063
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.09961751676641986,
+    0.9003824832335802
+   ],
+   "contribution|copied D 0.1": [
+    0.21849731864584632,
+    0.7815026813541538
+   ],
+   "contribution|three specialists": [
+    0.4656041688737306,
+    0.5302574485509272,
+    0.004138382575342161
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.28788873036692453,
+    0.28714904026723265,
+    0.28714904026723265
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.28788873036692453,
+    0.425109674301378,
+    0.19888042757978877
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.28788873036692453,
+    0.439467763213786,
+    0.22349795874816186
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.28788873036692453,
+    0.42677029046638054,
+    0.23186343988032615
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.28788873036692453,
+    0.44253656051533047,
+    0.038592599549230056
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.28788873036692453,
+    0.46190411299825773,
+    0.195216449684152
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7121112696330755,
+    0.955728465518772,
+    0.23896982065037625
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7121112696330755,
+    0.8996522829415385,
+    0.5451258805249407
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7121112696330755,
+    0.9738535809804043,
+    0.5205031283256801
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.581668038349202,
+    0.8392218167315038,
+    0.3717317172419371
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.581668038349202,
+    0.7456918799327237,
+    0.4861014690349437
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.581668038349202,
+    0.838828172080091,
+    0.4040832758351984
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.581668038349202,
+    0.7456306259838712,
+    0.7456306259838712
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.581668038349202,
+    0.7905264954897498,
+    0.46123513878439687
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.581668038349202,
+    0.7254136975743595,
+    0.4885903761812417
+   ],
+   "record|split": [
+    0.6433007179122281,
+    0.7073602274739146
+   ],
+   "record|copied A 0.0": [
+    0.9403725332859596,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.16959158787043818,
+    0.780051978010159
+   ],
+   "record|copied B 0.0": [
+    0.8227872658586364,
+    0.004175998777778927
+   ],
+   "record|copied B 0.1": [
+    0.6885163827922077,
+    0.1566461136454277
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8656141408979122
+   ],
+   "record|copied D 0.1": [
+    0.68036911718944,
+    0.20825031577150885
+   ],
+   "record|three specialists": [
+    0.581668038349202,
+    0.29769879647966907,
+    0.12063316517112885
+   ],
+   "record|general models": [
+    0.6433007179122281,
+    0.26061988835739597,
+    0.09607939373037584
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    1.0000000000000002,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.39340231350019633,
+    0.39340231350019633,
+    0.39340231350019633
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.39340231350019633,
+    0.39340231350019633,
+    0.39340231350019633
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.39340231350019633,
+    0.3632858631337634,
+    0.33219538713676655
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.39340231350019633,
+    0.4084070657895296,
+    0.4084070657895296
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.39340231350019633,
+    0.39865785868326054,
+    0.3718318237062981
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.39340231350019633,
+    0.3949402874588817,
+    0.3686321836409068
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    0.96133184648347,
+    0.03866815351652986
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.1986644463533658,
+    0.801335553646634
+   ],
+   "contribution|copied D 0.1": [
+    0.7973032547315999,
+    0.17434349852546566
+   ],
+   "contribution|three specialists": [
+    0.39340231350019633,
+    0.6065976864998037,
+    0.0
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.284330990091417,
+    0.2834827747149122,
+    0.2834827747149122
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.284330990091417,
+    0.42372231831073515,
+    0.18262463484355304
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.284330990091417,
+    0.43587055262183966,
+    0.22023246021411547
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.284330990091417,
+    0.4222504430316378,
+    0.22960108162389092
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.284330990091417,
+    0.4543610059994986,
+    0.06208770519907149
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.284330990091417,
+    0.45922684433889516,
+    0.1838464203684019
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7156690099085831,
+    0.9670175134470234,
+    0.5123170427203544
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7156690099085831,
+    0.9157231354293595,
+    0.543568618398761
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7156690099085831,
+    0.9838829409582992,
+    0.5134741539001039
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5366079881529113,
+    0.7509123410172649,
+    0.3503759003874417
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5366079881529113,
+    0.6773832246476746,
+    0.45723901553797514
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5366079881529113,
+    0.7635035779977416,
+    0.3926084054588129
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5366079881529113,
+    0.6680780041486887,
+    0.6680780041486887
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5366079881529113,
+    0.7208373697722834,
+    0.42897726410117343
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5366079881529113,
+    0.6505040572316791,
+    0.4750436926291412
+   ],
+   "record|split": [
+    0.6452634466617335,
+    0.7030622012746124
+   ],
+   "record|copied A 0.0": [
+    0.9431248275900057,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6801841979370815,
+    0.277006583282958
+   ],
+   "record|copied B 0.0": [
+    0.8259238026417666,
+    0.004431996186140106
+   ],
+   "record|copied B 0.1": [
+    0.6688962013863354,
+    0.18978941247156733
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8638814524365607
+   ],
+   "record|copied D 0.1": [
+    0.6704894439252139,
+    0.22024883512737956
+   ],
+   "record|three specialists": [
+    0.5366079881529113,
+    0.333956127316298,
+    0.12943588453079075
+   ],
+   "record|general models": [
+    0.6452634466617335,
+    0.25695977037199735,
+    0.09777678296626932
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    1.0000000000000002,
+    0.01610428306449605
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.32114752467560115,
+    0.2825357917717439,
+    0.25309871491525404
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.32114752467560115,
+    0.32114752467560115,
+    0.32114752467560115
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.32114752467560115,
+    0.31127200558093776,
+    0.31031283561099
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.32114752467560115,
+    0.36354568460831604,
+    0.36354568460831604
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.32114752467560115,
+    0.32114752467560115,
+    0.32114752467560115
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.32114752467560115,
+    0.32114752467560115,
+    0.32114752467560115
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.03626443665621778,
+    0.9485816392681551
+   ],
+   "contribution|copied D 0.1": [
+    0.554768543760545,
+    0.4222769674760344
+   ],
+   "contribution|three specialists": [
+    0.32114752467560115,
+    0.6788524753243989,
+    0.0
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.28642135885540265,
+    0.2853898789656224,
+    0.2853898789656224
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.28642135885540265,
+    0.43499769143190714,
+    0.19176813788544023
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.28642135885540265,
+    0.4349614317913088,
+    0.2149436360077565
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.28642135885540265,
+    0.4206006435848882,
+    0.23260603327822235
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.28642135885540265,
+    0.4542552389528957,
+    0.08992825949181252
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.28642135885540265,
+    0.4610577908653311,
+    0.18887371153779312
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7135786411445972,
+    0.965618593161615,
+    0.6518126921384895
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7135786411445972,
+    0.934171496856784,
+    0.533273755212918
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7135786411445972,
+    0.9922328458234891,
+    0.5074295617002761
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5154006925759684,
+    0.7375643210589095,
+    0.3485720989567923
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5154006925759684,
+    0.662607589914361,
+    0.4307476651279233
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5154006925759684,
+    0.735293971115934,
+    0.34297121354253174
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5154006925759684,
+    0.6049707568504815,
+    0.6049707568504815
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5154006925759684,
+    0.6929111967782992,
+    0.3706750995483646
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5154006925759684,
+    0.633675802115585,
+    0.45394478272714034
+   ],
+   "record|split": [
+    0.6453083771202608,
+    0.6972405773959963
+   ],
+   "record|copied A 0.0": [
+    0.9422736780968434,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6038899823968411,
+    0.3555232382892871
+   ],
+   "record|copied B 0.0": [
+    0.8243787881209463,
+    0.004404106355615988
+   ],
+   "record|copied B 0.1": [
+    0.671296396204135,
+    0.1893359200998394
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8670757092217196
+   ],
+   "record|copied D 0.1": [
+    0.6745794239020533,
+    0.21833274755537851
+   ],
+   "record|three specialists": [
+    0.5154006925759684,
+    0.3716057447448686,
+    0.11299356267916301
+   ],
+   "record|general models": [
+    0.6453083771202609,
+    0.25968291561879026,
+    0.09500870726094897
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    0.9999999999999999,
+    0.08535864347735515
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.4112047101354907,
+    0.4243204983844118,
+    0.4134543266544274
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.4112047101354907,
+    0.42173653694724567,
+    0.41378934148884283
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.4112047101354907,
+    0.41197444505170916,
+    0.4062550209986945
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.4112047101354907,
+    0.0291524928155387,
+    0.014707447910364194
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.4112047101354907,
+    0.41788768812187266,
+    0.41021613103490556
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.4112047101354907,
+    0.40593564115657893,
+    0.4029258397459447
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.0,
+    1.0
+   ],
+   "contribution|copied D 0.1": [
+    0.45579021902622685,
+    0.5442097809737733
+   ],
+   "contribution|three specialists": [
+    0.4112047101354907,
+    0.5730359737482938,
+    0.015759316116215387
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.30042395557849855,
+    0.29951043990690446,
+    0.29951043990690446
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.30042395557849855,
+    0.4464887374036246,
+    0.20250063730474546
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.30042395557849855,
+    0.44480945314111564,
+    0.23773014683424135
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.30042395557849855,
+    0.4316267631966081,
+    0.24398054449148834
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.30042395557849855,
+    0.4646828181001941,
+    0.10241483321887601
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.30042395557849855,
+    0.4677247302449394,
+    0.19586038036496004
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.6992563586541632,
+    0.9621648649274166,
+    0.6250354851264629
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.6992563586541632,
+    0.9183124557366484,
+    0.5324778399519996
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.6992563586541632,
+    0.9791047976315405,
+    0.5080921303861825
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5676994852846258,
+    0.7844077662733694,
+    0.3716674258327462
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5676994852846258,
+    0.7108296779116369,
+    0.4799228612107044
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5676994852846258,
+    0.7980620290782177,
+    0.3815467215153843
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5676994852846258,
+    0.697245037152561,
+    0.697245037152561
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5676994852846258,
+    0.741145928555655,
+    0.4625014228072578
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5676994852846258,
+    0.6919787462665967,
+    0.4695454776691723
+   ],
+   "record|split": [
+    0.6333100704887712,
+    0.6924854576718522
+   ],
+   "record|copied A 0.0": [
+    0.9404713670337653,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6382704886174468,
+    0.32066066417587735
+   ],
+   "record|copied B 0.0": [
+    0.8153929492494006,
+    0.004138190224021631
+   ],
+   "record|copied B 0.1": [
+    0.6695395151107191,
+    0.17874922841138596
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8667851780115946
+   ],
+   "record|copied D 0.1": [
+    0.6787754266767554,
+    0.21317226970587932
+   ],
+   "record|three specialists": [
+    0.5676994852846258,
+    0.3155581670234626,
+    0.11674234769191161
+   ],
+   "record|general models": [
+    0.6336018472998115,
+    0.2726540916050469,
+    0.09374406109514177
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    0.9999999999999999,
+    0.04077230834980873
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.41820791138060337,
+    0.41820791138060337,
+    0.41820791138060337
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.41820791138060337,
+    0.41820791138060337,
+    0.41820791138060337
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.41820791138060337,
+    0.4133289284195006,
+    0.41166465949694475
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.41820791138060337,
+    0.187005705923138,
+    0.187005705923138
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.41820791138060337,
+    0.4176758672773846,
+    0.41117620784386516
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.41820791138060337,
+    0.41820791138060337,
+    0.41820791138060337
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    0.995425514034625,
+    0.004574485965375
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.18510994582031898,
+    0.814890054179681
+   ],
+   "contribution|copied D 0.1": [
+    0.484975754131111,
+    0.515024245868889
+   ],
+   "contribution|three specialists": [
+    0.4182079113806035,
+    0.5151538737576085,
+    0.06663821486178802
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.27852346984687204,
+    0.2777407854465948,
+    0.2777407854465948
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.27852346984687204,
+    0.42439718685163724,
+    0.19508204617946132
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.27852346984687204,
+    0.4328903462566761,
+    0.21037543726353003
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.27852346984687204,
+    0.4196603812866486,
+    0.2232752192918595
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.27852346984687204,
+    0.4488462482792936,
+    0.09340496773197704
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.27852346984687204,
+    0.4576617643140837,
+    0.1944237493104211
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7214765301531283,
+    0.9637028752103278,
+    0.3464537465525595
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7214765301531283,
+    0.9213033324728708,
+    0.5443077735848971
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7214765301531283,
+    0.9857357021251092,
+    0.5193903590116403
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5078370405728403,
+    0.7390977027298824,
+    0.35198498020377306
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5078370405728403,
+    0.6324140343114142,
+    0.43046680476608445
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5078370405728403,
+    0.7379381822292996,
+    0.3911504577876647
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5078370405728403,
+    0.6132163444512767,
+    0.6132163444512767
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5078370405728403,
+    0.668376676546271,
+    0.3942933273759175
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5078370405728403,
+    0.6257895502415861,
+    0.4473778914155659
+   ],
+   "record|split": [
+    0.6493948067078661,
+    0.7057133332764163
+   ],
+   "record|copied A 0.0": [
+    0.9426096804668112,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6655154263606672,
+    0.289362324268102
+   ],
+   "record|copied B 0.0": [
+    0.8291876906773963,
+    0.004244151873670217
+   ],
+   "record|copied B 0.1": [
+    0.689614170025091,
+    0.16962865162704782
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8633381791655065
+   ],
+   "record|copied D 0.1": [
+    0.6845772968424986,
+    0.20251261164656276
+   ],
+   "record|three specialists": [
+    0.5078370405728403,
+    0.34787629106250073,
+    0.144286668364659
+   ],
+   "record|general models": [
+    0.6493948067078661,
+    0.25160198479944784,
+    0.0990032084926861
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    1.0,
+    0.025489660597779445
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.33362015786638705,
+    0.33362015786638705,
+    0.33362015786638705
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.33362015786638705,
+    0.33362015786638705,
+    0.33362015786638705
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.33362015786638705,
+    0.33362015786638705,
+    0.33362015786638705
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.33362015786638705,
+    0.02129814924088087,
+    0.02129814924088087
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.33362015786638705,
+    0.33362015786638705,
+    0.33362015786638705
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.33362015786638705,
+    0.33362015786638705,
+    0.33362015786638705
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.1326928903692281,
+    0.867307109630772
+   ],
+   "contribution|copied D 0.1": [
+    0.4831843949955112,
+    0.5168156050044888
+   ],
+   "contribution|three specialists": [
+    0.33362015786638705,
+    0.5361653357809901,
+    0.13021450635262274
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.28936826017492734,
+    0.2885020719541539,
+    0.2885020719541539
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.28936826017492734,
+    0.4281812158047959,
+    0.19612983067053844
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.28936826017492734,
+    0.4375323663715629,
+    0.22244735360037304
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.28936826017492734,
+    0.42404572372029375,
+    0.23401307696773244
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.28936826017492734,
+    0.4542391629688987,
+    0.08024255674704775
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.28936826017492734,
+    0.46057825433634464,
+    0.18658015553488824
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7106317398250727,
+    0.9612668523180556,
+    0.4106543119564159
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7106317398250727,
+    0.9349134401546,
+    0.5435894638165164
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7106317398250727,
+    0.9885343640189823,
+    0.5126905653211986
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5166174002284841,
+    0.7517642890741595,
+    0.36264641080463167
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5166174002284841,
+    0.6569663206413711,
+    0.4308882556769834
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5166174002284841,
+    0.7467909702984897,
+    0.37869906254435043
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5166174002284841,
+    0.6347652522695738,
+    0.6347652522695738
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5166174002284841,
+    0.6857581909437338,
+    0.4069838993012082
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5166174002284841,
+    0.6260159814479702,
+    0.4524736071443055
+   ],
+   "record|split": [
+    0.6416287214557871,
+    0.6957207745349215
+   ],
+   "record|copied A 0.0": [
+    0.9396969074949831,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6604381781431028,
+    0.2922223858305333
+   ],
+   "record|copied B 0.0": [
+    0.821532980174301,
+    0.0043248417189617454
+   ],
+   "record|copied B 0.1": [
+    0.6922177599742008,
+    0.15915517423581566
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8648659075453727
+   ],
+   "record|copied D 0.1": [
+    0.6927807536749766,
+    0.1950639493822993
+   ],
+   "record|three specialists": [
+    0.5166174002284841,
+    0.3637004658663831,
+    0.11968213390513271
+   ],
+   "record|general models": [
+    0.6416287214557871,
+    0.26195620704326517,
+    0.09641507150094783
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    1.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.41451919532070775,
+    0.41451919532070775,
+    0.41451919532070775
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.41451919532070775,
+    0.41451919532070775,
+    0.41451919532070775
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.41451919532070775,
+    0.41451919532070775,
+    0.41451919532070775
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.41451919532070775,
+    0.0,
+    0.0
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.41451919532070775,
+    0.4093825297866207,
+    0.40836195084278293
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.41451919532070775,
+    0.41451919532070775,
+    0.41451919532070775
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.0,
+    1.0
+   ],
+   "contribution|copied D 0.1": [
+    0.5152488035981267,
+    0.478927198400611
+   ],
+   "contribution|three specialists": [
+    0.41451919532070775,
+    0.5623398577412411,
+    0.023140946938051254
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "record|runner-up, 3 clones, noise sd 0.0": [
+    0.26959792327378557,
+    0.2689614693693009,
+    0.2689614693693009
+   ],
+   "record|runner-up, 3 clones, noise sd 0.1": [
+    0.26959792327378557,
+    0.4237854248705864,
+    0.19257765238593194
+   ],
+   "record|runner-up, 3 clones, noise sd 0.2": [
+    0.26959792327378557,
+    0.4298221448460209,
+    0.20935277780680678
+   ],
+   "record|runner-up, 3 clones, noise sd 0.3": [
+    0.26959792327378557,
+    0.4158218173957738,
+    0.2157724517634459
+   ],
+   "record|runner-up, 19 clones, noise sd 0.1": [
+    0.26959792327378557,
+    0.4305326733092466,
+    0.11349141698486317
+   ],
+   "record|runner-up, 19 clones, noise sd 0.2": [
+    0.26959792327378557,
+    0.45475551595390085,
+    0.18525153184173587
+   ],
+   "record|leader, 3 clones, noise sd 0.1": [
+    0.7304020767262144,
+    0.9675259389037661,
+    0.6864057919108889
+   ],
+   "record|leader, 3 clones, noise sd 0.2": [
+    0.7304020767262144,
+    0.9054293189410505,
+    0.5551619206186275
+   ],
+   "record|leader, 19 clones, noise sd 0.2": [
+    0.7304020767262144,
+    0.9814733019351446,
+    0.519891370517273
+   ],
+   "record|specialist, 3 clones, noise sd 0.1": [
+    0.5733495229265064,
+    0.8252709817227281,
+    0.3809510277345539
+   ],
+   "record|specialist, 3 clones, noise sd 0.2": [
+    0.5733495229265064,
+    0.744249422598403,
+    0.47686363275590155
+   ],
+   "record|specialist, 19 clones, noise sd 0.2": [
+    0.5733495229265064,
+    0.8298828349795404,
+    0.3999411406551958
+   ],
+   "record|specialist, 3 clones, remapped": [
+    0.5733495229265064,
+    0.7273841551661973,
+    0.7273841551661973
+   ],
+   "record|specialist, 3 clones, 20% blanked": [
+    0.5733495229265064,
+    0.8133381431835082,
+    0.4397943787255342
+   ],
+   "record|specialist, 2 clones, opposite noise": [
+    0.5733495229265064,
+    0.7260640062793241,
+    0.4843478330112491
+   ],
+   "record|split": [
+    0.6566219311442201,
+    0.7182172447919691
+   ],
+   "record|copied A 0.0": [
+    0.9438776556514907,
+    0.0
+   ],
+   "record|copied A 0.1": [
+    0.6770825803867249,
+    0.27988171252580296
+   ],
+   "record|copied B 0.0": [
+    0.8344309184095368,
+    0.004463977834890134
+   ],
+   "record|copied B 0.1": [
+    0.6914443475060976,
+    0.17506904352887936
+   ],
+   "record|copied D 0.0": [
+    0.0,
+    0.8628821374715525
+   ],
+   "record|copied D 0.1": [
+    0.6687225527118756,
+    0.21905048788091422
+   ],
+   "record|three specialists": [
+    0.5733495229265064,
+    0.31946182000692763,
+    0.10718865706656595
+   ],
+   "record|general models": [
+    0.6566219311442201,
+    0.2428608518652952,
+    0.10051721699048481
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.0": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 3 clones, noise sd 0.3": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|runner-up, 19 clones, noise sd 0.2": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "contribution|leader, 3 clones, noise sd 0.1": [
+    1.0,
+    1.0,
+    0.05677220348497625
+   ],
+   "contribution|leader, 3 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|leader, 19 clones, noise sd 0.2": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.1": [
+    0.4795977530332351,
+    0.4795977530332351,
+    0.4795977530332351
+   ],
+   "contribution|specialist, 3 clones, noise sd 0.2": [
+    0.4795977530332351,
+    0.4795977530332351,
+    0.4795977530332351
+   ],
+   "contribution|specialist, 19 clones, noise sd 0.2": [
+    0.4795977530332351,
+    0.4929849417858423,
+    0.49023678935395515
+   ],
+   "contribution|specialist, 3 clones, remapped": [
+    0.4795977530332351,
+    0.12081482651768316,
+    0.12081482651768316
+   ],
+   "contribution|specialist, 3 clones, 20% blanked": [
+    0.4795977530332351,
+    0.4795977530332351,
+    0.4795977530332351
+   ],
+   "contribution|specialist, 2 clones, opposite noise": [
+    0.4795977530332351,
+    0.4795977530332351,
+    0.4795977530332351
+   ],
+   "contribution|split": [
+    1.0,
+    1.0
+   ],
+   "contribution|copied A 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied A 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.0": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied B 0.1": [
+    1.0,
+    0.0
+   ],
+   "contribution|copied D 0.0": [
+    0.11057279895770038,
+    0.8894272010422997
+   ],
+   "contribution|copied D 0.1": [
+    0.5982637138595499,
+    0.40173628614045026
+   ],
+   "contribution|three specialists": [
+    0.4795977530332351,
+    0.5044571078777433,
+    0.01594513908902148
+   ],
+   "contribution|general models": [
+    1.0,
+    0.0,
+    0.0
+   ]
+  }
+ ]
+}

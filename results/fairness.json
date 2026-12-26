@@ -1,0 +1,82 @@
+{
+ "rounds": 200,
+ "auc": {
+  "place in the list": [
+   0.503,
+   0.003
+  ],
+  "first character of the address": [
+   0.5,
+   0.003
+  ],
+  "letters in the address": [
+   0.498,
+   0.003
+  ],
+  "whether the answer comes late": [
+   0.5,
+   0.003
+  ],
+  "first appearance in the transactions": [
+   0.528,
+   0.012
+  ],
+  "number of transactions": [
+   0.631,
+   0.006
+  ]
+ },
+ "skill": {
+  "count": 0.175,
+  "graph": 0.831
+ },
+ "flagged": {
+  "sybil": [
+   16558,
+   16582
+  ],
+  "human": [
+   24,
+   6310
+  ],
+  "human_group": [
+   0,
+   2098
+  ],
+  "company": [
+   3070,
+   3491
+  ],
+  "club": [
+   2433,
+   3519
+  ]
+ },
+ "size": [
+  [
+   133,
+   0.05,
+   0.0
+  ],
+  [
+   242,
+   0.0667,
+   0.0
+  ],
+  [
+   452,
+   0.5333,
+   0.0
+  ],
+  [
+   916,
+   0.8187,
+   0.0
+  ],
+  [
+   1990,
+   0.9406,
+   0.0031
+  ]
+ ]
+}
