@@ -44,6 +44,7 @@
 <header class="scene lime" data-scene="code"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="read-the-code">Read the code</h1>
 <p>Where each part lives, in the order a round uses it. Plain Python, no framework.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html" aria-current=page>Read the code</a><a href="changes.html">Changes</a></aside><article class="md">
 <h2 id="one-round-file-by-file">One round, file by file</h2>
+<p>These files are in the <code>sybil_sieve/</code> folder.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -55,42 +56,42 @@
 <tbody>
 <tr>
 <td>1</td>
-<td><code>sybil_sieve/seeds.py</code></td>
+<td><code>seeds.py</code></td>
 <td>Fixes every future question with one public hash</td>
 </tr>
 <tr>
 <td>2</td>
-<td><code>sybil_sieve/generator.py</code></td>
+<td><code>generator.py</code></td>
 <td>Invents people, honest groups and farms</td>
 </tr>
 <tr>
 <td>3</td>
-<td><code>sybil_sieve/challenge.py</code></td>
+<td><code>challenge.py</code></td>
 <td>Picks the batch, hides which wallets count now, later or never</td>
 </tr>
 <tr>
 <td>4</td>
-<td><code>sybil_sieve/alias.py</code></td>
+<td><code>alias.py</code></td>
 <td>Renames every wallet, differently for each miner</td>
 </tr>
 <tr>
 <td>5</td>
-<td><code>sybil_sieve/transport.py</code></td>
+<td><code>transport.py</code></td>
 <td>Sends the signed request and checks the signature</td>
 </tr>
 <tr>
 <td>6</td>
-<td><code>sybil_sieve/reward.py</code></td>
+<td><code>reward.py</code></td>
 <td>Turns answers into skill and finds copies</td>
 </tr>
 <tr>
 <td>7</td>
-<td><code>sybil_sieve/contribution.py</code></td>
+<td><code>contribution.py</code></td>
 <td>Combines the answers and pays what each one added</td>
 </tr>
 <tr>
 <td>8</td>
-<td><code>sybil_sieve/validator_core.py</code></td>
+<td><code>validator_core.py</code></td>
 <td>Holds the state between rounds and gives the <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span></td>
 </tr>
 </tbody>

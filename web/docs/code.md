@@ -3,16 +3,18 @@ Where each part lives, in the order a round uses it. Plain Python, no framework.
 
 ## One round, file by file
 
+These files are in the `sybil_sieve/` folder.
+
 | Step | File | What it does |
 |---|---|---|
-| 1 | `sybil_sieve/seeds.py` | Fixes every future question with one public hash |
-| 2 | `sybil_sieve/generator.py` | Invents people, honest groups and farms |
-| 3 | `sybil_sieve/challenge.py` | Picks the batch, hides which wallets count now, later or never |
-| 4 | `sybil_sieve/alias.py` | Renames every wallet, differently for each miner |
-| 5 | `sybil_sieve/transport.py` | Sends the signed request and checks the signature |
-| 6 | `sybil_sieve/reward.py` | Turns answers into skill and finds copies |
-| 7 | `sybil_sieve/contribution.py` | Combines the answers and pays what each one added |
-| 8 | `sybil_sieve/validator_core.py` | Holds the state between rounds and gives the weights |
+| 1 | `seeds.py` | Fixes every future question with one public hash |
+| 2 | `generator.py` | Invents people, honest groups and farms |
+| 3 | `challenge.py` | Picks the batch, hides which wallets count now, later or never |
+| 4 | `alias.py` | Renames every wallet, differently for each miner |
+| 5 | `transport.py` | Sends the signed request and checks the signature |
+| 6 | `reward.py` | Turns answers into skill and finds copies |
+| 7 | `contribution.py` | Combines the answers and pays what each one added |
+| 8 | `validator_core.py` | Holds the state between rounds and gives the weights |
 
 `neurons/validator.py` and `neurons/miner.py` connect these steps to Bittensor. The simulations call the same `ValidatorCore`, so a local result is a result of the real code.
 
