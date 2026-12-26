@@ -86,43 +86,59 @@ def scan(txs: list[dict], wallets: list[str] | None = None, exchanges: set[str] 
     return sorted((dict(wallet=w, score=p[w], clue=why[w]) for w in ws), key=lambda r: -r["score"])
 
 
+def verdict(score: float, threshold: float = 0.5) -> str:
+    return "suspect" if score >= threshold else "review" if score >= threshold - 0.2 else "fine"
+
+
+def report(texts: list[str], wallets: list[str] | None = None, exchanges=(), threshold: float = 0.5) -> dict:
+    """Scores one or more exports given as text. A transaction in two exports counts once."""
+    seen: dict[tuple, int] = {}
+    txs, skipped = [], 0
+    for text in texts:
+        here: dict[tuple, int] = {}
+        got, bad = read(text)
+        skipped += bad
+        for t in got:
+            k = tuple(t.values())
+            here[k] = here.get(k, 0) + 1
+            if here[k] > seen.get(k, 0):
+                seen[k] = here[k]
+                txs.append(t)
+    rows = [dict(r, verdict=verdict(r["score"], threshold)) for r in scan(txs, wallets, {norm(x) for x in exchanges})]
+    count = {v: sum(r["verdict"] == v for r in rows) for v in ("suspect", "review", "fine")}
+    return dict(transactions=len(txs), skipped_rows=skipped, wallets=len(rows), threshold=threshold, counts=count, results=rows)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m sybil_sieve.scan", description="Score the wallets in a transaction export.")
     ap.add_argument("files", nargs="+", type=Path, help="CSV or TSV exports with from, to and timestamp columns")
     ap.add_argument("--wallets", type=Path, help="only score these wallets, one per line")
     ap.add_argument("--exchange", nargs="*", default=[], help="payers that are an exchange or bridge, not a shared owner")
     ap.add_argument("--threshold", type=float, default=0.5, help="suspect from this score (default 0.5)")
+    ap.add_argument("--fail-over", type=float, metavar="SHARE", help="exit with code 1 when more than this share is suspect, for example 0.3")
     ap.add_argument("--out", type=Path, help="write every wallet to this CSV")
     a = ap.parse_args(argv)
-    seen: dict[tuple, int] = {}
-    txs = []
     try:
-        for f in a.files:
-            here: dict[tuple, int] = {}
-            for t in read(f.read_text())[0]:
-                k = tuple(t.values())
-                here[k] = here.get(k, 0) + 1
-                if here[k] > seen.get(k, 0):   # a transaction in two files counts once
-                    seen[k] = here[k]
-                    txs.append(t)
         only = a.wallets.read_text().split() if a.wallets else None
+        rep = report([f.read_text() for f in a.files], only, a.exchange, a.threshold)
     except (OSError, ValueError) as e:
         print(e, file=sys.stderr)
         return 2
-    res = scan(txs, only, {norm(x) for x in a.exchange})
-    verdict = lambda s: "suspect" if s >= a.threshold else "review" if s >= a.threshold - 0.2 else "fine"
-    n = {v: sum(verdict(r["score"]) == v for r in res) for v in ("suspect", "review", "fine")}
-    print(f"{len(txs)} transactions, {len(res)} wallets: {n['suspect']} suspect, {n['review']} to review, {n['fine']} fine")
+    res, n = rep["results"], rep["counts"]
+    print(f"{rep['transactions']} transactions, {len(res)} wallets: {n['suspect']} suspect, {n['review']} to review, {n['fine']} fine")
     if a.out:
         with a.out.open("w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["wallet", "score", "verdict", "main_clue"])
-            w.writerows([r["wallet"], r["score"], verdict(r["score"]), r["clue"]] for r in res)
+            w.writerows([r["wallet"], r["score"], r["verdict"], r["clue"]] for r in res)
     else:
         for r in res[:20]:
-            print(f"{r['score']:.2f}  {verdict(r['score']):8}{r['clue']:15}{r['wallet']}")
+            print(f"{r['score']:.2f}  {r['verdict']:8}{r['clue']:15}{r['wallet']}")
         if len(res) > 20:
             print(f"... and {len(res) - 20} more. Use --out to save them all.")
+    if a.fail_over is not None and res and n["suspect"] / len(res) > a.fail_over:
+        print(f"More than {a.fail_over:.0%} of the wallets are suspect.", file=sys.stderr)
+        return 1
     return 0
 
 

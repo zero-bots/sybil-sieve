@@ -1,0 +1,31 @@
+name: Wallet list check
+description: Scores the wallets in a transaction export and fails the run when too many look like farms.
+inputs:
+  files:
+    description: CSV exports, separated by spaces
+    required: true
+  threshold:
+    description: Suspect from this score
+    default: "0.5"
+  fail-over:
+    description: Fail when more than this share is suspect
+    default: "1"
+outputs:
+  scores:
+    description: Path of the CSV with every score
+    value: ${{ steps.scan.outputs.scores }}
+runs:
+  using: composite
+  steps:
+    - id: scan
+      shell: bash
+      env:
+        FILES: ${{ inputs.files }}
+        THRESHOLD: ${{ inputs.threshold }}
+        FAIL_OVER: ${{ inputs.fail-over }}
+        OUT: ${{ runner.temp }}/scores.csv
+        PYTHONPATH: ${{ github.action_path }}
+      run: |
+        echo "scores=$OUT" >> "$GITHUB_OUTPUT"
+        read -ra files <<< "$FILES"
+        python3 -m sybil_sieve.scan "${files[@]}" --threshold "$THRESHOLD" --fail-over "$FAIL_OVER" --out "$OUT" | tee -a "$GITHUB_STEP_SUMMARY"
