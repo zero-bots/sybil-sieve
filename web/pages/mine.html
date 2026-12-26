@@ -1,0 +1,18 @@
+---
+title: Do your own wallets look like a farm?
+description: Check your wallets or your family's before an airdrop team does. You see what links them and what you can say about it.
+body: paper
+theme: #F5F8EC
+script: mine.js
+---
+<div class="wrap page">
+  <div class="head"><h1>Do your wallets look like a farm?</h1><p class="lead">Many people have several wallets, or share an exchange account with family. Load the history of your own wallets and see what a checker would notice. Nothing leaves your device.</p></div>
+  <label class="drop"><h3>Drop your wallet histories here</h3><p>Export each wallet as a CSV from a block explorer and add them all. We never need a seed phrase, a private key or a signature.</p><span class="btn">Choose files</span><input type="file" accept=".csv,.tsv,.txt,text/csv" multiple hidden></label>
+  <div class="fields mine-list"><label>Your wallets, one per line<textarea id="own" class="mono" rows="4" spellcheck="false"></textarea></label><button class="btn line check">Check them</button><button class="btn line try">Try it with invented wallets</button></div>
+  <p class="err" role="alert"></p>
+  <section class="mine-out" hidden aria-live="polite"><h2 class="mine-sum"></h2><p class="lead mine-more"></p><ul class="links"></ul>
+    <section class="panel dust" hidden><h3>Tiny payments from strangers</h3><p>Anyone can send you a tiny amount. It can make you look linked to them, and it is sometimes bait. Don’t send it back and don’t visit an address named in it.</p><ul class="dusts"></ul></section>
+    <section class="panel"><h3>If a team asks</h3><p>Say it before they find it. Honest owners of two wallets usually do better by naming both.</p><textarea class="letter" rows="9" aria-label="A message you can send"></textarea><button class="btn copy">Copy the message</button></section>
+  </section>
+  <div class="notice"><p><b>A clean result here is no promise.</b> We only see the files you add. A team also sees everyone else’s wallets, and may use other rules.</p></div>
+</div>

@@ -74,3 +74,23 @@ import fs from "fs";
 const { txs } = parse(fs.readFileSync("transfers.csv", "utf8"));
 for (const w of scan(txs, null, new Set(["0xabc"]))) console.log(w.wallet, w.p, w.reason);
 ```
+
+## Telegram bot
+
+For a team’s admins. Send the bot an export in a private chat and it answers with totals and a CSV.
+
+```bash
+BOT_TOKEN=... BOT_ADMINS=12345,67890 python integrations/telegram_bot.py
+```
+
+Only the listed user ids get an answer, and never in a group. Telegram itself does see the file, so use the [scanner](../scan.html) for a list that must not leave your computer.
+
+## Google Sheets
+
+[google_sheets.gs](https://github.com/zero-bots/sybil-sieve/blob/main/integrations/google_sheets.gs) adds a menu that scores the open sheet through your own copy of the API. It is written against Google’s documentation, and we have not run it inside Google Sheets yet.
+
+## Claim contract
+
+[ReviewedClaim.sol](https://github.com/zero-bots/sybil-sieve/blob/main/contracts/ReviewedClaim.sol) pays the wallets in the Merkle tree that the scanner exports. The tree stays closed for a time you choose, so people can appeal and you can replace it. Once claiming opens, nobody can change it.
+
+> **Not audited and not deployed.** It passes its test in a local EVM and runs on any EVM chain, BNB Chain included. Have it reviewed before it holds real money.

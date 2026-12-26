@@ -237,3 +237,9 @@ dialog { border: 0; border-radius: 28px; padding: 30px; width: min(640px, 100% -
 .split-to { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; } .split-to input { min-height: 48px; width: 180px; padding: 0 14px; border: 2px solid #0B0D1033; border-radius: 14px; background: var(--bg); font: inherit; }
 .fields #use { width: min(460px, 100%); }
 .fields label { min-width: 0; max-width: 100%; } .use .fields { width: 100%; }
+.arena { width: 100%; height: clamp(320px, 46vw, 520px); display: block; cursor: pointer; }
+.arena-sum { margin: 40px 0 20px; } .reasons { list-style: none; padding: 0; margin: 0 0 80px; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 14px; }
+.reasons button { width: 100%; height: 100%; text-align: left; display: grid; gap: 6px; align-content: start; padding: 20px 22px; border-radius: 22px; border: 2px solid transparent; background: #151A22; color: #F2F4F7; font: inherit; cursor: pointer; } .reasons button[aria-pressed=true] { border-color: var(--lime, #C6FF3D); } .reasons b { font-size: 20px; } .reasons span { color: #98A2B3; font-size: 16px; } .reasons .why { color: #F2F4F7; font-size: 17px; }
+.ink .fields input { background: #151A22; color: #F2F4F7; border-color: #98A2B355; } .earn-out { font-size: 22px; line-height: 1.45; max-width: 52ch; margin-top: 28px; font-weight: 500; }
+.mine-list { margin: 24px 0; } .mine-list label { flex: 1 1 420px; } .mine-list textarea { width: 100%; background: #fff; } .mine-out { margin: 40px 0; } .links { list-style: none; padding: 0; display: grid; gap: 14px; margin: 24px 0; } .links .panel { display: grid; gap: 8px; } .mine-out > .panel { margin-top: 20px; }
+.arena + .slide { margin-top: 20px; } .slide + .btns { margin-top: 20px; }

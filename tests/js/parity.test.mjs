@@ -6,6 +6,8 @@ import { open } from "../../site/lib/puzzle.js";
 import { Replay, checkChain } from "../../site/lib/score.js";
 import { join, parse, scan } from "../../site/lib/scan-core.js";
 import * as U from "../../site/lib/uses.js";
+import { profit, why } from "../../site/lib/arena-core.js";
+import { dust, links } from "../../site/lib/mine-core.js";
 import { amounts, busyPayers, chain, hex, keccak, merkle, readList, split } from "../../site/lib/airdrop.js";
 
 const data = (f) => JSON.parse(readFileSync(new URL(`../../site/data/${f}`, import.meta.url)));
@@ -115,4 +117,19 @@ test("uses: reads the table, names a missing column, finds money that goes in ci
   assert.match(U.readUse(`wallet\n${a}\n`, ["by"]).problem, /referrer/);
   const l = U.loops([{ src: a, dst: b, amount: 10 }, { src: b, dst: a, amount: 9 }, { src: a, dst: "x", amount: 1 }]);
   assert.equal(l.share, 0.9); assert.equal(l.pairs.length, 1);
+});
+
+test("arena: every published round gives every miner a reason, and the sums add up", () => {
+  const d = JSON.parse(readFileSync(new URL("../../site/data/rounds.json", import.meta.url)));
+  d.rounds.forEach((_, r) => d.miners.forEach((_, i) => assert.ok(why(d, r, i).length > 10)));
+  assert.match(why(d, 39, d.miners.indexOf("copy_1")), /same as/); assert.match(why(d, 39, d.miners.indexOf("slowpoke")), /in time/);
+  assert.deepEqual(profit(100, 5, 1, 30, 60), { income: 150, month: 120, days: 15, breakEven: 1 });
+  assert.equal(profit(100, 0, 1, 30, 60).days, null);
+});
+
+test("own wallets: names what links them, and tiny payments from strangers", () => {
+  const t = (time, src, dst, amount, method) => ({ time, src, dst, amount, method, plain: method === "transfer" });
+  const txs = [t(1, "x", "a", 1, "transfer"), t(2, "x", "b", 1, "transfer"), t(3, "x", "c", 9, "transfer"), t(10, "a", "p", 0, "s"), t(20, "a", "q", 0, "s"), t(12, "b", "p", 0, "s"), t(500, "b", "q", 0, "s"), t(900, "a", "c", 1, "transfer"), t(901, "z", "c", 0.001, "transfer"), t(902, "y", "c", 8, "transfer")];
+  assert.deepEqual(links(txs, ["a", "b", "c"]).map((p) => [p.a + p.b, ...p.why]), [["ab", "payer", "steps", "moment"], ["ac", "direct", "payer-only"], ["bc", "payer-only"]]);
+  assert.deepEqual(dust(txs, ["c"]), [{ wallet: "c", from: "z", amount: 0.001 }]);
 });

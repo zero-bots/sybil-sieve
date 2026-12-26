@@ -26,3 +26,8 @@ jobs:
         run: node --test tests/js/parity.test.mjs
       - name: Rebuild the published rounds
         run: python scripts/verify_rounds.py --rounds results/localnet/rounds --log results/localnet/rounds.jsonl
+      - name: The claim contract pays the right wallets
+        run: |
+          mkdir -p "$RUNNER_TEMP/evm" && cd "$RUNNER_TEMP/evm" && npm init -y > /dev/null
+          npm i --silent solc@0.8.28 @ethereumjs/vm@8 @ethereumjs/util@9 @ethereumjs/common@4 @ethereumjs/block@5 ethers@6 @openzeppelin/merkle-tree@1
+          CONTRACT_MODULES="$PWD" node --test "$GITHUB_WORKSPACE/tests/contract/claim.test.cjs"

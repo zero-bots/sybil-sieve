@@ -76,7 +76,7 @@ Every number in this file comes from a file in `results/` or from a command list
   refused by miners.
 - **Is the test fair?** Nothing but behaviour gives a farm away, and companies and clubs are planted as honest look-alikes
   ([FAIRNESS.md](../results/FAIRNESS.md)).
-- **Tests:** `pytest` (50 tests: reward math, wallet scanner, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 10 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
+- **Tests:** `pytest` (72 tests: reward math, wallet scanner, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 14 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
 - **Locked questions, private names.** The validator publishes the end of a hash chain first and reveals one link per round
   (`sybil_sieve/seeds.py`). Each miner sees the same wallets under its own names and order (`sybil_sieve/alias.py`).
   The on-chain commitment call (`--commit-seeds`) has not run on a live chain yet.
