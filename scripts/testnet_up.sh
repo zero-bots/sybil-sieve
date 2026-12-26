@@ -42,7 +42,7 @@ case "${1:-}" in
     done
     sleep 20
     nohup "$PY" neurons/validator.py --netuid "$NETUID" --network "$NET" --wallet.name "$OWNER" --wallet.hotkey default \
-      --local-endpoints --interval 30 --weights-every 5 --log-json logs/testnet_rounds.jsonl > logs/validator.log 2>&1 &
+      --local-endpoints --interval 30 --weights-every 5 --commit-seeds --rounds-dir logs/testnet_rounds --log-json logs/testnet_rounds.jsonl > logs/validator.log 2>&1 &
     echo "running; tail -f logs/validator.log   (stop: pkill -f neurons/)"
     ;;
   *) sed -n 2,9p "$0"; exit 1 ;;

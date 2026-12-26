@@ -1,0 +1,24 @@
+# Changes
+What changed, and why.
+
+## 26 December 2026, second update
+
+- **Locked questions.** All round seeds now come from one published hash, mixed with a later block hash.
+- **Private names.** Every miner gets the batch under its own wallet names and in its own order.
+- **Fixed: clones could enter with the leader.** In the first paid round, several miners could qualify at once, before anyone had been admitted to compare them with. Clones then earned a share that faded over a few rounds. Miners now enter one per batch, and the rest start proving themselves again. All simulations were rerun.
+- **New:** validator agreement test, `try_model.py`, a second version of the scoring in JavaScript, the farm game, the scanner and this documentation.
+
+## 26 December 2026
+
+- Pay by contribution replaced pay by rank, because farms of disguised clones gained up to 0.31 of all pay under the old rule.
+- First test on real wallets with labels from another team (Hop).
+
+## 22 to 23 December 2026
+
+- Ran on a local Bittensor chain and read the weights back.
+- Published round files and the script that rechecks them.
+- First real-data test on BNB Chain. It failed, and we published why.
+
+## 15 December 2026
+
+- First commit.

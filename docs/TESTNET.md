@@ -49,6 +49,9 @@ tail -f logs/validator.log                               # per-round skill per u
 btcli -n test subnets metagraph --netuid <n>             # incentive per miner uid after the next epoch
 ```
 
+`--commit-seeds` (used by `run`) publishes the anchor of the seed chain on chain before the first round. This call has
+not run on a live chain yet, so check the log for it first. `--rounds-dir` writes one public file per round.
+
 `--local-endpoints` (used by `run`) makes the validator dial `127.0.0.1:<port>`
 when all neurons share one host behind NAT. Remote validators use the published
 `ip:port`.

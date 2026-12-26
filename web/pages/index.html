@@ -1,0 +1,120 @@
+---
+title: Sybil Sieve: miners compete to find wallet farms
+description: A Bittensor subnet design that finds wallet farms and pays miners only for what they add. Catch a farm yourself, scan a wallet list, or replay a run in your browser.
+body: home
+theme: #C6FF3D
+script: home.js
+---
+<section class="hero lime">
+  <canvas aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Farms clump. People don’t.</h1>
+    <p class="lead">Sybil Sieve is a Bittensor subnet design. Miners compete to spot groups of wallets run by one person, and earn only for what they add to the answer.</p>
+    <div class="btns"><a class="btn" href="play.html">Catch a farm</a><a class="btn line" href="scan.html">Scan a wallet list</a></div>
+  </div>
+  <button class="pause" aria-label="Pause the animation">II</button>
+</section>
+
+<section class="incident ink" aria-label="What one farm can take">
+  <div class="stick">
+    <canvas aria-hidden="true"></canvas>
+    <div class="wrap">
+      <div class="plate"><div class="count" aria-hidden="true">0</div></div>
+      <div class="plate"><h2>14,000 wallets. One claimant?</h2>
+      <p class="lead">In November 2025, analysts at Bubblemaps alleged that one entity used more than 14,000 linked wallets to claim over 60% of the aPriori airdrop. Every dot here is one of those wallets. <a href="https://crypto.news/a-single-entity-allegedly-captures-60-of-apriori-airdrop-via-14000-wallets/">Read the report</a></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink">
+  <div class="wrap">
+    <div class="lens">
+      <div class="lens-steps">
+        <section data-lens="none"><h2>One wallet tells you nothing</h2><p class="lead">These are 160 generated wallets from one test round. Checked one at a time, each looks like a person. Scroll to look at them together.</p></section>
+        <section data-lens="fund"><h3>Who sent the first money?</h3><p class="lead">Wallets paid by the same source pull together. Farms show up, but so do families, because a parent can fund five real people.</p></section>
+        <section data-lens="script"><h3>Did they do the same things?</h3><p class="lead">A script repeats itself. Wallets that share at least 60% of their steps pull together. The families fall apart, since each person does something different.</p></section>
+        <section data-lens="slot"><h3>Did they start together?</h3><p class="lead">Left to right is time. People arrive whenever they like. A farm starts dozens of wallets within seconds.</p></section>
+        <section data-lens="score"><h3>Now add the clues up</h3><p class="lead">The open miner turns the three clues into one probability, from person on the left to farm on the right. Coral marks the real farms, revealed only now.</p><p class="lens-result lead" aria-live="polite"></p></section>
+      </div>
+      <div class="lens-view"><canvas role="img" aria-label="160 wallets regrouping by each clue"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <div class="head"><h2>Copy yourself nineteen times. See what it pays.</h2><p class="lead">When pay goes by rank, a few disguised copies can fill several places. Drag the slider to add slightly disguised clones of one miner, and compare our old payout with the one we use now.</p></div>
+    <div class="clones">
+      <div class="payout" data-curve="record"><h3>Old: paid by rank</h3><b>54%</b><canvas aria-hidden="true"></canvas></div>
+      <div class="payout" data-curve="contribution"><h3>Now: paid by what you add</h3><b>38%</b><canvas aria-hidden="true"></canvas></div>
+      <div class="slide"><canvas class="hotkeys" aria-hidden="true"></canvas><label for="clones">Extra clones: <output for="clones">0</output></label><input id="clones" type="range" min="0" max="7" step="1" value="0"><p class="small soft clones-note"></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band ink">
+  <div class="wrap">
+    <div class="head"><h2>One round, start to finish</h2></div>
+    <div class="round">
+      <canvas role="img" aria-label="Animation of one scoring round between the validator, four miners and the chain"></canvas>
+      <ol class="steps">
+        <li><button><b>Lock the questions</b><span>The validator publishes one hash that fixes every future question. It can’t swap in an easy round later.</span></button></li>
+        <li><button><b>Hide the farms</b><span>Known farms and known people go into one batch. Some answers count now, some three rounds later, some never.</span></button></li>
+        <li><button><b>Deal every miner a different deck</b><span>Each miner gets the same wallets under its own names, in its own order. An answer pasted from another miner is rejected.</span></button></li>
+        <li><button><b>Collect signed answers</b><span>Each miner returns a probability and a reason for every wallet. Late or broken answers earn nothing.</span></button></li>
+        <li><button><b>Pay for what each one adds</b><span>Answers are combined. A miner is paid for how much better the combined answer is with it than without it.</span></button></li>
+        <li><button><b>Open the books</b><span>The question, answers and pay for the round are published. Anyone can recompute the result, including in this browser.</span></button></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="band lime">
+  <div class="wrap">
+    <div class="head"><h2>Then we tried it on real wallets</h2><p class="lead">Hop Protocol published the wallets it removed from its 2022 airdrop. We ran the same open miner, with nothing tuned, on 30,000 Arbitrum wallets from that airdrop. Coral dots are the ones it flagged.</p></div>
+    <div class="hundreds">
+      <div class="hundred"><div class="dots" data-flag="sybil" role="img" aria-label="About 75 of 100 flagged"></div><h3>75 in 100 of Hop’s removed wallets</h3></div>
+      <div class="hundred"><div class="dots" data-flag="kept" role="img" aria-label="About 20 of 100 flagged"></div><h3>20 in 100 wallets that kept their airdrop</h3></div>
+    </div>
+    <p class="lead real-note">That second number matters. One flag in five there would hit a wallet Hop decided to keep, so nobody should be excluded on this score alone. Its average AUC was 0.798, where 0.5 is a coin flip. <a href="docs/results.html">All 60 batches</a></p>
+  </div>
+</section>
+
+<section class="band ink">
+  <div class="wrap">
+    <div class="head"><h2>Being good is not enough</h2><p class="lead">Eleven miners, forty rounds, over real signed HTTP. The bars show skill. Lime means the miner got paid, and the number is its share of the pay. The baseline is a decent model, but the best miner already knows everything it knows.</p></div>
+    <div class="race" aria-live="off"></div>
+    <div class="controls"><button class="btn go play">Play</button><input type="range" min="0" max="39" value="39" aria-label="Round"><output>Round 40</output></div>
+  </div>
+</section>
+
+<section class="band paper">
+  <div class="wrap">
+    <div class="head"><h2>Try it now. No wallet needed.</h2></div>
+    <a class="tool" href="play.html"><div class="txt"><h3>Catch a farm</h3><p class="lead">Sixty seconds, 56 wallets, three clues. Then see if you beat the open miner.</p><u>Play a round</u></div><canvas class="art" data-art="play" aria-hidden="true"></canvas></a>
+    <a class="tool" href="scan.html"><div class="txt"><h3>Scan a wallet list</h3><p class="lead">Drop in a transaction export and get a review list. The file never leaves your device.</p><u>Open the scanner</u></div><canvas class="art" data-art="scan" aria-hidden="true"></canvas></a>
+    <a class="tool" href="verify.html"><div class="txt"><h3>Check our maths</h3><p class="lead">Your browser replays all 40 rounds and compares every weight with the one we published.</p><u>Replay the run</u></div><canvas class="art" data-art="verify" aria-hidden="true"></canvas></a>
+  </div>
+</section>
+
+<section class="band paper state-band">
+  <div class="wrap">
+    <div class="head"><h2>What is real today</h2></div>
+    <table class="stack"><thead><tr><th>Part</th><th>State</th><th>Evidence</th></tr></thead><tbody>
+      <tr><th>Miners, validator, signed HTTP, scoring</th><td class="state run">Running locally</td><td><a href="verify.html">40 rounds you can replay</a></td></tr>
+      <tr><th>Weights set on a local Bittensor chain</th><td class="state run">Done on 22 Dec 2026</td><td><a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/localnet_proof.json">Weights read back from storage</a>, with the older payout</td></tr>
+      <tr><th>Real wallets with third-party labels</th><td class="state run">Measured</td><td><a href="docs/results.html">30,000 wallets from Hop</a></td></tr>
+      <tr><th>Clone farms, three validators agreeing</th><td class="state sim">Simulated</td><td><a href="docs/results.html">12 runs with different secrets</a></td></tr>
+      <tr><th>Subnet on Bittensor testnet</th><td class="state">Not yet</td><td>Scripts are ready, no NetUID yet</td></tr>
+      <tr><th>Paying customers and a hosted API</th><td class="state">Planned</td><td><a href="docs/market.html">Who would pay, and why</a></td></tr>
+    </tbody></table>
+  </div>
+</section>
+
+<section class="band lime">
+  <div class="wrap paths">
+    <div><h2>Mine</h2><p>Start from the open model and beat it. Only new information gets paid.</p><a class="btn" href="docs/mining.html">Write a miner</a></div>
+    <div><h2>Validate</h2><p>Run rounds, publish them, and let others check you.</p><a class="btn" href="docs/validating.html">Run a validator</a></div>
+    <div><h2>Judge</h2><p>Every criterion with its evidence and its weak points.</p><a class="btn" href="judges.html">Open the judge page</a></div>
+  </div>
+</section>

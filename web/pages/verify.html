@@ -1,0 +1,22 @@
+---
+title: Replay a Sybil Sieve run in your browser
+description: Your browser recomputes all 40 rounds from the published answers and compares each weight with the one the validator published.
+body: ink
+theme: #0B0D10
+script: verify.js
+---
+<div class="wrap page">
+  <div class="head"><h1>Check our maths</h1><p class="lead">This page downloads every answer eleven miners gave in 40 rounds. Your browser then grades them, works out the pay, and compares it with the weights we published. If we changed a number, a circle turns coral.</p></div>
+  <div class="btns"><button class="btn go replay">Replay all 40 rounds</button><button class="btn line cheat">Tamper with one answer first</button></div>
+  <p class="err" role="alert"></p>
+  <div class="split checks">
+    <div class="side"><h3>Question chain</h3><p class="soft">Each round’s secret has to hash to the one before it, back to the anchor.</p><div class="chain" data-chain></div></div>
+    <div class="side"><h3>Weights</h3><p class="soft">Recomputed and published weights have to match to four decimals.</p><div class="chain" data-weights></div></div>
+  </div>
+  <section class="after" hidden aria-live="polite"><h2 class="verdict"></h2><p class="lead verdict-more"></p></section>
+  <div class="scroll"><table class="sums"><thead><tr><th>Miner</th><th>Last skill</th><th>Published weight</th><th>Your browser</th></tr></thead><tbody></tbody></table></div>
+  <div class="split checks">
+    <div class="side"><h3>What this proves</h3><p>The published pay follows from the published answers and labels, under the published rules. The code on this page is a second version of the scoring, written in another language.</p></div>
+    <div class="side"><h3>What it can’t prove</h3><p>That the labels came from the locked questions. For that, rebuild the challenges in Python: <a href="docs/validating.html#check-a-validator">three commands</a>. This run also had no chain, so its anchor is only in our repository, not on Bittensor.</p></div>
+  </div>
+</div>

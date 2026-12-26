@@ -104,14 +104,15 @@ round files can be replayed (`payout` = `record` or `even`). Skill, history and 
 v(S)      = skill of one combined answer: logistic regression on the log-odds of the miners in S,
             fitted on earlier labelled batches and tested on this one
 admitted  = walk by skill history - 0.2 / sqrt(rounds seen), best first; miner i joins if v(S + i) - v(S) averages > 0.004 over
-            its recent batches and is at least 4 standard errors above 0 (6 batches minimum)
+            its recent batches and is at least 4 standard errors above 0 (6 batches minimum);
+            first-time entry is one miner per batch, and those still waiting restart their gain history
 reward_i  = Shapley share of v(admitted) * min(1, own skill / own skill after recalibration)
 ```
 
 A clone is made from its source's answer, so it can't hold information about the labels that the source lacks. Noise
 does not change that. Together the miners are paid at most v(admitted), whatever the number of hotkeys.
 In 12 simulated runs of 40 rounds, farms of 2 to 19 clones that earned up to 1.6x one hotkey's share under rank decay raised their
-operator's share by less than 0.01 on average and 0.043 at worst ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The Shapley split is
+operator's share by at most 0.004 on average and 0.046 in the worst single run ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The Shapley split is
 also used by aml-subnet, another entry in this hackathon; this implementation is our own.
 
 What it costs:
@@ -128,15 +129,17 @@ What it costs:
 | # | Attack | Defence | Evidence |
 |---|---|---|---|
 | 1 | Answer 0.5 / random / all-bot / inverted | skill is defined to be 0 for all four | unit tests, local run table |
-| 2 | Memorise answers across rounds | fresh addresses every round from a validator-private seed | `test_challenge_deterministic_per_secret_and_fresh_per_round` |
+| 2 | Memorise answers across rounds | fresh addresses every round, from a seed that is revealed only after the round | `test_challenge_deterministic_per_secret_and_fresh_per_round` |
 | 3 | Learn which wallets are scored and answer only those | hidden planted / delayed / filler mix; missing any wallet voids the whole answer | `protocol.to_vector`, `test_to_vector_rejects_bad_answers` |
 | 4 | Run the public baseline on N hotkeys | a clone adds nothing to an answer that already holds its source, so it is not admitted | local run: both clones earn 0 |
 | 5 | Clones with added noise to dodge detection | miners are paid for what they add to the combined answer (4b); noise adds nothing, so extra hotkeys do not raise the operator's share | `results/CONTRIBUTION.md`, `results/clone_attack.png` |
-| 6 | Copy another miner's live answers | responses are private (validator to miner over signed HTTP); there is no shared mempool of answers to copy | transport design |
+| 6 | Copy another miner's live answers | responses are private (validator to miner over signed HTTP); there is no shared mempool of answers to copy. Each miner also sees its own wallet names and order, so a pasted answer names unknown wallets | transport design |
 | 7 | Spoof a validator to probe the task or DoS miners | btauth signatures bound to the receiver, with replay store and validator-permit policy | `test_signed_roundtrip_policy_and_tamper` |
 | 8 | Slow / no answer | timeout leads to reward 0 that round | `slowpoke` in the local run |
 | 9 | Overfit to the generator's quirks instead of real behaviour | 40% of the score comes from delayed labels; roadmap moves these to real on-chain outcomes (section 6) | design; generator is open, so overfitting it is visible |
 | 10 | Validator collusion, or weight-copying validators | Yuma consensus clips weights that deviate from the stake-weighted consensus. With commit-reveal enabled on the subnet (the SDK's `SetWeights` handles it), weights stay hidden until reveal, so copiers are always one period behind | Bittensor protocol |
+| 11 | Validator picks easy rounds for a friend | seeds are a hash chain with a published anchor, mixed with a later block hash | `tests/test_seeds_alias.py`; the on-chain commitment has not run on a live chain yet |
+| 12 | Clones enter together with their source at start-up | one new miner is admitted per batch, the others must prove themselves again | `tests/test_startup.py` |
 
 **Limit of copy detection.** Clones with heavy noise (sd >= 0.1) are statistically
 indistinguishable from a different, slightly worse model. Correlations measured

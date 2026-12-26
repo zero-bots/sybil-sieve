@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Catch the farm: a one-minute wallet puzzle</title>
+<meta name="description" content="Find the wallets run by one person among real people, using the same three clues a miner sees. Then compare yourself with the open miner.">
+<link rel="canonical" href="https://sieve.zerobots.network/play.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catch the farm: a one-minute wallet puzzle">
+<meta property="og:description" content="Find the wallets run by one person among real people, using the same three clues a miner sees. Then compare yourself with the open miner.">
+<meta property="og:url" content="https://sieve.zerobots.network/play.html">
+<meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@zero_bots">
+<meta name="theme-color" content="#0B0D10">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="ink" data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href=""><img src="assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="play.html">Play</a>
+    <a href="scan.html">Scan a list</a>
+    <a href="verify.html">Verify</a>
+    <a href="docs/">Docs</a>
+    <a href="judges.html">For judges</a>
+  </nav>
+  <div class="social">
+    <a href="https://x.com/zero_bots" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7 4.1H5z"/></svg></a>
+    <a href="https://t.me/zerobots_news" aria-label="Telegram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.2 13.1l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.6z"/></svg></a>
+    <a href="https://github.com/zero-bots/sybil-sieve" aria-label="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="main">
+<div class="wrap page">
+  <div class="head"><h1>Catch the farm</h1><p class="lead">One person runs many of these 56 wallets. Switch clues, tap a clump to mark it, tap a single wallet to change your mind. Beware of families.</p></div>
+  <div class="lens-tabs" role="group" aria-label="Clue">
+    <button class="tab" data-clue="none" aria-pressed="true">Scattered</button>
+    <button class="tab" data-clue="fund" aria-pressed="false">Same payer</button>
+    <button class="tab" data-clue="script" aria-pressed="false">Same steps</button>
+    <button class="tab" data-clue="slot" aria-pressed="false">Same moment</button>
+  </div>
+  <div class="arena">
+    <div class="board"><canvas tabindex="0" role="application" aria-label="Wallet field. Use the arrow keys to move between wallets, Enter to mark one, and G to mark its whole clump."></canvas></div>
+    <div class="side">
+      <div><div class="clock" role="timer">60</div><p class="soft level"></p></div>
+      <div class="dossier" aria-live="polite"><b>Point at a wallet</b><p class="soft">Its payer, first steps and start time appear here.</p></div>
+      <div class="btns"><button class="btn go start">Start the clock</button><button class="btn line done" hidden>I’m done</button></div>
+    </div>
+  </div>
+  <section class="after" hidden aria-live="polite">
+    <div class="head"><h2 class="verdict"></h2><p class="lead verdict-more"></p></div>
+    <div class="result"></div>
+    <div class="btns"><button class="btn go again">Next round</button><button class="btn line share">Save my result as an image</button></div>
+  </section>
+  <p class="soft small about">The wallets are generated by the same code that builds validator challenges, so every answer is known. Marks score 100% right and unmarked wallets 0%, then both you and the open miner are graded on how many farm wallets you caught and how many people you wrongly marked.</p>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-lead"><img src="assets/logo.svg" width="64" height="64" alt=""><p>A Bittensor subnet design where miners compete to find wallet farms, and are paid only for what they add.</p></div>
+    <div><h2>Use it</h2><a href="play.html">Catch a farm</a><a href="scan.html">Scan a wallet list</a><a href="verify.html">Verify a run</a><a href="judges.html">For judges</a></div>
+    <div><h2>Read</h2><a href="docs/">Quickstart</a><a href="docs/mechanism.html">How pay works</a><a href="docs/mining.html">Write a miner</a><a href="docs/limits.html">Known limits</a></div>
+    <div><h2>Follow</h2><a href="https://github.com/zero-bots/sybil-sieve">GitHub</a><a href="https://x.com/zero_bots">X</a><a href="https://t.me/zerobots_news">Telegram</a><a href="mailto:contact@zerobots.network">contact@zerobots.network</a></div>
+  </div>
+  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Not yet live on testnet. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
+</footer>
+<script type="module" src="play.js"></script>
+</body>
+</html>

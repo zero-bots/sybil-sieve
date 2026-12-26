@@ -12,7 +12,6 @@ import argparse
 import asyncio
 import json
 import logging
-import os
 import secrets
 import sys
 from pathlib import Path
@@ -22,9 +21,10 @@ from bittensor.wallet import Wallet
 from bittensor._transport.errors import StorageFunctionNotFound
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sybil_sieve import transport  # noqa: E402
+from sybil_sieve import alias, transport  # noqa: E402
 from sybil_sieve.challenge import build_challenge  # noqa: E402
 from sybil_sieve.protocol import LabelRequest  # noqa: E402
+from sybil_sieve.seeds import SeedChain, seed_for  # noqa: E402
 from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
 
 log = logging.getLogger("validator")
@@ -48,6 +48,7 @@ def parse():
                     help="dial miners on 127.0.0.1:<published port> (validator and miners on one host behind NAT)")
     ap.add_argument("--rounds-dir", default=None,
                     help="publish one JSON per round (revealed seed + every answer) so anyone can recompute the weights")
+    ap.add_argument("--commit-seeds", action="store_true", help="publish the seed anchor on chain before the first round")
     ap.add_argument("--dry-run", action="store_true", help="plan SetWeights but do not submit")
     return ap.parse_args()
 
@@ -57,8 +58,7 @@ async def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
     wallet = Wallet(name=a.wallet_name, hotkey=a.wallet_hotkey, **({"path": a.wallet_path} if a.wallet_path else {}))
     me = wallet.hotkey.ss58_address
-    # validator-private seed: miners cannot precompute challenges. Keep it secret; rotate freely.
-    secret = os.environ.get("SYBIL_SECRET") or secrets.token_hex(16)
+    chain = SeedChain()   # every round seed of this run is fixed now by one published hash (see seeds.py)
     state = Path(a.state)
     state.parent.mkdir(parents=True, exist_ok=True)
     core = ValidatorCore()
@@ -66,18 +66,27 @@ async def main():
     rnd = 0
 
     async with bt.Subtensor(a.network) as client:
+        if a.commit_seeds:
+            r = await client.execute(bt.SetChannelCommitment(netuid=a.netuid, data=f"sieve-seeds:{chain.anchor}"), wallet)
+            if not r.success:
+                sys.exit(f"seed commitment failed: {r.error}")
+            log.info("seed anchor %s committed on chain", chain.anchor)
+            await client.wait_for_block(await client.block() + 1)   # the first round must use a later block hash
         while True:
             mg = await client.subnets.metagraph(netuid=a.netuid)
             if me not in mg.hotkeys:
                 sys.exit(f"validator hotkey {me} is not registered on netuid {a.netuid}")
             miners = [n for n in mg if n.axon and not n.axon.startswith("0.0.0.0") and n.hotkey != me]
             block = await client.block()
-            # Fresh seed per round when publishing rounds: revealing it afterwards gives miners nothing for the next round.
-            seed = secrets.token_hex(16) if a.rounds_dir else f"{secret}:{block}"
+            block_hash = (await client.block_info(block)).hash
+            seed = seed_for(chain.link(rnd), block_hash)
             ch = build_challenge(seed, rnd, batch_size=a.batch, difficulty=a.difficulty)
-            req = LabelRequest(round=rnd, addresses=ch.addresses, txs=ch.txs)
+            key = secrets.token_hex(16)   # each miner gets its own wallet names and order
+            views = [alias.view(ch.addresses, ch.txs, key, n.hotkey) for n in miners]
+            reqs = [LabelRequest(round=rnd, addresses=v[0], txs=v[1]) for v in views]
             eps = [("127.0.0.1:" + n.axon.rsplit(":", 1)[1]) if a.local_endpoints else n.axon for n in miners]
-            res = await transport.query(wallet, [(n.hotkey, ep) for n, ep in zip(miners, eps)], req, a.timeout)
+            res = await transport.query(wallet, [(n.hotkey, ep) for n, ep in zip(miners, eps)], reqs, a.timeout)
+            res = [(alias.restore(r, v[2]), s) for (r, s), v in zip(res, views)]
             regs = [n.block_at_registration for n in miners]
             step = core.step(ch, [n.hotkey for n in miners], [r for r, _ in res], regs)
             row = dict(round=rnd, block=block, wallets=len(ch.addresses),
@@ -94,7 +103,7 @@ async def main():
             if a.rounds_dir:
                 Path(a.rounds_dir).mkdir(parents=True, exist_ok=True)
                 Path(a.rounds_dir, f"round_{rnd:05d}.json").write_text(json.dumps(dict(
-                    round=rnd, block=block, seed=seed, batch=a.batch, difficulty=a.difficulty,
+                    round=rnd, block=block, block_hash=block_hash, anchor=chain.anchor, link=chain.link(rnd), seed=seed, batch=a.batch, difficulty=a.difficulty,
                     hotkeys=[n.hotkey for n in miners], uids=[n.uid for n in miners], reg_blocks=regs, payout=core.payout,
                     answers=[r for r, _ in res])))
 

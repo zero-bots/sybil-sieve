@@ -20,9 +20,10 @@ from bittensor.wallet import Wallet
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from sybil_sieve import reward, transport  # noqa: E402
+from sybil_sieve import alias, transport  # noqa: E402
 from sybil_sieve.challenge import build_challenge  # noqa: E402
 from sybil_sieve.protocol import LabelRequest  # noqa: E402
+from sybil_sieve.seeds import SeedChain, seed_for  # noqa: E402
 from sybil_sieve.strategies import STRATEGIES  # noqa: E402
 from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
 
@@ -76,15 +77,22 @@ async def main(rounds: int, secret: str, base_port: int, out: Path):
     probe = LabelRequest(round=-1, addresses=[], txs=[])
     refused = (await transport.query(stranger, targets[:1], probe, TIMEOUT))[0][0] is None
 
+    chain = SeedChain(length=rounds, root=secret)
     core = ValidatorCore()
-    log = []
+    log, book = [], []
     t_start = time.time()
     for r in range(rounds):
-        ch = build_challenge(secret, r)
-        req = LabelRequest(round=r, addresses=ch.addresses, txs=ch.txs)
-        res = await transport.query(vali, targets, req, TIMEOUT)
+        # no chain here, so the round number stands in for the block hash the testnet validator mixes in
+        ch = build_challenge(seed_for(chain.link(r), f"local:{r}"), r)
+        views = [alias.view(ch.addresses, ch.txs, f"{secret}:{r}", hk) for hk in hotkeys]
+        reqs = [LabelRequest(round=r, addresses=v[0], txs=v[1]) for v in views]
+        res = await transport.query(vali, targets, reqs, TIMEOUT)
+        res = [(alias.restore(a, v[2]), s) for (a, s), v in zip(res, views)]
         step = core.step(ch, hotkeys, [a for a, _ in res])
         w = core.weights(hotkeys)
+        # enough to replay the scoring in a browser: answers in 1/10000, None for a miner that failed the round
+        book.append(dict(link=chain.link(r), labels=ch.labels.tolist(), status=ch.status.tolist(), answers=[
+            None if not ok else np.rint(p * 1e4).astype(int).tolist() for ok, p in zip(step["valid"], step["preds"])]))
         log.append(dict(round=r, wallets=len(ch.addresses), bots=int(ch.labels.sum()), txs=len(ch.txs),
                         valid=step["valid"].tolist(), skill=step["now"]["skill"].round(4).tolist(),
                         reward=step["now"]["reward"].round(4).tolist(),
@@ -96,11 +104,12 @@ async def main(rounds: int, secret: str, base_port: int, out: Path):
     for rn in runners:
         await rn.cleanup()
     out.mkdir(parents=True, exist_ok=True)
-    result = dict(miners=names, honest=sorted(HONEST), rounds=rounds, secret_hint="sha256(secret:round) seeds",
+    result = dict(miners=names, honest=sorted(HONEST), rounds=rounds, anchor=chain.anchor,
                   stranger_refused=refused, seconds=round(time.time() - t_start, 1), log=log,
                   final_weights=dict(zip(names, core.weights(hotkeys).round(5).tolist())),
                   payout=core.payout, code_commit=_commit())
     (out / "local_run.json").write_text(json.dumps(result, indent=1))
+    (out / "local_book.json").write_text(json.dumps(dict(anchor=chain.anchor, miners=names, rounds=book), separators=(",", ":")))
     return result
 
 

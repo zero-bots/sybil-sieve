@@ -51,7 +51,7 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
 
 2. **Clones do not pay.** Miners are paid for what they add to one combined answer, tested on batches it was not
    fitted on. A clone, with or without noise, adds nothing its source did not. Across 15 farm types and 12
-   simulated runs each, extra clones raised the operator's share by less than 0.01 on average and 0.043 at worst:
+   simulated runs each, extra clones raised the operator's share by at most 0.004 on average and 0.046 in the worst single run:
 
    ![clone farms](results/clone_attack.png)
 
@@ -63,9 +63,10 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
 4. **Ground truth stays hidden.** Each batch is 40% planted wallets (scored now),
    40% delayed-label wallets (scored 3 rounds later, using answers frozen when
    given) and 20% filler (never scored). All three look identical on the wire.
-   Addresses are fresh every round, from a validator-private seed.
+   Addresses are fresh every round and renamed for each miner. The seeds come from a hash chain whose anchor
+   is published first, so the validator can't pick easy rounds ([seeds.py](sybil_sieve/seeds.py)).
 
-5. **Read next**: [docs/DESIGN.md](docs/DESIGN.md) (incentive math, a table of 10
+5. **Read next**: [docs/DESIGN.md](docs/DESIGN.md) (incentive math, a table of 12
    attacks and defences), [docs/PROPOSAL.md](docs/PROPOSAL.md) (problem, users,
    roadmap), [docs/TESTNET.md](docs/TESTNET.md) (deploy steps).
 

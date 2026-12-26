@@ -1,0 +1,28 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      OMP_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt pytest
+      - name: Python tests
+        run: python -m pytest -q
+      - name: The browser gives the same numbers as Python
+        run: node --test tests/js/parity.test.mjs
+      - name: Rebuild the published rounds
+        run: python scripts/verify_rounds.py --rounds results/localnet/rounds --log results/localnet/rounds.jsonl

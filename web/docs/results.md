@@ -1,0 +1,48 @@
+# Results
+What we measured, how, and what it doesn’t show. Every number comes from a file in the repository.
+
+## Real wallets
+
+Hop Protocol published both the wallets it removed from its 2022 airdrop as sybils and the wallets that kept their tokens. We ran the open miners on 30,000 of them with nothing tuned, in 60 batches of 500.
+
+| Miner | Mean AUC | Worst batch | Removed wallets flagged | Kept wallets flagged |
+|---|---|---|---|---|
+{hop_rows}
+
+AUC 0.5 is a coin flip. The last row only counts transactions: farm wallets often do little, which explains part of the signal. Hop’s list is a set of decisions and not proof. [Method and limits](https://github.com/zero-bots/sybil-sieve/blob/main/results/hop/HOP.md)
+
+> **An earlier test failed.** On BNB Chain we labelled wallets by whether they later sent funds to a shared collector. The miners did worse than a coin flip, because that label mostly marked exchange withdrawals. [We published it anyway](https://github.com/zero-bots/sybil-sieve/blob/main/results/bnb/BNB.md).
+
+## Local run
+
+Eleven miners, 40 rounds, over signed HTTP. [Replay it in your browser](../verify.html).
+
+| Miner | Mean skill | Final share of pay |
+|---|---|---|
+{run_rows}
+
+The baseline’s skill is high, and it still earns nothing: the graph miner uses the same clues and uses them better.
+
+## Clone farms
+
+Twelve simulated runs, each with its own secret. “Worst” is the largest gain in any single run.
+
+| Farm | Old: one hotkey | Old: whole farm | Now: one hotkey | Now: whole farm | Worst gain |
+|---|---|---|---|---|---|
+{farm_rows}
+
+“Leader” copies the best model, “runner-up” the second best, and “specialist” a model that uses only one clue.
+
+## Local chain
+
+On 22 December 2026 the subnet ran on a local Bittensor chain with one validator and three miners. The weights read back from chain storage match what the validator sent. That run used the older payout. [Proof file](https://github.com/zero-bots/sybil-sieve/blob/main/results/localnet_proof.json)
+
+## Run it all again
+
+```bash
+python sim/run_local.py --rounds 40     # about 5 minutes
+python sim/contribution.py              # clone farms
+python sim/agreement.py                 # validator agreement
+python sim/report.py                    # charts and summary
+node --test tests/js/parity.test.mjs    # the website gives the same answers as the Python code
+```

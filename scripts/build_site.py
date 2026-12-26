@@ -1,0 +1,164 @@
+"""Build the website: web/ (page bodies and documentation in markdown) -> site/. Numbers in the text come from results/.
+
+    pip install markdown
+    python scripts/site_data.py && python scripts/build_site.py
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import json
+import re
+import subprocess
+import sys
+from pathlib import Path
+
+import markdown
+
+ROOT = Path(__file__).resolve().parents[1]
+WEB, SITE, RES = ROOT / "web", ROOT / "site", ROOT / "results"
+LAYOUT = (WEB / "layout.html").read_text()
+NAV = [("Start", ["index", "glossary"]), ("Take part", ["mining", "validating", "protocol"]), ("Understand", ["mechanism", "results", "limits"]),
+       ("Use", ["scan", "market"]), ("Project", ["changes"])]
+ORDER = ["index", "mechanism", "mining", "protocol", "validating", "scan", "results", "limits", "market", "glossary", "changes"]
+
+
+def values() -> dict[str, str]:
+    con, agree = json.loads((RES / "contribution.json").read_text()), json.loads((RES / "agreement.json").read_text())
+    run, hop = json.loads((RES / "local_run.json").read_text()), json.loads((RES / "hop" / "summary.json").read_text())
+    mean, runs = con["mean"], con["runs"]
+    farms = [k.split("|")[1] for k in mean if k.startswith("contribution|") and "clones" in k]
+    gain = lambda r, n: r[f"contribution|{n}"][1] - r[f"contribution|{n}"][0]
+    pct = lambda x: f"{x:.1%}"
+    out = lambda *a: subprocess.run([sys.executable, *a], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    skill = [sum(r["skill"][i] for r in run["log"]) / run["rounds"] for i in range(len(run["miners"]))]
+    names = {"graph": "Graph", "baseline": "Baseline", "fund": "Funding only", "script": "Script only", "slot": "Same moment only", "few_txs": "Counting transactions"}
+    curve = agree["curve"]
+    row = lambda *c: "| " + " | ".join(str(x) for x in c) + " |"
+    tests = re.search(r"(\d+) tests? collected", subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True).stdout)
+    pops = {"mixed": "Graph, baseline, same moment", "specialists": "Three specialists"}
+    show = lambda x: f"{x:.2f}"
+    return dict(
+        gain_mean=f"{max(gain(mean, n) for n in farms) * 100:.1f} percentage points", gain_worst=f"{max(gain(r, n) for r in runs for n in farms) * 100:.1f}",
+        clone_rows="\n".join(row(f"{n} clones" if n else "No clones", pct(curve["specialist|record"][i]), pct(curve["specialist|contribution"][i]))
+                             for i, n in enumerate(agree["clones"]) if n in (0, 1, 3, 8, 19)),
+        farm_rows="\n".join(row(n.replace("noise sd 0.0", "exact").replace("noise sd", "noise")[0].upper() + n.replace("noise sd 0.0", "exact").replace("noise sd", "noise")[1:],
+                                *(pct(x) for x in (*mean[f"record|{n}"][:2], *mean[f"contribution|{n}"][:2])), f"+{max(0, max(gain(r, n) for r in runs)) * 100:.1f} pts") for n in farms),
+        hop_rows="\n".join(row(names[k], f"{v['mean']:.3f}", f"{v['low']:.3f}", *((pct(v["flagged_sybil"]), pct(v["flagged_kept"])) if k != "few_txs" else ("", ""))) for k, v in hop["auc"].items()),
+        run_rows="\n".join(row(m.replace("_", " ").capitalize(), f"{s:.3f}", pct(run["log"][-1]["weights"][i])) for i, (m, s) in enumerate(zip(run["miners"], skill))),
+        agreement_rows="\n".join(row(pops[p], *(show(agree["agreement"][p][r]["mean"]) for r in (9, 19, 29, 39)), show(agree["agreement"][p][39]["low"])) for p in pops),
+        agree_low=show(agree["agreement"]["specialists"][39]["low"]),
+        d_exact=f"{mean['contribution|copied D 0.0'][1]:.0%}", d_noisy=f"{mean['contribution|copied D 0.1'][1]:.0%}",
+        txs=f"{sum(r['txs'] for r in run['log']):,}", tests=tests.group(1),
+        try_model=out("sim/try_model.py", "examples/my_model.py", "--difficulty", "0.9"),
+        verify=out("scripts/verify_rounds.py", "--rounds", "results/localnet/rounds", "--log", "results/localnet/rounds.jsonl"),
+        example=(ROOT / "examples" / "my_model.py").read_text().strip(),
+    )
+
+
+T = 'font-family="Space Grotesk, sans-serif" font-weight="500" text-anchor="middle"'
+
+
+def figures() -> dict[str, str]:
+    """Moving diagrams. Coral is a farm wallet, white a person, lime means paid or verified."""
+    text = lambda x, y, s, c="#F2F4F7", size=17: f'<text x="{x}" y="{y}" fill="{c}" font-size="{size}" {T}>{s}</text>'
+    move = lambda path, color, begin, dur=4, r=7: f'<circle r="{r}" fill="{color}" opacity="0"><animateMotion dur="{dur}s" begin="{begin}s" repeatCount="indefinite" path="{path}"/><animate attributeName="opacity" dur="{dur}s" begin="{begin}s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle>'
+    wrap = lambda w, h, label, body, cap: f'<figure><svg viewBox="0 0 {w} {h}" role="img" aria-label="{label}">{body}</svg><figcaption>{cap}</figcaption></figure>'
+    ring = lambda x, y, r, c="#F2F4F7", w=4: f'<circle cx="{x}" cy="{y}" r="{r}" fill="#0B0D10" stroke="{c}" stroke-width="{w}"/>'
+    ys, flow = [70, 170, 270], ""
+    for i, y in enumerate(ys):
+        a, b = f"M130 170 C220 170 220 {y} 300 {y}", f"M300 {y} C400 {y} 400 170 480 170"
+        flow += f'<path d="{a} M300 {y} C400 {y} 400 170 480 170" fill="none" stroke="#252B36" stroke-width="3"/>'
+        flow += "".join(move(a, "#FF6B6B" if k == 1 else "#F2F4F7", k * 1.3 + i * .3) for k in range(3)) + move(b, "#C6FF3D" if i < 2 else "#98A2B3", .8 + i * .3) + move(b, "#C6FF3D" if i < 2 else "#98A2B3", 2.8 + i * .3)
+    flow += '<path d="M480 170 H640" stroke="#252B36" stroke-width="3"/>' + move("M480 170 H640", "#C6FF3D", 1.5, 3) + move("M480 170 H640", "#C6FF3D", 3, 3)
+    flow += ring(110, 170, 44) + "".join(ring(300, y, 28) for y in ys) + ring(490, 170, 44, "#C6FF3D") + ring(650, 170, 34)
+    flow += text(110, 176, "Batch") + text(300, 76, "A") + text(300, 176, "B") + text(300, 276, "Clone", size=14) + text(490, 176, "Combine") + text(650, 176, "Pay") + text(300, 326, "Miners", "#98A2B3") + text(490, 246, "What did each add?", "#98A2B3")
+    clones = ""
+    for x, lab, vals in ((190, "Source only", (150,)), (530, "Source and 3 clones", (150, 0, 0, 0))):
+        for i, v in enumerate(vals):
+            px = x - (len(vals) - 1) * 32 + i * 64
+            clones += f'<rect x="{px - 22}" y="60" width="44" height="160" rx="10" fill="#14181F"/>' + (f'<rect x="{px - 22}" y="{220 - v}" width="44" height="{v}" rx="10" fill="#C6FF3D"><animate attributeName="height" values="0;{v};{v}" keyTimes="0;.25;1" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="220;{220 - v};{220 - v}" keyTimes="0;.25;1" dur="6s" repeatCount="indefinite"/></rect>' if v else f'<circle cx="{px}" cy="210" r="6" fill="#FF6B6B"/>')
+        clones += text(x, 262, lab)
+    chain = ""
+    for i in range(6):
+        x = 70 + i * 116
+        chain += (f'<path d="M{x + 34} 80 H{x + 82}" stroke="#98A2B3" stroke-width="3"/>' + move(f"M{x + 82} 80 H{x + 34}", "#C6FF3D", i * .4, 2.6, 6) if i < 5 else "") + ring(x, 80, 32, "#C6FF3D" if i == 0 else "#F2F4F7") + text(x, 86, "Anchor" if i == 0 else f"{i}", size=14 if i == 0 else 19)
+    chain += text(70, 146, "Public first", "#C6FF3D", 15) + text(360, 146, "Each round reveals the next link", "#98A2B3", 15) + text(650, 146, "Last", "#98A2B3", 15)
+    wire = '<path d="M170 90 H550 M550 190 H170" stroke="#252B36" stroke-width="3"/>' + "".join(move("M170 90 H550", "#FF6B6B" if k == 1 else "#F2F4F7", k * .5, 3.4) + move("M550 190 H170", "#FF6B6B" if k == 1 else "#C6FF3D", 1.7 + k * .5, 3.4) for k in range(4))
+    wire += ring(110, 140, 62) + ring(610, 140, 62) + text(110, 146, "Validator") + text(610, 146, "Miner") + text(360, 68, "Signed: renamed wallets and transactions", "#98A2B3", 16) + text(360, 226, "One probability for every wallet", "#98A2B3", 16)
+    return dict(flow=wrap(720, 350, "A batch goes to three miners, answers are combined, and only miners that add something are paid", flow, "Every miner sees the batch. Only the ones that improve the combined answer are paid."),
+                clones=wrap(720, 290, "A source alone and the same source with three clones earn the same in total", clones, "One operator’s pay, before and after adding clones."),
+                chain=wrap(720, 170, "A chain of hashes where every link points back to the public anchor", chain, "Every link hashes to the one before it, so the first public hash fixes them all."),
+                wire=wrap(720, 260, "The validator sends a signed request and the miner returns probabilities", wire, "One round between the validator and one miner."))
+
+
+KEYWORDS = {"python": r"\b(def|return|from|import|for|in|if|else|or|and|not|assert|lambda|set|dict|as)\b", "bash": r"^(git|cd|python3?|pip|node)\b|(?<=&& )(cd|\.)|(?<=\s)--[\w.-]+", "json": r"\b(true|false|null)\b"}
+
+
+def colour(code: str, lang: str) -> str:
+    """Tiny highlighter: strings, comments, keywords and numbers."""
+    if lang not in KEYWORDS:
+        return html.escape(code)
+    pat = re.compile(rf'(?P<s>"""[\s\S]*?"""|"(?:[^"\\\n]|\\.)*"(?!:))|(?P<c>#[^\n]*)|(?P<k>{KEYWORDS[lang]})|(?P<m>\b\d[\d_.]*\b)', re.M)
+    res, at = [], 0
+    for m in pat.finditer(code):
+        res += [html.escape(code[at:m.start()]), f'<span class="{m.lastgroup if m.lastgroup in "scm" else "k"}">{html.escape(m.group(0))}</span>']
+        at = m.end()
+    return "".join(res) + html.escape(code[at:])
+
+
+def fill(text: str, vals: dict[str, str]) -> str:
+    return re.sub(r"\{([a-z_]+)\}", lambda m: vals[m.group(1)] if m.group(1) in vals else m.group(0), text)
+
+
+def page(path: str, meta: dict[str, str], content: str, depth: int = 0):
+    root = "../" * depth
+    scripts = f'<script type="module" src="{root}{meta["script"]}"></script>'
+    doc = fill(LAYOUT, dict(title=html.escape(meta["title"]), description=html.escape(meta["description"]), path="" if path == "index.html" else path.replace("index.html", ""),
+                            theme=meta["theme"], body=meta["body"], root=root if path != "404.html" else "/", head="", scripts=scripts if path != "404.html" else '<script type="module" src="/base.js"></script>'))
+    out = SITE / path
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(doc.replace("{content}", content.strip()))
+
+
+def main():
+    vals, figs, titles, search = values(), figures(), {}, []
+    for f in sorted((WEB / "pages").glob("*.html")):
+        head, body = f.read_text().split("---\n", 2)[1:]
+        page(f.name, dict(line.split(": ", 1) for line in head.strip().splitlines()), fill(body, vals))
+    source = {n: (WEB / "docs" / f"{n}.md").read_text() for n in ORDER}
+    titles = {n: s.split("\n", 1)[0][2:] for n, s in source.items()}
+    for i, n in enumerate(ORDER):
+        text = fill(re.sub(r"\{figure:(\w+)\}", lambda m: figs[m.group(1)], source[n]), vals)
+        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "md_in_html"])
+        body = md.convert(text)
+        body = re.sub(r'<pre><code(?: class="language-(\w+)")?>(.*?)</code></pre>', lambda m: f'<pre tabindex="0"><code>{colour(html.unescape(m.group(2)).rstrip(), m.group(1) or "text")}</code></pre>', body, flags=re.S)
+        body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
+        warn = ("wrongly", "All or nothing", "no NetUID", "no public NetUID", "failed", "plan.", "hasn’t run")
+        body = re.sub(r"<blockquote>(.*?)</blockquote>", lambda m: f'<blockquote class="warn">{m.group(1)}</blockquote>' if any(w in m.group(1) for w in warn) else m.group(0), body, flags=re.S)
+        heads = [t for t in md.toc_tokens[0]["children"]]
+        links = "".join(f"<h2>{g}</h2>" + "".join(f'<a href="{p if p != "index" else "./"}{".html" if p != "index" else ""}"{" aria-current=page" if p == n else ""}>{titles[p]}</a>' for p in ps) for g, ps in NAV)
+        nxt = ORDER[i + 1] if i + 1 < len(ORDER) else None
+        foot = f'<div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/{n}.md">Improve this page</a>' + (f'<a href="{nxt}.html">Next: {titles[nxt]}</a>' if nxt else "") + "</div>"
+        content = (f'<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div>'
+                   f'<button class="btn line docs-menu" aria-expanded="false">All pages</button>{links}</aside><article class="md">{body}{foot}</article>'
+                   f'<aside class="toc" aria-label="On this page">{"".join(f"""<a href="#{h["id"]}">{h["name"]}</a>""" for h in heads)}</aside></div>')
+        intro = re.sub(r"[`*\[\]]|\([^)]*\)", "", text.split("\n", 2)[1])
+        page(f"docs/{n}.html", dict(title=f"{titles[n]}, Sybil Sieve docs", description=intro, theme="#F5F8EC", body="paper", script="docs.js"), content, 1)
+        strip = lambda s: html.unescape(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", s, flags=re.S))
+        for part in re.split(r"(?=<h2 )", body):
+            m = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', part)
+            search.append(dict(page=titles[n], title=strip(m.group(2)) if m else titles[n], url=f"{n}.html" + (f"#{m.group(1)}" if m else ""), text=" ".join(strip(part).split())[:700]))
+    (SITE / "docs" / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")))
+
+    files = sorted(p for p in SITE.rglob("*") if p.is_file() and p.name not in ("sw.js", "CNAME", ".nojekyll") and "charts" not in p.parts and "share" not in p.name)
+    version = hashlib.sha256(b"".join(p.read_bytes() for p in files)).hexdigest()[:10]
+    core = ["./", *(str(p.relative_to(SITE)) for p in files if p.suffix in (".html", ".js", ".css", ".woff2", ".svg", ".webmanifest"))]
+    (SITE / "sw.js").write_text((WEB / "sw.js").read_text().replace("__VERSION__", version).replace("__FILES__", json.dumps(core)))
+    (SITE / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + "".join(
+        f"<url><loc>https://sieve.zerobots.network/{str(p.relative_to(SITE)).replace('index.html', '')}</loc></url>" for p in files if p.suffix == ".html" and p.name != "404.html") + "</urlset>\n")
+    print(f"{sum(p.suffix == '.html' for p in files)} pages, {len(search)} searchable sections, version {version}")
+
+
+if __name__ == "__main__":
+    main()

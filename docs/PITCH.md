@@ -16,7 +16,7 @@ farms learn those rules fast. What is missing is a bot score that keeps improvin
 
 ## Evidence (all from the repo's own output)
 - Clone farms, 15 types with 2 to 19 clones, 12 simulated runs each: extra clones raised the operator's share of
-  emission by less than 0.01 on average and 0.043 at worst. Under our earlier rank decay the same farms gained up to 0.27. (`results/CONTRIBUTION.md`)
+  emission by at most 0.004 on average and 0.046 in the worst single run. Under our earlier rank decay the same farms gained up to 0.27. (`results/CONTRIBUTION.md`)
 - Real wallets: on Hop's published sybil list (30,000 Arbitrum wallets) the untuned graph miner reaches a mean AUC of
   0.798, above chance in 59 of 60 batches. It also flags 20.3% of wallets that kept their airdrop, so it ranks
   wallets for review and does not exclude them alone. (`results/hop/HOP.md`)
@@ -52,7 +52,7 @@ farms learn those rules fast. What is missing is a bot score that keeps improvin
 ## Status and milestones
 | When | What |
 |---|---|
-| Now | Working prototype: local subtensor run, weights read back from chain, verifiable round files, 31 tests |
+| Now | Working prototype: local subtensor run, weights read back from chain, verifiable round files, 35 Python and 5 browser tests |
 | Testnet | Pending: subnet creation is scripted and waits for test TAO. No NetUID yet. |
 | 19 Jan 2027 | Testnet NetUID; BNB Chain track with longer windows and reviewed labels |
 | After | Score API pilot in ZeroBots quests, then outside quest and airdrop teams |

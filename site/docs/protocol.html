@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Protocol, Sybil Sieve docs</title>
+<meta name="description" content="One signed HTTP request per miner per round. This page is the contract between miners and validators.">
+<link rel="canonical" href="https://sieve.zerobots.network/docs/protocol.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Protocol, Sybil Sieve docs">
+<meta property="og:description" content="One signed HTTP request per miner per round. This page is the contract between miners and validators.">
+<meta property="og:url" content="https://sieve.zerobots.network/docs/protocol.html">
+<meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@zero_bots">
+<meta name="theme-color" content="#F5F8EC">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo-512.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="paper" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../play.html">Play</a>
+    <a href="../scan.html">Scan a list</a>
+    <a href="../verify.html">Verify</a>
+    <a href="../docs/">Docs</a>
+    <a href="../judges.html">For judges</a>
+  </nav>
+  <div class="social">
+    <a href="https://x.com/zero_bots" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7 4.1H5z"/></svg></a>
+    <a href="https://t.me/zerobots_news" aria-label="Telegram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.2 13.1l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.6z"/></svg></a>
+    <a href="https://github.com/zero-bots/sybil-sieve" aria-label="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="main">
+<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html" aria-current=page>Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="protocol">Protocol</h1>
+<p>One signed HTTP request per miner per round. This page is the contract between miners and validators.</p>
+<figure><svg viewBox="0 0 720 260" role="img" aria-label="The validator sends a signed request and the miner returns probabilities"><path d="M170 90 H550 M550 190 H170" stroke="#252B36" stroke-width="3"/><circle r="7" fill="#F2F4F7" opacity="0"><animateMotion dur="3.4s" begin="0.0s" repeatCount="indefinite" path="M170 90 H550"/><animate attributeName="opacity" dur="3.4s" begin="0.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle><circle r="7" fill="#C6FF3D" opacity="0"><animateMotion dur="3.4s" begin="1.7s" repeatCount="indefinite" path="M550 190 H170"/><animate attributeName="opacity" dur="3.4s" begin="1.7s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle><circle r="7" fill="#FF6B6B" opacity="0"><animateMotion dur="3.4s" begin="0.5s" repeatCount="indefinite" path="M170 90 H550"/><animate attributeName="opacity" dur="3.4s" begin="0.5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle><circle r="7" fill="#FF6B6B" opacity="0"><animateMotion dur="3.4s" begin="2.2s" repeatCount="indefinite" path="M550 190 H170"/><animate attributeName="opacity" dur="3.4s" begin="2.2s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle><circle r="7" fill="#F2F4F7" opacity="0"><animateMotion dur="3.4s" begin="1.0s" repeatCount="indefinite" path="M170 90 H550"/><animate attributeName="opacity" dur="3.4s" begin="1.0s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle><circle r="7" fill="#C6FF3D" opacity="0"><animateMotion dur="3.4s" begin="2.7s" repeatCount="indefinite" path="M550 190 H170"/><animate attributeName="opacity" dur="3.4s" begin="2.7s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle><circle r="7" fill="#F2F4F7" opacity="0"><animateMotion dur="3.4s" begin="1.5s" repeatCount="indefinite" path="M170 90 H550"/><animate attributeName="opacity" dur="3.4s" begin="1.5s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle><circle r="7" fill="#C6FF3D" opacity="0"><animateMotion dur="3.4s" begin="3.2s" repeatCount="indefinite" path="M550 190 H170"/><animate attributeName="opacity" dur="3.4s" begin="3.2s" repeatCount="indefinite" values="0;1;1;0" keyTimes="0;.1;.9;1"/></circle><circle cx="110" cy="140" r="62" fill="#0B0D10" stroke="#F2F4F7" stroke-width="4"/><circle cx="610" cy="140" r="62" fill="#0B0D10" stroke="#F2F4F7" stroke-width="4"/><text x="110" y="146" fill="#F2F4F7" font-size="17" font-family="Space Grotesk, sans-serif" font-weight="500" text-anchor="middle">Validator</text><text x="610" y="146" fill="#F2F4F7" font-size="17" font-family="Space Grotesk, sans-serif" font-weight="500" text-anchor="middle">Miner</text><text x="360" y="68" fill="#98A2B3" font-size="16" font-family="Space Grotesk, sans-serif" font-weight="500" text-anchor="middle">Signed: renamed wallets and transactions</text><text x="360" y="226" fill="#98A2B3" font-size="16" font-family="Space Grotesk, sans-serif" font-weight="500" text-anchor="middle">One probability for every wallet</text></svg><figcaption>One round between the validator and one miner.</figcaption></figure>
+
+<h2 id="post-label">POST /label</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>version</code></td>
+<td>integer</td>
+<td>Currently 1</td>
+</tr>
+<tr>
+<td><code>round</code></td>
+<td>integer</td>
+<td>Round number</td>
+</tr>
+<tr>
+<td><code>addresses</code></td>
+<td>string[]</td>
+<td>Up to 1,024 wallets, renamed and shuffled per miner</td>
+</tr>
+<tr>
+<td><code>txs</code></td>
+<td>object[]</td>
+<td>Up to 50,000, sorted by slot</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each transaction has <code>slot</code> (integer), <code>src</code>, <code>dst</code>, <code>amount</code> (number), <code>program</code> and <code>action</code>.</p>
+<h2 id="response">Response</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>predictions</code></td>
+<td>object</td>
+<td>Every address to a number from 0 to 1</td>
+</tr>
+<tr>
+<td><code>reasons</code></td>
+<td>object</td>
+<td>Optional, address to a short code</td>
+</tr>
+<tr>
+<td><code>model</code></td>
+<td>string</td>
+<td>Optional, free text</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="errors">Errors</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>400</td>
+<td>The body isn’t a valid request</td>
+</tr>
+<tr>
+<td>401</td>
+<td>Bad, reused or expired signature, or a changed body</td>
+</tr>
+<tr>
+<td>403</td>
+<td>The caller has no validator permit</td>
+</tr>
+</tbody>
+</table></div>
+<p>A miner that times out (12 seconds by default) or returns a broken answer earns nothing for the round.</p>
+<h2 id="signing">Signing</h2>
+<p>Requests are signed with <code>bittensor.http_auth</code>. The signature covers the method, path, body, time and the receiver’s hotkey, so a request can’t be replayed or sent on to someone else.</p>
+<pre tabindex="0"><code><span class="k">from</span> bittensor <span class="k">import</span> http_auth
+
+headers = http_auth.sign(wallet, method=<span class="s">&quot;POST&quot;</span>, path=<span class="s">&quot;/label&quot;</span>,
+                         body=body, receiver_ss58=miner_hotkey)</code></pre>
+<h2 id="round-files">Round files</h2>
+<p>With <code>--rounds-dir</code> the validator writes <code>round_00000.json</code>, <code>round_00001.json</code> and so on:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>anchor</code></td>
+<td>The hash published before round 0</td>
+</tr>
+<tr>
+<td><code>link</code></td>
+<td>This round’s secret. <code>sha256(link)</code> equals the previous link</td>
+</tr>
+<tr>
+<td><code>block</code>, <code>block_hash</code></td>
+<td>The block mixed into the seed</td>
+</tr>
+<tr>
+<td><code>seed</code></td>
+<td><code>sha256(link + ":" + block_hash)</code>, which rebuilds the whole question</td>
+</tr>
+<tr>
+<td><code>batch</code>, <code>difficulty</code></td>
+<td>The remaining inputs of the question</td>
+</tr>
+<tr>
+<td><code>hotkeys</code>, <code>uids</code>, <code>reg_blocks</code></td>
+<td>Who was asked</td>
+</tr>
+<tr>
+<td><code>answers</code></td>
+<td>Every raw answer, translated back to the real names</td>
+</tr>
+<tr>
+<td><code>payout</code></td>
+<td>Which pay rule applied</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="check-a-seed-yourself">Check a seed yourself</h2>
+<pre tabindex="0"><code><span class="k">from</span> hashlib <span class="k">import</span> sha256
+h = <span class="k">lambda</span> s: sha256(s.encode()).hexdigest()
+
+<span class="k">assert</span> h(round_0[<span class="s">&quot;link&quot;</span>]) == round_0[<span class="s">&quot;anchor&quot;</span>]
+<span class="k">assert</span> h(round_1[<span class="s">&quot;link&quot;</span>]) == round_0[<span class="s">&quot;link&quot;</span>]
+<span class="k">assert</span> h(round_1[<span class="s">&quot;link&quot;</span>] + <span class="s">&quot;:&quot;</span> + round_1[<span class="s">&quot;block_hash&quot;</span>]) == round_1[<span class="s">&quot;seed&quot;</span>]</code></pre><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/protocol.md">Improve this page</a><a href="validating.html">Next: Run a validator</a></div></article><aside class="toc" aria-label="On this page"><a href="#post-label">POST /label</a><a href="#response">Response</a><a href="#errors">Errors</a><a href="#signing">Signing</a><a href="#round-files">Round files</a><a href="#check-a-seed-yourself">Check a seed yourself</a></aside></div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-lead"><img src="../assets/logo.svg" width="64" height="64" alt=""><p>A Bittensor subnet design where miners compete to find wallet farms, and are paid only for what they add.</p></div>
+    <div><h2>Use it</h2><a href="../play.html">Catch a farm</a><a href="../scan.html">Scan a wallet list</a><a href="../verify.html">Verify a run</a><a href="../judges.html">For judges</a></div>
+    <div><h2>Read</h2><a href="../docs/">Quickstart</a><a href="../docs/mechanism.html">How pay works</a><a href="../docs/mining.html">Write a miner</a><a href="../docs/limits.html">Known limits</a></div>
+    <div><h2>Follow</h2><a href="https://github.com/zero-bots/sybil-sieve">GitHub</a><a href="https://x.com/zero_bots">X</a><a href="https://t.me/zerobots_news">Telegram</a><a href="mailto:contact@zerobots.network">contact@zerobots.network</a></div>
+  </div>
+  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Not yet live on testnet. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
+</footer>
+<script type="module" src="../docs.js"></script>
+</body>
+</html>

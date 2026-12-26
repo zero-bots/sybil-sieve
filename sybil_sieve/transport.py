@@ -50,20 +50,21 @@ async def serve(wallet, handler: Handler, allow: CallerPolicy, host: str, port: 
     return runner
 
 
-async def query(wallet, targets: list[tuple[str, str]], req: LabelRequest, timeout: float = 12.0):
-    """targets: [(miner_hotkey, "ip:port")]. Returns [(json|None, seconds)] in the same order."""
-    body = req.model_dump_json().encode()
+async def query(wallet, targets: list[tuple[str, str]], req: LabelRequest | list[LabelRequest], timeout: float = 12.0):
+    """targets: [(miner_hotkey, "ip:port")]. req: one request for everyone, or one per target. Returns [(json|None, seconds)] in the same order."""
+    reqs = req if isinstance(req, list) else [req] * len(targets)
 
-    async def one(session, hotkey, endpoint):
+    async def one(session, hotkey, endpoint, r):
+        body = r.model_dump_json().encode()
         t0 = time.perf_counter()
         headers = http_auth.sign(wallet, method="POST", path=ROUTE, body=body, receiver_ss58=hotkey)
         headers["Content-Type"] = "application/json"
         try:
-            async with session.post(f"http://{endpoint}{ROUTE}", data=body, headers=headers) as r:
-                data = json.loads(await r.read()) if r.status == 200 else None
+            async with session.post(f"http://{endpoint}{ROUTE}", data=body, headers=headers) as resp:
+                data = json.loads(await resp.read()) if resp.status == 200 else None
         except (aiohttp.ClientError, asyncio.TimeoutError, ValueError):
             data = None
         return data, time.perf_counter() - t0
 
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=timeout)) as s:
-        return await asyncio.gather(*(one(s, hk, ep) for hk, ep in targets))
+        return await asyncio.gather(*(one(s, hk, ep, r) for (hk, ep), r in zip(targets, reqs)))

@@ -4,21 +4,21 @@
 
 | farm | old: one hotkey | old: farm | new: one hotkey | new: farm | new: worst secret, farm minus one hotkey |
 |---|---|---|---|---|---|
-| runner-up, 3 clones, noise sd 0.0 | 0.288 | 0.287 | 0.000 | 0.001 | +0.000 |
-| runner-up, 3 clones, noise sd 0.1 | 0.288 | 0.433 | 0.000 | 0.001 | +0.003 |
-| runner-up, 3 clones, noise sd 0.2 | 0.288 | 0.438 | 0.000 | 0.001 | +0.003 |
-| runner-up, 3 clones, noise sd 0.3 | 0.288 | 0.425 | 0.000 | 0.001 | +0.000 |
-| runner-up, 19 clones, noise sd 0.1 | 0.288 | 0.450 | 0.000 | 0.001 | +0.005 |
-| runner-up, 19 clones, noise sd 0.2 | 0.288 | 0.462 | 0.000 | 0.001 | +0.003 |
-| leader, 3 clones, noise sd 0.1 | 0.712 | 0.962 | 1.000 | 0.989 | +0.000 |
+| runner-up, 3 clones, noise sd 0.0 | 0.288 | 0.287 | 0.000 | 0.000 | +0.000 |
+| runner-up, 3 clones, noise sd 0.1 | 0.288 | 0.433 | 0.000 | 0.002 | +0.020 |
+| runner-up, 3 clones, noise sd 0.2 | 0.288 | 0.438 | 0.000 | 0.002 | +0.018 |
+| runner-up, 3 clones, noise sd 0.3 | 0.288 | 0.425 | 0.000 | 0.000 | +0.000 |
+| runner-up, 19 clones, noise sd 0.1 | 0.288 | 0.450 | 0.000 | 0.004 | +0.046 |
+| runner-up, 19 clones, noise sd 0.2 | 0.288 | 0.462 | 0.000 | 0.002 | +0.018 |
+| leader, 3 clones, noise sd 0.1 | 0.712 | 0.962 | 1.000 | 0.987 | +0.000 |
 | leader, 3 clones, noise sd 0.2 | 0.712 | 0.916 | 1.000 | 1.000 | +0.000 |
 | leader, 19 clones, noise sd 0.2 | 0.712 | 0.981 | 1.000 | 1.000 | +0.000 |
-| specialist, 3 clones, noise sd 0.1 | 0.535 | 0.770 | 0.381 | 0.383 | +0.008 |
-| specialist, 3 clones, noise sd 0.2 | 0.535 | 0.683 | 0.381 | 0.382 | +0.006 |
-| specialist, 19 clones, noise sd 0.2 | 0.535 | 0.771 | 0.381 | 0.387 | +0.015 |
-| specialist, 3 clones, remapped | 0.535 | 0.664 | 0.381 | 0.132 | +0.043 |
-| specialist, 3 clones, 20% blanked | 0.535 | 0.723 | 0.381 | 0.383 | +0.011 |
-| specialist, 2 clones, opposite noise | 0.535 | 0.661 | 0.381 | 0.381 | +0.002 |
+| specialist, 3 clones, noise sd 0.1 | 0.535 | 0.770 | 0.383 | 0.381 | +0.013 |
+| specialist, 3 clones, noise sd 0.2 | 0.535 | 0.683 | 0.383 | 0.384 | +0.011 |
+| specialist, 19 clones, noise sd 0.2 | 0.535 | 0.771 | 0.383 | 0.383 | +0.014 |
+| specialist, 3 clones, remapped | 0.535 | 0.664 | 0.383 | 0.130 | +0.042 |
+| specialist, 3 clones, 20% blanked | 0.535 | 0.723 | 0.383 | 0.384 | +0.011 |
+| specialist, 2 clones, opposite noise | 0.535 | 0.661 | 0.383 | 0.383 | +0.002 |
 
 Known limit, really different models: an operator running graph plus two other models earns 1.000 against 1.000 with graph alone (old payout: 0.700 against 0.642). Those models add information, so they are paid.
 
@@ -30,16 +30,16 @@ Someone else copies the leader (share of emission: leader / all copiers). A: thr
 | A | 0.1 | 0.588 / 0.367 | 0.996 / 0.004 |
 | B | 0.0 | 0.823 / 0.004 | 1.000 / 0.000 |
 | B | 0.1 | 0.678 / 0.176 | 1.000 / 0.000 |
-| D | 0.0 | 0.000 / 0.865 | 0.083 / 0.915 |
-| D | 0.1 | 0.662 / 0.228 | 0.481 / 0.513 |
+| D | 0.0 | 0.000 / 0.865 | 0.079 / 0.917 |
+| D | 0.1 | 0.662 / 0.228 | 0.479 / 0.514 |
 
 Honest miners only:
 
 | population | miner | old | new |
 |---|---|---|---|
-| three specialists | fund | 0.535 | 0.381 |
-| three specialists | slot | 0.344 | 0.573 |
-| three specialists | script | 0.120 | 0.046 |
+| three specialists | fund | 0.535 | 0.383 |
+| three specialists | slot | 0.344 | 0.570 |
+| three specialists | script | 0.120 | 0.047 |
 | general models | graph | 0.643 | 1.000 |
 | general models | baseline | 0.261 | 0.000 |
 | general models | slot | 0.096 | 0.000 |

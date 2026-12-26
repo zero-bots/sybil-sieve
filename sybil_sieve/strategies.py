@@ -16,7 +16,7 @@ def honest(two_hop: bool):
 def noisy(addresses, txs):
     p, r = baseline.predict(addresses, txs)
     rng = random.Random(hash(tuple(addresses[:3])))
-    return {a: min(1.0, max(0.0, v + rng.gauss(0, 0.25))) for a, v in p.items()}, r
+    return {a: round(min(1.0, max(0.0, v + rng.gauss(0, 0.25))), 4) for a, v in p.items()}, r
 
 
 def slot_only(addresses, txs):
@@ -24,7 +24,7 @@ def slot_only(addresses, txs):
 
 
 def rand(addresses, txs):
-    return {a: random.random() for a in addresses}, {}
+    return {a: round(random.random(), 4) for a in addresses}, {}
 
 
 def constant(addresses, txs):
@@ -37,7 +37,7 @@ def always_bot(addresses, txs):
 
 def inverted(addresses, txs):
     p, r = baseline.predict(addresses, txs)
-    return {a: 1 - v for a, v in p.items()}, r
+    return {a: round(1 - v, 4) for a, v in p.items()}, r
 
 
 STRATEGIES = {

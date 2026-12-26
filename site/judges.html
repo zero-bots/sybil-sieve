@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Sybil Sieve for hackathon judges</title>
+<meta name="description" content="Every judging criterion of the Bittensor Global Hackathon, Track 1, with its evidence and its weak points.">
+<link rel="canonical" href="https://sieve.zerobots.network/judges.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sybil Sieve for hackathon judges">
+<meta property="og:description" content="Every judging criterion of the Bittensor Global Hackathon, Track 1, with its evidence and its weak points.">
+<meta property="og:url" content="https://sieve.zerobots.network/judges.html">
+<meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@zero_bots">
+<meta name="theme-color" content="#F5F8EC">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/logo-512.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css">
+</head>
+<body class="paper" data-root="">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href=""><img src="assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="play.html">Play</a>
+    <a href="scan.html">Scan a list</a>
+    <a href="verify.html">Verify</a>
+    <a href="docs/">Docs</a>
+    <a href="judges.html">For judges</a>
+  </nav>
+  <div class="social">
+    <a href="https://x.com/zero_bots" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7 4.1H5z"/></svg></a>
+    <a href="https://t.me/zerobots_news" aria-label="Telegram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.2 13.1l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.6z"/></svg></a>
+    <a href="https://github.com/zero-bots/sybil-sieve" aria-label="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="main">
+<div class="wrap page">
+  <div class="head"><h1>For judges</h1><p class="lead">Bittensor Global Hackathon, Track 1. Each criterion has something to try, the evidence behind it, and the weak point we would ask about.</p></div>
+  <div class="btns"><a class="btn" href="play.html">Play, 1 minute</a><a class="btn line" href="verify.html">Replay the run, 10 seconds</a><a class="btn line" href="https://youtu.be/BpiU43HI3Ko">Watch the demo</a></div>
+  <p class="soft small demo-note">The demo video was recorded before the payout changed on 26 December, so its numbers are older than the ones here.</p>
+  <div class="scroll"><table class="stack judge"><thead><tr><th>Criterion</th><th>What we did</th><th>Check it</th><th>Weak point</th></tr></thead><tbody>
+    <tr><th>Incentive design<br>30 points</th><td>Miners are paid for what they add to one combined answer. Clones raise an operator’s share by at most 0.4 percentage points on average.</td><td><a href="docs/mechanism.html">How pay works</a><br><a href="docs/results.html#clone-farms">15 clone farms</a></td><td>One model that covers the others takes nearly all the pay. A brand-new leader can be copied from its first round.</td></tr>
+    <tr><th>Technical work<br>25 points</th><td>Bittensor 11 miner and validator, signed HTTP, locked seeds, private names for each miner, 35 Python tests and 5 browser tests.</td><td><a href="verify.html">Replay 40 rounds</a><br><a href="https://github.com/zero-bots/sybil-sieve">Source code</a></td><td>It ran on a local chain. There is no testnet NetUID yet.</td></tr>
+    <tr><th>Market<br>15 points</th><td>Airdrops, quests, launchpads and votes all pay per wallet. The scanner works on a team’s own export today.</td><td><a href="scan.html">Scan the sample</a><br><a href="docs/market.html">Buyers</a></td><td>No customers yet.</td></tr>
+    <tr><th>Fit with Bittensor<br>10 points</th><td>Truth is hidden but can be checked later, miners compete on ideas instead of hardware, and the subnet guards its own pay from the attack it studies.</td><td><a href="docs/validating.html#do-validators-agree">Validator agreement</a></td><td>With three equal specialists, one validator pair in twelve agreed at only 0.77.</td></tr>
+    <tr><th>Scalability<br>10 points</th><td>Validators work independently from a seed. A 40-round run handled 52,699 transactions on one machine.</td><td><a href="docs/results.html">Results</a></td><td>Exact Shapley limits the paid group to eight miners at a time.</td></tr>
+    <tr><th>Go to market<br>10 points</th><td>Free scanner first, then a pilot in ZeroBots quests, then a paid API.</td><td><a href="docs/market.html#path-to-revenue">Path to revenue</a></td><td>The pilot is planned and not signed.</td></tr>
+  </tbody></table></div>
+  <section class="split band-in"><div class="side"><h2>Earlier work</h2></div><div class="side"><p>The first commit is from 15 December 2026, and no code comes from another project. The developer also runs ZeroBots, a human-verification product, and the idea grew out of that work. Paying by Shapley value is also used by another entry, aml-subnet. This implementation is our own.</p><p><a href="docs/limits.html">All known limits</a></p></div></section>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-lead"><img src="assets/logo.svg" width="64" height="64" alt=""><p>A Bittensor subnet design where miners compete to find wallet farms, and are paid only for what they add.</p></div>
+    <div><h2>Use it</h2><a href="play.html">Catch a farm</a><a href="scan.html">Scan a wallet list</a><a href="verify.html">Verify a run</a><a href="judges.html">For judges</a></div>
+    <div><h2>Read</h2><a href="docs/">Quickstart</a><a href="docs/mechanism.html">How pay works</a><a href="docs/mining.html">Write a miner</a><a href="docs/limits.html">Known limits</a></div>
+    <div><h2>Follow</h2><a href="https://github.com/zero-bots/sybil-sieve">GitHub</a><a href="https://x.com/zero_bots">X</a><a href="https://t.me/zerobots_news">Telegram</a><a href="mailto:contact@zerobots.network">contact@zerobots.network</a></div>
+  </div>
+  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Not yet live on testnet. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
+</footer>
+<script type="module" src="base.js"></script>
+</body>
+</html>

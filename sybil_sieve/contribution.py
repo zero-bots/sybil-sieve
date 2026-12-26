@@ -7,7 +7,9 @@ validator builds one combined answer and shares out its skill:
               tested on this one. v(S) = skill of the combined answer of the set S
     admit     walk through the miners by skill history (best first; registration block breaks ties). A miner
               joins when its gain v(S + i) - v(S), averaged over recent batches, is large enough and clearly
-              above chance (a t-test), so a clone does not get in on lucky batches
+              above chance (a t-test), so a clone does not get in on lucky batches. Miners are let in for the first
+              time one per batch, and everyone still waiting then starts proving itself again, because its earlier
+              gains were measured without the newcomer. Otherwise clones all enter with the leader at the start
     split     v(admitted) is divided by Shapley value: the average improvement over every joining order.
               Two equally good, different models earn about the same whoever comes first
     calibrate each share is multiplied by min(1, own skill / own skill after recalibration), which keeps
@@ -65,6 +67,7 @@ class Contribution:
     def __init__(self):
         self.batches: list[dict] = []        # {"y": labels, "x": {hotkey: log-odds}}
         self.gain: dict[str, list[float]] = {}   # recent gains per hotkey, newest last
+        self.entered: list[str] = []         # hotkeys that have been admitted at least once
 
     def _admit(self, hk: str) -> bool:
         g = self.gain[hk]
@@ -93,7 +96,7 @@ class Contribution:
                 w = fit(np.stack([cols[k] for k in members], axis=1), past_y)
                 return round(R.skill(_predict(w, X[list(members)].T), y), 9)
 
-            paid, best = [], 0.0
+            paid, best, newcomer = [], 0.0, None
             for i in sorted(np.where(valid)[0].tolist(), key=lambda i: priority[i], reverse=True):
                 hk, col = hotkeys[i], self._column(hotkeys[i])
                 if not col.any():
@@ -101,9 +104,14 @@ class Contribution:
                 cols[i] = col
                 v = value([*paid, i])
                 self.gain[hk] = [*self.gain.get(hk, []), round(v - best, 9)][-WINDOW:]
-                if self._admit(hk) and v - best > -HARM and len(paid) < MAX_PAID:
+                if self._admit(hk) and v - best > -HARM and len(paid) < MAX_PAID and (hk in self.entered or newcomer is None):
+                    if hk not in self.entered:
+                        newcomer = hk
                     paid.append(i)
                     best = v
+            if newcomer:
+                self.entered.append(newcomer)
+                self.gain = {hk: g for hk, g in self.gain.items() if hk in self.entered}
             share = np.clip(self._shapley(paid, value), 0, None)
             if share.sum() > 0:
                 share *= min(1.0, best / share.sum())   # clipping must not pay out more than the total
@@ -127,9 +135,10 @@ class Contribution:
         return out
 
     def dump(self) -> dict:
-        return dict(gain=self.gain, batches=[dict(y=b["y"].tolist(), x={k: v.tolist() for k, v in b["x"].items()})
+        return dict(gain=self.gain, entered=self.entered, batches=[dict(y=b["y"].tolist(), x={k: v.tolist() for k, v in b["x"].items()})
                                              for b in self.batches])
 
     def restore(self, d: dict):
         self.gain = d.get("gain", {})
+        self.entered = d.get("entered", [])
         self.batches = [dict(y=np.array(b["y"]), x={k: np.array(v) for k, v in b["x"].items()}) for b in d.get("batches", [])]

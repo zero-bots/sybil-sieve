@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Who would pay, Sybil Sieve docs</title>
+<meta name="description" content="Anyone who hands out something per wallet has the same problem: one person can be a thousand wallets.">
+<link rel="canonical" href="https://sieve.zerobots.network/docs/market.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Who would pay, Sybil Sieve docs">
+<meta property="og:description" content="Anyone who hands out something per wallet has the same problem: one person can be a thousand wallets.">
+<meta property="og:url" content="https://sieve.zerobots.network/docs/market.html">
+<meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@zero_bots">
+<meta name="theme-color" content="#F5F8EC">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo-512.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="paper" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../play.html">Play</a>
+    <a href="../scan.html">Scan a list</a>
+    <a href="../verify.html">Verify</a>
+    <a href="../docs/">Docs</a>
+    <a href="../judges.html">For judges</a>
+  </nav>
+  <div class="social">
+    <a href="https://x.com/zero_bots" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7 4.1H5z"/></svg></a>
+    <a href="https://t.me/zerobots_news" aria-label="Telegram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.2 13.1l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.6z"/></svg></a>
+    <a href="https://github.com/zero-bots/sybil-sieve" aria-label="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="main">
+<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="market.html" aria-current=page>Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="who-would-pay">Who would pay</h1>
+<p>Anyone who hands out something per wallet has the same problem: one person can be a thousand wallets.</p>
+<blockquote class="warn">
+<p>This page is a plan. Sybil Sieve has no customers yet.</p>
+</blockquote>
+<h2 id="buyers">Buyers</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>When it hurts</th>
+<th>What they would buy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Airdrop and points teams</td>
+<td>Before the snapshot</td>
+<td>A score and a reason for every wallet</td>
+</tr>
+<tr>
+<td>Quest platforms</td>
+<td>At claim time</td>
+<td>Scores per claim</td>
+</tr>
+<tr>
+<td>Launchpads</td>
+<td>When the allowlist closes</td>
+<td>Allowlist screening</td>
+</tr>
+<tr>
+<td>DAOs</td>
+<td>At a proposal snapshot</td>
+<td>Signs of split voting power</td>
+</tr>
+<tr>
+<td>Other subnets</td>
+<td>When hotkeys register</td>
+<td>Checks on their own miners</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="why-a-subnet">Why a subnet</h2>
+<p>A single vendor updates its rules when it can. Here, the miner who first understands a new farming trick earns more, starting within a few rounds. And a team that excludes a wallet can show how the score was made, because the rounds are public.</p>
+<h2 id="path-to-revenue">Path to revenue</h2>
+<ol>
+<li><strong>Free scanner.</strong> Already live in the browser. It shows teams the idea on their own data.</li>
+<li><strong>Pilot.</strong> ZeroBots, a human-verification product run by the same developer, would use the scores as a second opinion in its quests.</li>
+<li><strong>Paid API.</strong> Priced per wallet scored, in TAO or the subnet’s token, so outside demand supports the subnet.</li>
+</ol>
+<h2 id="rules-we-keep">Rules we keep</h2>
+<ul>
+<li>No named wallet is publicly called a bot.</li>
+<li>Scores go to the team that asked, with reasons, so people can appeal.</li>
+<li>Labels from real chains come from what wallets did, or from lists published by the airdrop’s own team.</li>
+</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/market.md">Improve this page</a><a href="glossary.html">Next: Glossary</a></div></article><aside class="toc" aria-label="On this page"><a href="#buyers">Buyers</a><a href="#why-a-subnet">Why a subnet</a><a href="#path-to-revenue">Path to revenue</a><a href="#rules-we-keep">Rules we keep</a></aside></div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-lead"><img src="../assets/logo.svg" width="64" height="64" alt=""><p>A Bittensor subnet design where miners compete to find wallet farms, and are paid only for what they add.</p></div>
+    <div><h2>Use it</h2><a href="../play.html">Catch a farm</a><a href="../scan.html">Scan a wallet list</a><a href="../verify.html">Verify a run</a><a href="../judges.html">For judges</a></div>
+    <div><h2>Read</h2><a href="../docs/">Quickstart</a><a href="../docs/mechanism.html">How pay works</a><a href="../docs/mining.html">Write a miner</a><a href="../docs/limits.html">Known limits</a></div>
+    <div><h2>Follow</h2><a href="https://github.com/zero-bots/sybil-sieve">GitHub</a><a href="https://x.com/zero_bots">X</a><a href="https://t.me/zerobots_news">Telegram</a><a href="mailto:contact@zerobots.network">contact@zerobots.network</a></div>
+  </div>
+  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Not yet live on testnet. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
+</footer>
+<script type="module" src="../docs.js"></script>
+</body>
+</html>

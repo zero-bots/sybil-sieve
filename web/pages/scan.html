@@ -1,0 +1,23 @@
+---
+title: Scan a wallet list for farms, in your browser
+description: Drop in a transaction export and get a review list with a reason for every wallet. The file never leaves your device.
+body: paper
+theme: #F5F8EC
+script: scan.js
+---
+<div class="wrap page">
+  <div class="head"><h1>Scan a wallet list</h1><p class="lead">Drop in a transaction export. You get every wallet with a score, a reason and a place on the map. The file stays on your device: this page has no server to send it to.</p></div>
+  <label class="drop"><h3>Drop a CSV file here</h3><p>From, to and timestamp columns are required. Value and method make it better. Exports from Etherscan-style explorers work as they are.</p><span class="btn">Choose a file</span><input type="file" accept=".csv,.tsv,.txt,text/csv" hidden></label>
+  <div class="btns tools-row"><button class="btn line sample">Try the sample file</button><button class="btn line with-list" aria-expanded="false">Only score certain wallets</button></div>
+  <div class="listbox" hidden><label for="only">One address per line. Leave it empty to score every wallet that used an app.</label><textarea id="only" class="mono" rows="5" spellcheck="false"></textarea></div>
+  <p class="err" role="alert"></p>
+  <section class="out" hidden>
+    <div class="head"><h2 class="sum"></h2><p class="lead sum-more"></p></div>
+    <canvas class="scanview" role="img" aria-label="Wallets grouped by shared payer or script. Coral ones score above the threshold."></canvas>
+    <div class="slide"><label for="cut">Suspect from <output for="cut">50%</output> upward</label><input id="cut" type="range" min="20" max="95" step="5" value="50"></div>
+    <div class="notice"><p><b>Use this to decide who to look at, not who to exclude.</b> On 30,000 real wallets, the same model at 50% flagged 20 in 100 wallets that the airdrop team had decided to keep.</p></div>
+    <div class="btns"><button class="btn save">Download the results</button><button class="btn line suspects">Copy suspect addresses</button></div>
+    <div class="scroll"><table class="list"><thead><tr><th>Wallet</th><th>Score</th><th>Verdict</th><th>Main clue</th></tr></thead><tbody></tbody></table></div>
+    <button class="btn line more" hidden>Show more wallets</button>
+  </section>
+</div>
