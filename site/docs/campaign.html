@@ -6,11 +6,11 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Run a campaign, Sybil Sieve docs</title>
-<meta name="description" content="Four small tools for the weeks around an airdrop: follow the list, let people answer, check later whether you were right, and notice when something stops.">
+<meta name="description" content="Small tools for the weeks around an airdrop: follow the list, let people answer, check later whether you were right, and notice when something stops.">
 <link rel="canonical" href="https://sieve.zerobots.network/docs/campaign.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Run a campaign, Sybil Sieve docs">
-<meta property="og:description" content="Four small tools for the weeks around an airdrop: follow the list, let people answer, check later whether you were right, and notice when something stops.">
+<meta property="og:description" content="Small tools for the weeks around an airdrop: follow the list, let people answer, check later whether you were right, and notice when something stops.">
 <meta property="og:url" content="https://sieve.zerobots.network/docs/campaign.html">
 <meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -42,7 +42,10 @@
 </header>
 <main id="main">
 <div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html" aria-current=page>Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="run-a-campaign">Run a campaign</h1>
-<p>Four small tools for the weeks around an airdrop: follow the list, let people answer, check later whether you were right, and notice when something stops.</p>
+<p>Small tools for the weeks around an airdrop: follow the list, let people answer, check later whether you were right, and notice when something stops.</p>
+<h2 id="no-export-start-from-a-contract">No export? Start from a contract</h2>
+<pre tabindex="0"><code><span class="k">python</span> scripts/claimants.py 0x&lt;claim contract&gt; <span class="k">--chain</span> base <span class="k">--claim</span> <span class="m">2024</span>-<span class="m">06</span>-<span class="m">20</span> <span class="k">--history</span> <span class="m">2024</span>-<span class="m">06</span>-<span class="m">01</span> <span class="m">2024</span>-<span class="m">06</span>-<span class="m">07</span> <span class="k">--out</span> drop</code></pre>
+<p>It finds every wallet that called the contract on those days and collects their transactions, for Arbitrum and Base. It needs no account and no key, but a day of data can be 2 GB. You can check an airdrop that is already over the same way.</p>
 <h2 id="before-follow-the-list">Before: follow the list</h2>
 <pre tabindex="0"><code><span class="k">python</span> -m sybil_sieve.watch campaign.json today.csv <span class="k">--exchange</span> 0xabc...</code></pre>
 <p>Run it once a day with a fresh export. It says how many wallets are new, how many became suspect, and whether <strong>20 or more new wallets were first paid by the same address</strong>. It ends with code 1 when something needs a look, so a scheduler can mail you.</p>
@@ -94,7 +97,7 @@
 <p>It compares suspect and other wallets: how many moved the tokens, and how many sent them to an address they share with 2 to 49 others on the list. We ran the same test on Hop’s airdrop: <a href="results.html#what-the-wallets-did-later">see what happened</a>.</p>
 <h2 id="always-notice-when-something-stops">Always: notice when something stops</h2>
 <pre tabindex="0"><code><span class="k">python</span> -m sybil_sieve.uptime miner=<span class="m">203.0.113.5</span>:<span class="m">8091</span> desk=https://desk.example.org/health <span class="k">--webhook</span> https://...</code></pre>
-<p>You get one message after two missed checks, and one when it is back.</p><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/campaign.md">Improve this page</a><a href="api.html">Next: API and other tools</a></div></article><aside class="toc" aria-label="On this page"><a href="#before-follow-the-list">Before: follow the list</a><a href="#during-let-people-answer">During: let people answer</a><a href="#after-were-you-right">After: were you right?</a><a href="#always-notice-when-something-stops">Always: notice when something stops</a></aside></div>
+<p>You get one message after two missed checks, and one when it is back.</p><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/campaign.md">Improve this page</a><a href="api.html">Next: API and other tools</a></div></article><aside class="toc" aria-label="On this page"><a href="#no-export-start-from-a-contract">No export? Start from a contract</a><a href="#before-follow-the-list">Before: follow the list</a><a href="#during-let-people-answer">During: let people answer</a><a href="#after-were-you-right">After: were you right?</a><a href="#always-notice-when-something-stops">Always: notice when something stops</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

@@ -8,6 +8,7 @@ What Sybil Sieve can’t do today, and how each gap could hurt.
 - **Planted farms are easier than real ones.** The graph miner reaches {planted} skill on our farms and 0.47 on Hop’s wallets. A miner could learn our generator’s habits and not real farms.
 - **Long lists mislead it.** When a few exchanges paid most of the people, a longer list links strangers who withdrew a similar amount. Naming the exchanges fixes most of that. See [the test](results.html#are-honest-groups-mistaken-for-farms).
 - **Companies and clubs look like farms.** It flags most invented companies that pay equal wages, and most clubs whose members follow one guide.
+- **The 50% line doesn’t travel.** On LayerZero’s wallets it wrongly flagged {l0_wrong}, because many strangers are active at the same moment on a busy chain. Compare wallets by rank there, and choose the cut-off on cases you know. See [the test](results.html#a-second-airdrop-layerzero).
 - **A patient farmer can hide.** We built three farms to beat our own miners. The one that varies its amounts, waits days, skips steps and adds random ones is almost never found:
 
 | Farm | Missed by graph | Missed by baseline |

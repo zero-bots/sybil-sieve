@@ -5,6 +5,7 @@ What changed, and why.
 
 - **Fixed: the invented farms started earlier than people did.** A miner could score well by looking at time alone. The second generator removes that and adds companies and clubs. All simulations were rerun, and the old results are kept.
 - **Corrected: what clones earn.** The worst single run now covers every number of clones we tried, so it is higher than the figure we gave before: {gain_worst} points, with {gain_mean} on average.
+- **A second real airdrop:** LayerZero. The ranking holds, the 50% cut-off doesn’t.
 - **New tools:** HTTP API, assistant server, GitHub Action, Telegram bot, Google Sheets script and a claim contract.
 - **Campaign tools:** follow a list over weeks, a desk and claim-page box where only the owner sees a verdict, a check of what wallets did later, and outage messages.
 - **For miners:** practice sets with answers, an attacker track prototype, and `--model` to run one file. The validator can raise the difficulty by itself.

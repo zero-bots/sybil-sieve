@@ -391,6 +391,32 @@
 <blockquote>
 <p><strong>A weak result, and we show it anyway.</strong> Simply counting how few transactions a wallet made reaches 0.630. So this supports the score only a little. Sharing an address is also not proof: friends can use one exchange account.</p>
 </blockquote>
+<h3 id="a-second-airdrop-layerzero">A second airdrop: LayerZero</h3>
+<p>Hop could be a lucky case. So we ran the unchanged miners on {l0_wallets} other wallets, a year later, against the first sybil list LayerZero published in May 2024. The wallets not on that list claimed the token on Arbitrum. Each wallet is judged by its Arbitrum transactions of April 2023, more than a year before the list. We fixed this design before we saw a score.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>AUC</th>
+<th>95% interval</th>
+<th>Listed wallets flagged</th>
+<th>Other wallets flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{l0_rows}</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>The ranking holds: {l0_auc}, close to Hop. <strong>The cut-off doesn’t.</strong> At 50% the graph miner flags {l0_wrong} of the wallets that weren’t listed. On a busy chain thousands of strangers start in the same half minute, and it reads that as a clue. The script clue alone stays usable: it catches {l0_script_caught} and wrongly flags {l0_script_wrong}.</p>
+<blockquote>
+<p><strong>What isn’t clean here.</strong> LayerZero’s repository is gone, so we read a public copy of the list. Farmers who were never caught count as honest in this test.</p>
+</blockquote>
 <h2 id="are-honest-groups-mistaken-for-farms">Are honest groups mistaken for farms?</h2>
 <p>On invented wallets we know the truth. The graph miner at 50%, over 200 rounds:</p>
 <div class="scroll"><table>
@@ -683,6 +709,7 @@
 <span class="k">python</span> sim/agreement.py                 <span class="c"># validator agreement</span>
 <span class="k">python</span> sim/report.py                    <span class="c"># charts and summary</span>
 <span class="k">python</span> scripts/hop_after.py              <span class="c"># what Hop&#x27;s wallets did later, 2.6 GB</span>
+<span class="k">python</span> scripts/l0_track.py               <span class="c"># LayerZero, about 15 GB</span>
 <span class="k">node</span> <span class="k">--test</span> tests/js/parity.test.mjs    <span class="c"># the website gives the same answers as the Python code</span></code></pre><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/results.md">Improve this page</a><a href="limits.html">Next: Known limits</a></div></article><aside class="toc" aria-label="On this page"><a href="#real-wallets">Real wallets</a><a href="#are-honest-groups-mistaken-for-farms">Are honest groups mistaken for farms?</a><a href="#local-run">Local run</a><a href="#clone-farms">Clone farms</a><a href="#local-chain">Local chain</a><a href="#run-it-all-again">Run it all again</a></aside></div>
 </main>
 <footer class="foot">

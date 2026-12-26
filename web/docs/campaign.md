@@ -1,5 +1,13 @@
 # Run a campaign
-Four small tools for the weeks around an airdrop: follow the list, let people answer, check later whether you were right, and notice when something stops.
+Small tools for the weeks around an airdrop: follow the list, let people answer, check later whether you were right, and notice when something stops.
+
+## No export? Start from a contract
+
+```bash
+python scripts/claimants.py 0x<claim contract> --chain base --claim 2024-06-20 --history 2024-06-01 2024-06-07 --out drop
+```
+
+It finds every wallet that called the contract on those days and collects their transactions, for Arbitrum and Base. It needs no account and no key, but a day of data can be 2 GB. You can check an airdrop that is already over the same way.
 
 ## Before: follow the list
 

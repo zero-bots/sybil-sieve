@@ -67,6 +67,18 @@ Wallets we scored 30% or higher were gathered nearly three times as often as the
 
 > **A weak result, and we show it anyway.** Simply counting how few transactions a wallet made reaches {after_count}. So this supports the score only a little. Sharing an address is also not proof: friends can use one exchange account.
 
+### A second airdrop: LayerZero
+
+Hop could be a lucky case. So we ran the unchanged miners on {l0_wallets} other wallets, a year later, against the first sybil list LayerZero published in May 2024. The wallets not on that list claimed the token on Arbitrum. Each wallet is judged by its Arbitrum transactions of April 2023, more than a year before the list. We fixed this design before we saw a score.
+
+| Model | AUC | 95% interval | Listed wallets flagged | Other wallets flagged |
+|---|---|---|---|---|
+{l0_rows}
+
+The ranking holds: {l0_auc}, close to Hop. **The cut-off doesn’t.** At 50% the graph miner flags {l0_wrong} of the wallets that weren’t listed. On a busy chain thousands of strangers start in the same half minute, and it reads that as a clue. The script clue alone stays usable: it catches {l0_script_caught} and wrongly flags {l0_script_wrong}.
+
+> **What isn’t clean here.** LayerZero’s repository is gone, so we read a public copy of the list. Farmers who were never caught count as honest in this test.
+
 ## Are honest groups mistaken for farms?
 
 On invented wallets we know the truth. The graph miner at 50%, over 200 rounds:
@@ -115,5 +127,6 @@ python sim/contribution.py              # clone farms
 python sim/agreement.py                 # validator agreement
 python sim/report.py                    # charts and summary
 python scripts/hop_after.py              # what Hop's wallets did later, 2.6 GB
+python scripts/l0_track.py               # LayerZero, about 15 GB
 node --test tests/js/parity.test.mjs    # the website gives the same answers as the Python code
 ```

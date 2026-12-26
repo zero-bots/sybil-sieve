@@ -45,9 +45,13 @@ def values() -> dict[str, str]:
     show = lambda x: f"{x:.2f}"
     after = json.loads((RES / "hop" / "after.json").read_text())
     main_rule = after["rules"]["3 to 50"]
+    l0 = json.loads((RES / "l0" / "summary.json").read_text())
     return dict(
         after_wallets=f"{after['kept_wallets_that_got_hop']:,}", after_auc=f"{main_rule['auc']:.3f}", after_low=f"{main_rule['auc_interval'][0]:.3f}", after_high=f"{main_rule['auc_interval'][1]:.3f}", after_count=f"{main_rule['count_only']:.3f}",
         after_rows="\n".join(row(b["score"].capitalize(), f"{b['wallets']:,}", pct(b["gathered"])) for b in main_rule["bands"]),
+        l0_wallets=f"{l0['wallets']:,}", l0_auc=f"{l0['auc']['graph']['mean']:.3f}", l0_low="{0:.3f}".format(l0["auc"]["graph"]["interval"][0]), l0_high="{1:.3f}".format(*l0["auc"]["graph"]["interval"]),
+        l0_wrong=pct(l0["auc"]["graph"]["flagged_claimed"]), l0_script_wrong=pct(l0["auc"]["script"]["flagged_claimed"]), l0_script_caught=pct(l0["auc"]["script"]["flagged_listed"]),
+        l0_rows="\n".join(row(names[k], f"{v['mean']:.3f}", "{0:.3f} to {1:.3f}".format(*v["interval"]), *((pct(v["flagged_listed"]), pct(v["flagged_claimed"])) if k != "few_txs" else ("", ""))) for k, v in l0["auc"].items()),
         hop_wrong=pct(hop["auc"]["graph"]["flagged_kept"]),
         red_rows="\n".join(row(*m) for m in re.findall(r"^(\w+) .*missed by graph (\d+%), by baseline (\d+%)", out("sim/red_team.py", *(f"examples/red/{n}.json" for n in ("lazy", "quiet", "shuffled"))), re.M)),
         gain_mean=f"{max(*(gain(mean, n) for n in farms), *(max(v[1:]) - v[0] for k, v in curve.items() if k.endswith('contribution'))) * 100:.1f} percentage points",
