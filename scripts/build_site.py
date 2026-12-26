@@ -134,7 +134,7 @@ def colour(code: str, lang: str) -> str:
 
 
 def fill(text: str, vals: dict[str, str]) -> str:
-    return re.sub(r"\{([a-z_]+)\}", lambda m: vals[m.group(1)] if m.group(1) in vals else m.group(0), text)
+    return re.sub(r"\{([a-z0-9_]+)\}", lambda m: vals[m.group(1)] if m.group(1) in vals else m.group(0), text)
 
 
 WORDS = {"Hotkey": r"hotkeys?", "Weight": r"weights", "Subnet, NetUID": r"NetUID", "Emission": r"emission", "Yuma consensus": r"Yuma consensus", "AUC": r"AUC", "Log loss": r"log loss",

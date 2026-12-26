@@ -75,7 +75,7 @@ Hop could be a lucky case. So we ran the unchanged miners on {l0_wallets} other 
 |---|---|---|---|---|
 {l0_rows}
 
-The ranking holds: {l0_auc}, close to Hop. **The cut-off doesn’t.** At 50% the graph miner flags {l0_wrong} of the wallets that weren’t listed. On a busy chain thousands of strangers start in the same half minute, and it reads that as a clue. The script clue alone stays usable: it catches {l0_script_caught} and wrongly flags {l0_script_wrong}.
+The ranking holds: {l0_auc}, close to Hop. **The cut-off doesn’t.** At 50% the graph miner flags {l0_wrong} of the wallets that weren’t listed. On a busy chain thousands of strangers start in the same half minute, and it reads that as a clue. On a quarter of the batches, leaving out the same-moment clue cut the wrongly flagged wallets from 77% to 28%. The script clue alone stays usable: it catches {l0_script_caught} and wrongly flags {l0_script_wrong}.
 
 > **What isn’t clean here.** LayerZero’s repository is gone, so we read a public copy of the list. Farmers who were never caught count as honest in this test.
 

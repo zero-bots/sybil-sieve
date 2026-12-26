@@ -392,7 +392,7 @@
 <p><strong>A weak result, and we show it anyway.</strong> Simply counting how few transactions a wallet made reaches 0.630. So this supports the score only a little. Sharing an address is also not proof: friends can use one exchange account.</p>
 </blockquote>
 <h3 id="a-second-airdrop-layerzero">A second airdrop: LayerZero</h3>
-<p>Hop could be a lucky case. So we ran the unchanged miners on {l0_wallets} other wallets, a year later, against the first sybil list LayerZero published in May 2024. The wallets not on that list claimed the token on Arbitrum. Each wallet is judged by its Arbitrum transactions of April 2023, more than a year before the list. We fixed this design before we saw a score.</p>
+<p>Hop could be a lucky case. So we ran the unchanged miners on 30,000 other wallets, a year later, against the first sybil list LayerZero published in May 2024. The wallets not on that list claimed the token on Arbitrum. Each wallet is judged by its Arbitrum transactions of April 2023, more than a year before the list. We fixed this design before we saw a score.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -405,15 +405,50 @@
 </thead>
 <tbody>
 <tr>
-<td>{l0_rows}</td>
-<td></td>
-<td></td>
+<td>Graph</td>
+<td>0.774</td>
+<td>0.750 to 0.797</td>
+<td>91.6%</td>
+<td>71.8%</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>0.752</td>
+<td>0.728 to 0.776</td>
+<td>86.2%</td>
+<td>62.6%</td>
+</tr>
+<tr>
+<td>Funding only</td>
+<td>0.613</td>
+<td>0.583 to 0.645</td>
+<td>33.2%</td>
+<td>8.8%</td>
+</tr>
+<tr>
+<td>Script only</td>
+<td>0.741</td>
+<td>0.715 to 0.765</td>
+<td>48.0%</td>
+<td>7.6%</td>
+</tr>
+<tr>
+<td>Same moment only</td>
+<td>0.556</td>
+<td>0.535 to 0.579</td>
+<td>38.4%</td>
+<td>34.3%</td>
+</tr>
+<tr>
+<td>Counting transactions</td>
+<td>0.643</td>
+<td>0.609 to 0.674</td>
 <td></td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
-<p>The ranking holds: {l0_auc}, close to Hop. <strong>The cut-off doesn’t.</strong> At 50% the graph miner flags {l0_wrong} of the wallets that weren’t listed. On a busy chain thousands of strangers start in the same half minute, and it reads that as a clue. The script clue alone stays usable: it catches {l0_script_caught} and wrongly flags {l0_script_wrong}.</p>
+<p>The ranking holds: 0.774, close to Hop. <strong>The cut-off doesn’t.</strong> At 50% the graph miner flags 71.8% of the wallets that weren’t listed. On a busy chain thousands of strangers start in the same half minute, and it reads that as a clue. On a quarter of the batches, leaving out the same-moment clue cut the wrongly flagged wallets from 77% to 28%. The script clue alone stays usable: it catches 48.0% and wrongly flags 7.6%.</p>
 <blockquote>
 <p><strong>What isn’t clean here.</strong> LayerZero’s repository is gone, so we read a public copy of the list. Farmers who were never caught count as honest in this test.</p>
 </blockquote>
