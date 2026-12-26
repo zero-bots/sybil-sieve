@@ -231,3 +231,5 @@ dialog { border: 0; border-radius: 28px; padding: 30px; width: min(640px, 100% -
 .term:hover > span, .term:focus > span { visibility: visible; opacity: 1; }
 @media (max-width: 900px) { .term > span { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; border: 2px solid #FFFFFF40; font-size: 16px; } }
 @page { margin: 18mm 16mm; }
+.term > span { background: var(--lime, #C6FF3D); color: #0B0D12; }
+@media print { @page { margin: 12mm 16mm; } .print { font-size: 12px; } .print td, .print th { padding-block: 5px !important; } .print h2, .print h3 { margin-block: 12px 4px !important; break-after: avoid; } }
