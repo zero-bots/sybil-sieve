@@ -1,13 +1,13 @@
 """A desk for claimants: the owner of a wallet, and nobody else, can see its verdict and answer it.
 
-    python -m sybil_sieve.appeals scores.csv --name "Spring airdrop" --origin https://claim.example.org --appeals appeals.jsonl
+    python -m thresh.appeals scores.csv --name "Spring airdrop" --origin https://claim.example.org --appeals appeals.jsonl
 
     GET  /v1/message?wallet=0x...            text to sign in your wallet, valid for 10 minutes
     POST /v1/mine     {message, signature}   verdict and main clue of the wallet that signed
     POST /v1/appeal   {message, signature, text, also: [{message, signature}]}     one appeal per wallet
     POST /v1/gate     {wallet} with a key    verdict for your own server, for example at the moment of a claim
 
-scores.csv comes from sybil_sieve.scan --out. The list itself is never sent. "also" holds signatures of other wallets the same person owns, so
+scores.csv comes from thresh.scan --out. The list itself is never sent. "also" holds signatures of other wallets the same person owns, so
 naming your own wallets needs no trust. Signing proves control of a key. It moves nothing, and no key or seed phrase is ever asked for.
 """
 from __future__ import annotations
@@ -26,7 +26,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from sybil_sieve.ethsig import signer
+from thresh.ethsig import signer
 
 LIFE, MAX_TEXT, MAX_ALSO, MAX_BYTES = 600, 2000, 10, 30_000
 ADDRESS = re.compile(r"0x[0-9a-f]{40}")
@@ -148,7 +148,7 @@ def server(port: int, desk: Desk, origin: str = "", key: str = "", host: str = "
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(prog="python -m sybil_sieve.appeals")
+    ap = argparse.ArgumentParser(prog="python -m thresh.appeals")
     ap.add_argument("scores", type=Path)
     ap.add_argument("--name", required=True, help="shown in the message people sign")
     ap.add_argument("--origin", default="", help="the claim page that may call this desk from a browser")

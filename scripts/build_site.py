@@ -215,7 +215,7 @@ def main():
                    f'<button class="btn line docs-menu" aria-expanded="false">All pages</button>{links}</aside><article class="md">{body}{foot}</article>'
                    f'<aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas>{"".join(f"""<a href="#{h["id"]}">{h["name"]}</a>""" for h in heads)}</aside></div>')
         intro = re.sub(r"[`*\[\]]|\([^)]*\)", "", text.split("\n", 2)[1])
-        page(f"docs/{n}.html", dict(title=f"{titles[n]}, Sybil Sieve docs", description=intro, theme="#F5F8EC", body="paper", script="docs.js"), content, 1)
+        page(f"docs/{n}.html", dict(title=f"{titles[n]}, Thresh docs", description=intro, theme="#F5F8EC", body="paper", script="docs.js"), content, 1)
         strip = lambda s: html.unescape(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", s, flags=re.S))
         for part in re.split(r"(?=<h2 )", plain):
             m = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', part)

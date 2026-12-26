@@ -1,5 +1,5 @@
 /**
- * Scores the transactions in the open sheet with your own copy of the API (python -m sybil_sieve.api, behind a TLS proxy).
+ * Scores the transactions in the open sheet with your own copy of the API (python -m thresh.api, behind a TLS proxy).
  * Extensions > Apps Script, paste this, then add the script properties API_URL and API_KEY under Project Settings.
  * The sheet needs from, to and timestamp columns in its first row. The scores go to a new sheet.
  */

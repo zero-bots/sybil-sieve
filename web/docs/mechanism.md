@@ -43,7 +43,7 @@ def reward(miner, admitted, value):
     return share * min(1, skill(miner) / value([miner]))
 ```
 
-Pay then feeds a moving average for each hotkey (10% new, 90% old). The averages, scaled to add up to one, are the weights the validator sets on chain. The full code is in [`contribution.py`](https://github.com/zero-bots/sybil-sieve/blob/main/sybil_sieve/contribution.py).
+Pay then feeds a moving average for each hotkey (10% new, 90% old). The averages, scaled to add up to one, are the weights the validator sets on chain. The full code is in [`contribution.py`](https://github.com/zero-bots/sybil-sieve/blob/main/thresh/contribution.py).
 
 ## Why clones don’t pay
 

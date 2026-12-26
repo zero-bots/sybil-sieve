@@ -20,8 +20,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve import baseline  # noqa: E402
-from sybil_sieve.generator import ACTIONS, CEX, PROGRAMS, World, addr, make_world  # noqa: E402
+from thresh import baseline  # noqa: E402
+from thresh.generator import ACTIONS, CEX, PROGRAMS, World, addr, make_world  # noqa: E402
 
 LIMITS = dict(size=(10, 60), payers=(1, 4), amount_spread=(0.0, 0.5), pay_window=(1, 10_000), start_window=(1, 10_000), steps=(3, 10), step_gap=(1, 2_000), decoys=(0.0, 1.0), skip=(0.0, 0.3), sweep=(0.0, 1.0))
 WHOLE = ("size", "payers", "pay_window", "start_window", "steps", "step_gap")

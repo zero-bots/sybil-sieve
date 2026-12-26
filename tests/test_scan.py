@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from sybil_sieve import scan
+from thresh import scan
 
 SAMPLE = Path(__file__).resolve().parents[1] / "site" / "data" / "sample.csv"
 SOL = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"

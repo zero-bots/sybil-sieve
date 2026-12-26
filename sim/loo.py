@@ -18,8 +18,8 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from sim.report import vec  # noqa: E402
-from sybil_sieve import reward as R  # noqa: E402
-from sybil_sieve.challenge import build_challenge  # noqa: E402
+from thresh import reward as R  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
 
 
 def score(P: np.ndarray, y: np.ndarray, L: float) -> np.ndarray:

@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Read the code, Sybil Sieve docs</title>
+<title>Read the code, Thresh docs</title>
 <meta name="description" content="Where each part lives, in the order a round uses it. Plain Python, no framework.">
 <link rel="canonical" href="https://sieve.zerobots.network/docs/code.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Read the code, Sybil Sieve docs">
+<meta property="og:title" content="Read the code, Thresh docs">
 <meta property="og:description" content="Where each part lives, in the order a round uses it. Plain Python, no framework.">
 <meta property="og:url" content="https://sieve.zerobots.network/docs/code.html">
 <meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
@@ -25,7 +25,7 @@
 <body class="paper" data-root="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Thresh</a>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../play.html">Play</a>
     <a href="../scan.html">Scan a list</a>
@@ -44,7 +44,7 @@
 <header class="scene lime" data-scene="code"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="read-the-code">Read the code</h1>
 <p>Where each part lives, in the order a round uses it. Plain Python, no framework.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html" aria-current=page>Read the code</a><a href="changes.html">Changes</a></aside><article class="md">
 <h2 id="one-round-file-by-file">One round, file by file</h2>
-<p>These files are in the <code>sybil_sieve/</code> folder.</p>
+<p>These files are in the <code>thresh/</code> folder.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -98,9 +98,9 @@
 </table></div>
 <p><code>neurons/validator.py</code> and <code>neurons/miner.py</code> connect these steps to Bittensor. The simulations call the same <code>ValidatorCore</code>, so a local result is a result of the real code.</p>
 <h2 id="run-one-round-by-hand">Run one round by hand</h2>
-<pre tabindex="0" data-name="Python"><code><span class="k">from</span> sybil_sieve <span class="k">import</span> baseline
-<span class="k">from</span> sybil_sieve.challenge <span class="k">import</span> build_challenge
-<span class="k">from</span> sybil_sieve.validator_core <span class="k">import</span> ValidatorCore
+<pre tabindex="0" data-name="Python"><code><span class="k">from</span> thresh <span class="k">import</span> baseline
+<span class="k">from</span> thresh.challenge <span class="k">import</span> build_challenge
+<span class="k">from</span> thresh.validator_core <span class="k">import</span> ValidatorCore
 
 core = ValidatorCore()
 <span class="k">for</span> n <span class="k">in</span> range(<span class="m">12</span>):
@@ -120,7 +120,7 @@ pay   [1. 0.]</code></pre>
 <pre tabindex="0" data-name="Python"><code>v = value([*paid, i])          <span class="c"># with this miner</span>
 gain = v - best                <span class="c"># what it added to the miners already paid</span>
 admitted = steady(gain)        <span class="c"># clearly above zero over at least 6 batches</span></code></pre>
-<p>Admitted miners then share the total by <span class="term" tabindex="0">Shapley value<span role="tooltip">A fair way to split a result: each member’s average contribution over every joining order.</span></span>. The full version is <a href="https://github.com/zero-bots/sybil-sieve/blob/main/sybil_sieve/contribution.py">contribution.py</a>, with its reasons written at the top.</p>
+<p>Admitted miners then share the total by <span class="term" tabindex="0">Shapley value<span role="tooltip">A fair way to split a result: each member’s average contribution over every joining order.</span></span>. The full version is <a href="https://github.com/zero-bots/sybil-sieve/blob/main/thresh/contribution.py">contribution.py</a>, with its reasons written at the top.</p>
 <h2 id="around-the-core">Around the core</h2>
 <div class="scroll"><table>
 <thead>

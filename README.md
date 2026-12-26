@@ -1,15 +1,19 @@
-<img src="site/assets/logo-512.png" width="96" alt="Sybil Sieve logo">
+<img src="site/assets/logo-512.png" width="96" alt="Thresh logo">
 
-# Sybil Sieve
+# Thresh
 
 **A Bittensor subnet where miners compete to find bot wallets, and validators grade them against ground truth the miners cannot see.**
 
 Airdrops, quests and launchpads lose their budgets to farms of scripted wallets.
-Sybil Sieve turns sybil detection into an open competition. Miners return
+Thresh turns sybil detection into an open competition. Miners return
 `P(bot)` plus a reason code for each wallet. Validators score them against planted
 farms and against labels that only mature rounds later. Accurate, calibrated
-models earn emission. Uninformed answers earn nothing, and running clones of a
-model does not raise its operator's share.
+models earn emission. Uninformed answers earn nothing. In our simulation, clones of
+a model raise its operator's share by at most 1.4 points on average, and by 13.2 in
+the worst single run.
+
+Thresh was called Sybil Sieve until 26 December 2026. The repository address and
+the website address still carry the old name.
 
 Built on **bittensor 11.3.11**, the current SDK. v11 removed Axon, Dendrite and
 Synapse, so the subnet uses its own pydantic protocol with `bittensor.http_auth`
@@ -51,7 +55,7 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
      heuristics scored **worse than a coin flip** (AUC 0.25-0.46) on all three, so real data is much harder than
      the synthetic farms. Dev analysis: they flag contract batch payouts, while the label mostly marks wallets withdrawn from exchange-like hot wallets ; a blind holdout of 3 later windows confirmed it (heuristics 0.21–0.30, "big-service funder" flag 0.79–0.86, stricter label empty), so this label does not measure farming and the next step is a better ground truth. Only totals are published; no wallet is named. [results/bnb/BNB.md](results/bnb/BNB.md).
 
-2. **Clones do not pay.** Miners are paid for what they add to one combined answer, tested on batches it was not
+2. **Clones gain little.** Miners are paid for what they add to one combined answer, tested on batches it was not
    fitted on. A clone, with or without noise, adds nothing its source did not. Across 15 farm types and 12
    simulated runs each, extra clones raised the operator's share by at most 0.014 on average and 0.132 in the worst single run:
 
@@ -66,9 +70,9 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
    40% delayed-label wallets (scored 3 rounds later, using answers frozen when
    given) and 20% filler (never scored). All three look identical on the wire.
    Addresses are fresh every round and renamed for each miner. The seeds come from a hash chain whose anchor
-   is published first, so the validator can't pick easy rounds ([seeds.py](sybil_sieve/seeds.py)).
+   is published first, so the validator can't pick easy rounds ([seeds.py](thresh/seeds.py)).
 
-5. **Score your own list.** `python -m sybil_sieve.scan transfers.csv --out scores.csv`, or use the scanner on the website, which also
+5. **Score your own list.** `python -m thresh.scan transfers.csv --out scores.csv`, or use the scanner on the website, which also
    splits the tokens, keeps a decision log and builds the claim contract's Merkle tree. Nothing is uploaded.
 
 6. **Read next**: [docs/DESIGN.md](docs/DESIGN.md) (incentive math, a table of 12
@@ -97,14 +101,14 @@ means telling those last two apart ([FAIRNESS.md](results/FAIRNESS.md)).
 
 | Path | What |
 |---|---|
-| `sybil_sieve/protocol.py` | request/response schema, trust-boundary validation of miner answers |
-| `sybil_sieve/transport.py` | aiohttp server/client signed with `bittensor.http_auth` |
-| `sybil_sieve/generator.py` | synthetic world: humans, human groups, sybil farms with difficulty |
-| `sybil_sieve/challenge.py` | batch builder (planted/delayed/filler) and the delayed-label book |
-| `sybil_sieve/reward.py` | AUC, log-loss, skill, unique catches, rank decay, copy detection, EMA |
-| `sybil_sieve/contribution.py` | payout: combined answer, admission test, Shapley split |
-| `sybil_sieve/validator_core.py` | chain-agnostic validator loop shared by testnet and local run |
-| `sybil_sieve/baseline.py`, `strategies.py` | baseline heuristic miner, graph miner, adversaries |
+| `thresh/protocol.py` | request/response schema, trust-boundary validation of miner answers |
+| `thresh/transport.py` | aiohttp server/client signed with `bittensor.http_auth` |
+| `thresh/generator.py` | synthetic world: humans, human groups, sybil farms with difficulty |
+| `thresh/challenge.py` | batch builder (planted/delayed/filler) and the delayed-label book |
+| `thresh/reward.py` | AUC, log-loss, skill, unique catches, rank decay, copy detection, EMA |
+| `thresh/contribution.py` | payout: combined answer, admission test, Shapley split |
+| `thresh/validator_core.py` | chain-agnostic validator loop shared by testnet and local run |
+| `thresh/baseline.py`, `strategies.py` | baseline heuristic miner, graph miner, adversaries |
 | `neurons/miner.py`, `neurons/validator.py` | testnet neurons (`ServeAxon`, metagraph caller policy, `SetWeights`) |
 | `sim/contribution.py` | clone farms under the old and new payout |
 | `scripts/hop_track.py` | real-data check on Hop's published sybil list |

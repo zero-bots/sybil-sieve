@@ -3,7 +3,7 @@ Where each part lives, in the order a round uses it. Plain Python, no framework.
 
 ## One round, file by file
 
-These files are in the `sybil_sieve/` folder.
+These files are in the `thresh/` folder.
 
 | Step | File | What it does |
 |---|---|---|
@@ -21,9 +21,9 @@ These files are in the `sybil_sieve/` folder.
 ## Run one round by hand
 
 ```python
-from sybil_sieve import baseline
-from sybil_sieve.challenge import build_challenge
-from sybil_sieve.validator_core import ValidatorCore
+from thresh import baseline
+from thresh.challenge import build_challenge
+from thresh.validator_core import ValidatorCore
 
 core = ValidatorCore()
 for n in range(12):
@@ -54,7 +54,7 @@ gain = v - best                # what it added to the miners already paid
 admitted = steady(gain)        # clearly above zero over at least 6 batches
 ```
 
-Admitted miners then share the total by Shapley value. The full version is [contribution.py](https://github.com/zero-bots/sybil-sieve/blob/main/sybil_sieve/contribution.py), with its reasons written at the top.
+Admitted miners then share the total by Shapley value. The full version is [contribution.py](https://github.com/zero-bots/sybil-sieve/blob/main/thresh/contribution.py), with its reasons written at the top.
 
 ## Around the core
 

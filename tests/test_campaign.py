@@ -3,7 +3,7 @@ import json
 import pytest
 
 from sim import practice, red_team
-from sybil_sieve import after, scan, uptime, watch
+from thresh import after, scan, uptime, watch
 
 HEAD = "from,to,timestamp,value,method\n"
 

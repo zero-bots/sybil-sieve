@@ -1,6 +1,6 @@
-Português|Sybil Sieve em português|Encontre fazendas de carteiras antes de distribuir seus tokens.
+Português|Thresh em português|Encontre fazendas de carteiras antes de distribuir seus tokens.
 # Encontre as fazendas antes de distribuir
-Uma pessoa pode criar centenas de carteiras e ficar com a parte de centenas de usuários. O Sybil Sieve procura os sinais que essas fazendas deixam: o mesmo pagador, os mesmos passos, o mesmo momento.
+Uma pessoa pode criar centenas de carteiras e ficar com a parte de centenas de usuários. O Thresh procura os sinais que essas fazendas deixam: o mesmo pagador, os mesmos passos, o mesmo momento.
 
 ## Verifique uma lista
 1. Exporte as transações dos participantes em CSV.

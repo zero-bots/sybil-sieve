@@ -15,9 +15,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve import baseline, reward  # noqa: E402
-from sybil_sieve.challenge import build_challenge  # noqa: E402
-from sybil_sieve.generator import CEX, make_world  # noqa: E402
+from thresh import baseline, reward  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
+from thresh.generator import CEX, make_world  # noqa: E402
 
 ROUNDS, SIZES = 200, (100, 200, 400, 800, 1600)
 

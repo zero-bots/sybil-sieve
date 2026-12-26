@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from sybil_sieve import api, mcp, scan
+from thresh import api, mcp, scan
 
 ROOT = Path(__file__).resolve().parents[1]
 SAMPLE = ROOT / "site" / "data" / "sample.csv"
@@ -75,7 +75,7 @@ def test_mcp_over_stdio():
     ask = [dict(id=1, method="initialize", params=dict(protocolVersion="2025-06-18")), dict(method="notifications/initialized"), dict(id=2, method="tools/list"),
            dict(id=3, method="tools/call", params=dict(name="scan_wallets", arguments=dict(files=[str(SAMPLE)], top=1))),
            dict(id=4, method="tools/call", params=dict(name="scan_wallets", arguments=dict(files=["/nope"]))), dict(id=5, method="other")]
-    out = subprocess.run([sys.executable, "-m", "sybil_sieve.mcp"], input="\n".join(json.dumps(x) for x in ask) + "\n", capture_output=True, text=True, cwd=ROOT, timeout=30)
+    out = subprocess.run([sys.executable, "-m", "thresh.mcp"], input="\n".join(json.dumps(x) for x in ask) + "\n", capture_output=True, text=True, cwd=ROOT, timeout=30)
     r = {x["id"]: x for x in map(json.loads, out.stdout.splitlines())}
     assert set(r) == {1, 2, 3, 4, 5} and len(r[2]["result"]["tools"]) == 2
     top = r[3]["result"]["structuredContent"]

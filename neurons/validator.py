@@ -1,4 +1,4 @@
-"""Sybil Sieve validator (bittensor v11).
+"""Thresh validator (bittensor v11).
 
 Every round: build a fresh challenge (planted + delayed + filler wallets), query every miner
 that published an endpoint over signed HTTP, score with ValidatorCore, and every few rounds
@@ -21,11 +21,11 @@ from bittensor.wallet import Wallet
 from bittensor._transport.errors import StorageFunctionNotFound
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sybil_sieve import alias, transport  # noqa: E402
-from sybil_sieve.challenge import build_challenge, next_difficulty  # noqa: E402
-from sybil_sieve.protocol import LabelRequest  # noqa: E402
-from sybil_sieve.seeds import SeedChain, seed_for  # noqa: E402
-from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
+from thresh import alias, transport  # noqa: E402
+from thresh.challenge import build_challenge, next_difficulty  # noqa: E402
+from thresh.protocol import LabelRequest  # noqa: E402
+from thresh.seeds import SeedChain, seed_for  # noqa: E402
+from thresh.validator_core import ValidatorCore  # noqa: E402
 
 log = logging.getLogger("validator")
 

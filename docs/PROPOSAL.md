@@ -1,4 +1,4 @@
-# Sybil Sieve: subnet proposal
+# Thresh: subnet proposal
 
 *2026 Bittensor Global Hackathon (HackQuest). Built by the ZeroBots developer (zerobots.network, contact@zerobots.network).*
 
@@ -39,7 +39,7 @@ which is exactly what a Bittensor subnet is good at.
 ## Incentive and reward mechanism
 
 Accurate, calibrated answers are paid. Uninformed answers earn exactly 0. A model
-earns for what it adds, so clones of it earn nothing extra. Full
+earns for what it adds, so clones of it gain little (1.4 points on average at most, 13.2 in the worst run). Full
 math and attack table: [DESIGN.md](DESIGN.md).
 
 ## Scoring methodology

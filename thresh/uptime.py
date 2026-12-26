@@ -1,7 +1,7 @@
 """Tells you when a miner, a validator's file or the API stops answering, and when it is back.
 
-    python -m sybil_sieve.uptime miner=203.0.113.5:8091 api=https://example.org/health --webhook https://...
-    python -m sybil_sieve.uptime api=https://example.org/health --log uptime.jsonl      # one line per check, for a status page
+    python -m thresh.uptime miner=203.0.113.5:8091 api=https://example.org/health --webhook https://...
+    python -m thresh.uptime api=https://example.org/health --log uptime.jsonl      # one line per check, for a status page
 
 host:port only checks that something accepts a connection. A web address must answer with status 200.
 """
@@ -47,7 +47,7 @@ class Watch:
 
 
 def main():
-    ap = argparse.ArgumentParser(prog="python -m sybil_sieve.uptime")
+    ap = argparse.ArgumentParser(prog="python -m thresh.uptime")
     ap.add_argument("targets", nargs="+", help="name=host:port or name=https://address")
     ap.add_argument("--every", type=float, default=60, help="seconds between checks")
     ap.add_argument("--webhook", help='gets {"text": message}, which Slack and many other tools accept')

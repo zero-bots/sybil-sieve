@@ -1,4 +1,4 @@
-# Sybil Sieve against the judging criteria
+# Thresh against the judging criteria
 
 2026 Bittensor Global Hackathon (HackQuest), Track 1. Each criterion below points to evidence you can run or read.
 Every number in this file comes from a file in `results/` or from a command listed here.
@@ -78,13 +78,13 @@ Every number in this file comes from a file in `results/` or from a command list
   ([FAIRNESS.md](../results/FAIRNESS.md)).
 - **Tests:** `pytest` (83 tests: reward math, wallet scanner, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 14 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
 - **Locked questions, private names.** The validator publishes the end of a hash chain first and reveals one link per round
-  (`sybil_sieve/seeds.py`). Each miner sees the same wallets under its own names and order (`sybil_sieve/alias.py`).
+  (`thresh/seeds.py`). Each miner sees the same wallets under its own names and order (`thresh/alias.py`).
   The on-chain commitment call (`--commit-seeds`) has not run on a live chain yet.
 
 ## Market and use case (15)
 
 Airdrops, points programs, quests and launchpads pay per wallet, and farms answer with scripted wallets. Today
-teams buy closed, one-off sybil reviews. Sybil Sieve makes it an open, continuously re-trained market with a
+teams buy closed, one-off sybil reviews. Thresh makes it an open, continuously re-trained market with a
 per-query score. Details in [GTM.md](GTM.md).
 
 ## Fit with Bittensor (10)
@@ -110,6 +110,6 @@ per-query score. Details in [GTM.md](GTM.md).
 
 ## Prior work, disclosed
 
-Sybil Sieve's first commit is 15 Dec 2026 (`git log --reverse`). It reuses no code from other projects. It is
+Thresh's first commit is 15 Dec 2026 (`git log --reverse`). It reuses no code from other projects. It is
 built by the ZeroBots developer, who also runs ZeroBots, a human-verification product on BNB Chain. The idea
 of sybil detection comes from that work. No ZeroBots code or user data is in this repository.

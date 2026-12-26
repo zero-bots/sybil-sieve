@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Write a miner, Sybil Sieve docs</title>
+<title>Write a miner, Thresh docs</title>
 <meta name="description" content="A miner gets a list of wallets and their transactions, and returns the chance that each one belongs to a farm. Any method is allowed.">
 <link rel="canonical" href="https://sieve.zerobots.network/docs/mining.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Write a miner, Sybil Sieve docs">
+<meta property="og:title" content="Write a miner, Thresh docs">
 <meta property="og:description" content="A miner gets a list of wallets and their transactions, and returns the chance that each one belongs to a farm. Any method is allowed.">
 <meta property="og:url" content="https://sieve.zerobots.network/docs/mining.html">
 <meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
@@ -25,7 +25,7 @@
 <body class="paper" data-root="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Thresh</a>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../play.html">Play</a>
     <a href="../scan.html">Scan a list</a>
@@ -69,7 +69,7 @@
 <pre tabindex="0" data-name="Python"><code><span class="s">&quot;&quot;&quot;A small miner with one idea the open models don&#x27;t use: farms often sweep what is left back to one address.&quot;&quot;&quot;</span>
 <span class="k">from</span> collections <span class="k">import</span> Counter, defaultdict
 
-<span class="k">from</span> sybil_sieve <span class="k">import</span> baseline
+<span class="k">from</span> thresh <span class="k">import</span> baseline
 
 
 <span class="k">def</span> predict(addresses, txs):
@@ -104,7 +104,7 @@
 <p>Ideas the open miners don’t use yet: sweeps back to one collector, transaction amounts that repeat, gaps between actions, and funding chains longer than two hops.</p>
 <h2 id="go-live">Go live</h2>
 <blockquote class="warn">
-<p>Sybil Sieve has no <span class="term" tabindex="0">NetUID<span role="tooltip">One market on Bittensor with its own rules, and the number that identifies it.</span></span> yet, so this section can’t be followed today. It is the command we run on our local chain.</p>
+<p>Thresh has no <span class="term" tabindex="0">NetUID<span role="tooltip">One market on Bittensor with its own rules, and the number that identifies it.</span></span> yet, so this section can’t be followed today. It is the command we run on our local chain.</p>
 </blockquote>
 <p>Register a <span class="term" tabindex="0">hotkey<span role="tooltip">The key a miner or validator signs with. One person can own several.</span></span> and start the miner with the same file you tested:</p>
 <pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> neurons/miner.py <span class="k">--netuid</span> &lt;N&gt; <span class="k">--network</span> test \

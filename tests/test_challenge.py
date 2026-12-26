@@ -1,8 +1,8 @@
 import numpy as np
 
-from sybil_sieve import baseline, reward
-from sybil_sieve.challenge import DELAY, DELAYED, FILLER, PLANTED, LabelBook, build_challenge
-from sybil_sieve.generator import make_world
+from thresh import baseline, reward
+from thresh.challenge import DELAY, DELAYED, FILLER, PLANTED, LabelBook, build_challenge
+from thresh.generator import make_world
 
 
 def test_world_has_both_classes_and_patterns():
@@ -51,7 +51,7 @@ def test_baseline_beats_random_on_held_out_rounds():
 
 
 def test_difficulty_follows_the_best_miner():
-    from sybil_sieve.challenge import next_difficulty
+    from thresh.challenge import next_difficulty
     assert next_difficulty(0.4, [0.99] * 9) == 0.4
     assert next_difficulty(0.4, [0.1] * 5 + [0.99] * 10) == 0.45
     assert next_difficulty(0.4, [0.5] * 10) == 0.35 and next_difficulty(0.4, [0.85] * 10) == 0.4

@@ -35,8 +35,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve import reward  # noqa: E402
-from sybil_sieve.strategies import STRATEGIES  # noqa: E402
+from thresh import reward  # noqa: E402
+from thresh.strategies import STRATEGIES  # noqa: E402
 
 RPC = os.environ.get("BSC_RPC", "https://bsc-rpc.publicnode.com")
 USDT = "0x55d398326f99059fF775485246999027B3197955"

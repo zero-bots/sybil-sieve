@@ -7,8 +7,8 @@ from pathlib import Path
 
 import pytest
 
-from sybil_sieve import appeals
-from sybil_sieve.ethsig import G, N, _mul, keccak256, signer
+from thresh import appeals
+from thresh.ethsig import G, N, _mul, keccak256, signer
 
 V = json.loads((Path(__file__).parent / "ethsig_vectors.json").read_text())
 

@@ -17,9 +17,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve import baseline  # noqa: E402
-from sybil_sieve.challenge import build_challenge  # noqa: E402
-from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
+from thresh import baseline  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
+from thresh.validator_core import ValidatorCore  # noqa: E402
 
 ROUNDS, LAST, SECRETS = 40, 20, ("attack", "s1", "s2", "s3", "s4", "s5", *(f"fresh{i}" for i in range(6)))
 MODELS = {"graph": dict(two_hop=True), "baseline": {}, "slot": dict(only="SAME_SLOT"),

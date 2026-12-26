@@ -6,7 +6,7 @@ Run the open miner from your own code, an AI assistant, a GitHub workflow or the
 ```bash
 git clone https://github.com/zero-bots/sybil-sieve && cd sybil-sieve
 pip install -r requirements.txt
-python -m sybil_sieve.api --port 8090
+python -m thresh.api --port 8090
 ```
 
 ```python
@@ -45,7 +45,7 @@ The answer holds `counts` and one row per wallet with `score`, `verdict` and `cl
 The MCP server lets an assistant answer “are there farms in this list?” about files on your computer. It has two tools, `scan_wallets` and `explain_wallet`, and makes no network calls. The assistant you connect does see the results.
 
 ```json
-{"mcpServers": {"sieve": {"command": "python", "args": ["-m", "sybil_sieve.mcp"], "env": {"PYTHONPATH": "/path/to/sybil-sieve"}}}}
+{"mcpServers": {"thresh": {"command": "python", "args": ["-m", "thresh.mcp"], "env": {"PYTHONPATH": "/path/to/sybil-sieve"}}}}
 ```
 
 ## GitHub Action

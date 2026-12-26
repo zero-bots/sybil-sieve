@@ -77,7 +77,7 @@ def main():
             for r in rows(t):
                 w.writerow(r)
                 n += 1
-    print(f"{n:,} transactions. Next: python -m sybil_sieve.scan {a.out}_transactions.csv --wallets {a.out}_wallets.txt --out scores.csv")
+    print(f"{n:,} transactions. Next: python -m thresh.scan {a.out}_transactions.csv --wallets {a.out}_wallets.txt --out scores.csv")
 
 
 if __name__ == "__main__":

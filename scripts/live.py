@@ -19,9 +19,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve.challenge import build_challenge  # noqa: E402
-from sybil_sieve.protocol import to_vector  # noqa: E402
-from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
+from thresh.protocol import to_vector  # noqa: E402
+from thresh.validator_core import ValidatorCore  # noqa: E402
 
 
 def collect(rounds: Path, log: Path, last: int = 200) -> dict:

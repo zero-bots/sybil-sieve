@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from sybil_sieve import reward as R
+from thresh import reward as R
 
 Y = np.array([1, 1, 1, 0, 0, 0, 0, 0])
 
@@ -106,20 +106,20 @@ def test_no_farm_of_weaker_miners_outearns_the_leader():
 
 
 def test_round_with_no_miners_does_not_crash():
-    from sybil_sieve.challenge import build_challenge
-    from sybil_sieve.validator_core import ValidatorCore
+    from thresh.challenge import build_challenge
+    from thresh.validator_core import ValidatorCore
     ch = build_challenge("seed", 0, batch_size=40, difficulty=0.4)
     out = ValidatorCore().step(ch, [], [])
     assert len(out["valid"]) == 0
 
 
 def _copy_round(core, hotkeys, regs, rows, y):
-    from sybil_sieve.challenge import Challenge  # noqa: F401
+    from thresh.challenge import Challenge  # noqa: F401
     return R.score_batch(np.vstack(rows), np.ones(len(rows), bool), np.arange(len(y)), y, core._priority(hotkeys, regs))
 
 
 def test_copy_group_pays_the_member_with_history_not_the_older_hotkey():
-    from sybil_sieve.validator_core import ValidatorCore
+    from thresh.validator_core import ValidatorCore
     rng = np.random.default_rng(1)
     y = (rng.random(300) < 0.4).astype(float)
     good = np.clip(y * 0.9 + 0.05 + rng.normal(0, 0.05, 300), 0, 1)
@@ -132,7 +132,7 @@ def test_copy_group_pays_the_member_with_history_not_the_older_hotkey():
 
 
 def test_copiers_without_history_get_nothing_and_ties_split():
-    from sybil_sieve.validator_core import ValidatorCore
+    from thresh.validator_core import ValidatorCore
     rng = np.random.default_rng(2)
     y = (rng.random(300) < 0.4).astype(float)
     good = np.clip(y * 0.9 + 0.05 + rng.normal(0, 0.05, 300), 0, 1)
@@ -146,7 +146,7 @@ def test_copiers_without_history_get_nothing_and_ties_split():
 
 
 def test_history_is_frozen_while_in_a_copy_group():
-    from sybil_sieve.validator_core import ValidatorCore
+    from thresh.validator_core import ValidatorCore
     core = ValidatorCore()
     core.history = {"a": 0.5}
     core._remember(["a", "b"], dict(copy_groups=[[0, 1]], skill=np.array([0.9, 0.9])), np.array([True, True]))
@@ -164,7 +164,7 @@ def _contribution_world(rounds=30, n=70):
 
 
 def _run_contribution(rows, rounds=30, history=None):
-    from sybil_sieve.validator_core import ValidatorCore
+    from thresh.validator_core import ValidatorCore
     rng, core, total = np.random.default_rng(6), ValidatorCore(), None
     core.history = dict(history or {})
     for y, a, b in _contribution_world(rounds):
@@ -203,7 +203,7 @@ def test_contribution_ignores_uninformed_answers():
 
 
 def test_validator_state_survives_a_restart(tmp_path):
-    from sybil_sieve.validator_core import ValidatorCore
+    from thresh.validator_core import ValidatorCore
     _, core = _run_contribution([("a", lambda a, b, r: a), ("b", lambda a, b, r: b)], rounds=12)
     core.save(tmp_path / "s.json")
     back = ValidatorCore()
@@ -214,7 +214,7 @@ def test_validator_state_survives_a_restart(tmp_path):
 
 
 def test_newcomer_does_not_start_ahead_of_a_proven_miner():
-    from sybil_sieve.validator_core import ValidatorCore
+    from thresh.validator_core import ValidatorCore
     core, both = ValidatorCore(), np.array([True, True])
     for _ in range(20):
         core._remember(["proven"], dict(copy_groups=[], skill=np.array([0.8])), both[:1])

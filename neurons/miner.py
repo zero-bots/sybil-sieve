@@ -1,4 +1,4 @@
-"""Sybil Sieve miner (bittensor v11).
+"""Thresh miner (bittensor v11).
 
 Publishes its endpoint with the ServeAxon intent, then answers signed POST /label requests
 from validators that hold a validator permit on the subnet.
@@ -19,9 +19,9 @@ import bittensor as bt
 from bittensor.wallet import Wallet
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sybil_sieve import transport  # noqa: E402
-from sybil_sieve.protocol import LabelRequest  # noqa: E402
-from sybil_sieve.strategies import STRATEGIES  # noqa: E402
+from thresh import transport  # noqa: E402
+from thresh.protocol import LabelRequest  # noqa: E402
+from thresh.strategies import STRATEGIES  # noqa: E402
 
 log = logging.getLogger("miner")
 REFRESH_S = 120
@@ -68,7 +68,7 @@ async def main():
         async def handle(req: LabelRequest) -> dict:
             preds, reasons = model(req.addresses, [t.model_dump() for t in req.txs])
             log.info("round %d: labelled %d wallets", req.round, len(preds))
-            return {"predictions": preds, "reasons": reasons, "model": f"sybil-sieve/{name}"}
+            return {"predictions": preds, "reasons": reasons, "model": f"thresh/{name}"}
 
         runner = await transport.serve(wallet, handle, lambda hk: hk in allowed, "0.0.0.0", a.port)
         log.info("miner uid %d listening on :%d", mg.hotkeys.index(me), a.port)

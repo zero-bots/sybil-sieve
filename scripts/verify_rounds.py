@@ -1,4 +1,4 @@
-"""Recompute Sybil Sieve weights from published round files, with no chain access and no secrets.
+"""Recompute Thresh weights from published round files, with no chain access and no secrets.
 
 Each round file carries the revealed challenge seed and every miner's answer. This rebuilds every
 challenge, replays the validator's scoring from an empty state, and checks each published SetWeights
@@ -16,9 +16,9 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sybil_sieve.challenge import build_challenge  # noqa: E402
-from sybil_sieve.seeds import check, seed_for  # noqa: E402
-from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
+from thresh.seeds import check, seed_for  # noqa: E402
+from thresh.validator_core import ValidatorCore  # noqa: E402
 
 
 def main() -> int:

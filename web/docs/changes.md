@@ -1,6 +1,10 @@
 # Changes
 What changed, and why.
 
+## 26 December 2026, new name
+
+- **Sybil Sieve is now Thresh.** To thresh is to beat grain loose from its husk, which is what the subnet does with wallet lists. The Python package is now `thresh`, so commands read `python -m thresh.scan`. Every old web address still works.
+
 ## 26 December 2026, fourth update
 
 - **Fixed: the invented farms started earlier than people did.** A miner could score well by looking at time alone. The second generator removes that and adds companies and clubs. All simulations were rerun, and the old results are kept.
@@ -19,7 +23,7 @@ What changed, and why.
 - **Scanner desk:** token split, exceptions, decision log, comparison of two settings, claim lists, replies to appeals, a report without addresses and a Merkle tree.
 - **Error rates at every threshold**, measured on Hop’s wallets, and split by wallet activity and by month.
 - **Fixed:** the scanner turned Solana, Tron and Bitcoin addresses into lower case, which made them wrong in the download.
-- **New:** `python -m sybil_sieve.scan`, and meanings that appear when you point at a word.
+- **New:** `python -m thresh.scan`, and meanings that appear when you point at a word.
 
 ## 26 December 2026, second update
 

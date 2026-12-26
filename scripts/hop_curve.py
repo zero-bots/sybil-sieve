@@ -9,7 +9,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from hop_track import MAX_OUT, OUT, SLOT_SECONDS, build
 
-from sybil_sieve import baseline, reward
+from thresh import baseline, reward
 
 GROUPS = {"1 to 2 transactions": (1, 2), "3 to 9 transactions": (3, 9), "10 or more transactions": (10, MAX_OUT)}
 

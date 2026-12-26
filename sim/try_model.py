@@ -17,9 +17,9 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve import baseline  # noqa: E402
-from sybil_sieve.challenge import build_challenge  # noqa: E402
-from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
+from thresh import baseline  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
+from thresh.validator_core import ValidatorCore  # noqa: E402
 
 RIVALS = {"graph": dict(two_hop=True), "baseline": {}, "slot_only": dict(only="SAME_SLOT")}
 

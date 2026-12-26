@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Changes, Sybil Sieve docs</title>
+<title>Changes, Thresh docs</title>
 <meta name="description" content="What changed, and why.">
 <link rel="canonical" href="https://sieve.zerobots.network/docs/changes.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Changes, Sybil Sieve docs">
+<meta property="og:title" content="Changes, Thresh docs">
 <meta property="og:description" content="What changed, and why.">
 <meta property="og:url" content="https://sieve.zerobots.network/docs/changes.html">
 <meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
@@ -25,7 +25,7 @@
 <body class="paper" data-root="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Thresh</a>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../play.html">Play</a>
     <a href="../scan.html">Scan a list</a>
@@ -43,6 +43,10 @@
 <main id="main">
 <header class="scene lime" data-scene="changes"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="changes">Changes</h1>
 <p>What changed, and why.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html">Read the code</a><a href="changes.html" aria-current=page>Changes</a></aside><article class="md">
+<h2 id="26-december-2026-new-name">26 December 2026, new name</h2>
+<ul>
+<li><strong>Sybil Sieve is now Thresh.</strong> To thresh is to beat grain loose from its husk, which is what the subnet does with wallet lists. The Python package is now <code>thresh</code>, so commands read <code>python -m thresh.scan</code>. Every old web address still works.</li>
+</ul>
 <h2 id="26-december-2026-fourth-update">26 December 2026, fourth update</h2>
 <ul>
 <li><strong>Fixed: the invented farms started earlier than people did.</strong> A miner could score well by looking at time alone. The second generator removes that and adds companies and clubs. All simulations were rerun, and the old results are kept.</li>
@@ -61,7 +65,7 @@
 <li><strong>Scanner desk:</strong> token split, exceptions, decision log, comparison of two settings, claim lists, replies to appeals, a report without addresses and a Merkle tree.</li>
 <li><strong>Error rates at every threshold</strong>, measured on Hop’s wallets, and split by wallet activity and by month.</li>
 <li><strong>Fixed:</strong> the scanner turned Solana, Tron and Bitcoin addresses into lower case, which made them wrong in the download.</li>
-<li><strong>New:</strong> <code>python -m sybil_sieve.scan</code>, and meanings that appear when you point at a word.</li>
+<li><strong>New:</strong> <code>python -m thresh.scan</code>, and meanings that appear when you point at a word.</li>
 </ul>
 <h2 id="26-december-2026-second-update">26 December 2026, second update</h2>
 <ul>
@@ -84,7 +88,7 @@
 <h2 id="15-december-2026">15 December 2026</h2>
 <ul>
 <li>First commit.</li>
-</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/changes.md">Improve this page</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#26-december-2026-fourth-update">26 December 2026, fourth update</a><a href="#26-december-2026-third-update">26 December 2026, third update</a><a href="#26-december-2026-second-update">26 December 2026, second update</a><a href="#26-december-2026">26 December 2026</a><a href="#22-to-23-december-2026">22 to 23 December 2026</a><a href="#15-december-2026">15 December 2026</a></aside></div>
+</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/changes.md">Improve this page</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#26-december-2026-new-name">26 December 2026, new name</a><a href="#26-december-2026-fourth-update">26 December 2026, fourth update</a><a href="#26-december-2026-third-update">26 December 2026, third update</a><a href="#26-december-2026-second-update">26 December 2026, second update</a><a href="#26-december-2026">26 December 2026</a><a href="#22-to-23-december-2026">22 to 23 December 2026</a><a href="#15-december-2026">15 December 2026</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

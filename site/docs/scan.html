@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Scan a wallet list, Sybil Sieve docs</title>
+<title>Scan a wallet list, Thresh docs</title>
 <meta name="description" content="The scanner runs the open miner on your own transaction export, inside your browser. Nothing is uploaded.">
 <link rel="canonical" href="https://sieve.zerobots.network/docs/scan.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Scan a wallet list, Sybil Sieve docs">
+<meta property="og:title" content="Scan a wallet list, Thresh docs">
 <meta property="og:description" content="The scanner runs the open miner on your own transaction export, inside your browser. Nothing is uploaded.">
 <meta property="og:url" content="https://sieve.zerobots.network/docs/scan.html">
 <meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
@@ -25,7 +25,7 @@
 <body class="paper" data-root="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Thresh</a>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../play.html">Play</a>
     <a href="../scan.html">Scan a list</a>
@@ -209,8 +209,8 @@
 <p>The page keeps the totals of your last eight scans on your device, never the addresses. “Forget them” removes them.</p>
 <h2 id="from-the-command-line">From the command line</h2>
 <p>The same reading and the same model, without a browser:</p>
-<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> -m sybil_sieve.scan transfers.csv <span class="k">--out</span> scores.csv
-<span class="k">python</span> -m sybil_sieve.scan transfers.csv <span class="k">--wallets</span> claimers.txt <span class="k">--exchange</span> 0xabc <span class="k">--threshold</span> <span class="m">0.7</span></code></pre>
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> -m thresh.scan transfers.csv <span class="k">--out</span> scores.csv
+<span class="k">python</span> -m thresh.scan transfers.csv <span class="k">--wallets</span> claimers.txt <span class="k">--exchange</span> 0xabc <span class="k">--threshold</span> <span class="m">0.7</span></code></pre>
 <p>Check that a claim file pays what you expect before you put its root in a contract:</p>
 <pre tabindex="0" data-name="Output"><code>import { StandardMerkleTree } from &quot;@openzeppelin/merkle-tree&quot;;
 import fs from &quot;fs&quot;;

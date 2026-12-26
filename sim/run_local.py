@@ -20,12 +20,12 @@ from bittensor.wallet import Wallet
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from sybil_sieve import alias, transport  # noqa: E402
-from sybil_sieve.challenge import build_challenge  # noqa: E402
-from sybil_sieve.protocol import LabelRequest  # noqa: E402
-from sybil_sieve.seeds import SeedChain, seed_for  # noqa: E402
-from sybil_sieve.strategies import STRATEGIES  # noqa: E402
-from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
+from thresh import alias, transport  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
+from thresh.protocol import LabelRequest  # noqa: E402
+from thresh.seeds import SeedChain, seed_for  # noqa: E402
+from thresh.strategies import STRATEGIES  # noqa: E402
+from thresh.validator_core import ValidatorCore  # noqa: E402
 
 # (miner name, strategy). copy_1/copy_2 are clones of the public baseline on extra hotkeys.
 MINERS = [("graph", "graph"), ("baseline", "baseline"), ("copy_1", "baseline"), ("copy_2", "baseline"),

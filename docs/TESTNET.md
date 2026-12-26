@@ -1,4 +1,4 @@
-# Deploying Sybil Sieve on Bittensor testnet
+# Deploying Thresh on Bittensor testnet
 
 Tested with **bittensor 11.3.11** on Linux (WSL Ubuntu, Python 3.14). The SDK's Rust
 dependencies have no Windows wheels, so use Linux, WSL or macOS.

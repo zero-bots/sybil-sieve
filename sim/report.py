@@ -17,9 +17,9 @@ import numpy as np  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve import reward  # noqa: E402
-from sybil_sieve.challenge import build_challenge  # noqa: E402
-from sybil_sieve.strategies import STRATEGIES  # noqa: E402
+from thresh import reward  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
+from thresh.strategies import STRATEGIES  # noqa: E402
 
 OUT = ROOT / "results"
 BLUE, ORANGE, AQUA, GRAY = "#257de0", "#f47230", "#00b894", "#9c9c9c"

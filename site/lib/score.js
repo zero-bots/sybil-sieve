@@ -1,4 +1,4 @@
-// The validator's scoring, ported from sybil_sieve/reward.py, contribution.py and validator_core.py,
+// The validator's scoring, ported from thresh/reward.py, contribution.py and validator_core.py,
 // so a browser can replay a published run and compare every weight. Checked by tests/js/parity.test.mjs.
 const EPS = 0.01, WINDOW = 20, RIDGE = 1, ADMIT = 0.004, ADMIT_T = 4, MIN_BATCHES = 6, HARM = 0.02, MAX_PAID = 8;
 const ALPHA = 0.1, UNPROVEN = 0.2, DELAY = 3, PLANTED = 0, DELAYED = 1;

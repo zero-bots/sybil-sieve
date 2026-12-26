@@ -1,7 +1,7 @@
 # Who would pay
 Anyone who hands out something per wallet has the same problem: one person can be a thousand wallets.
 
-> This page is a plan. Sybil Sieve has no customers yet.
+> This page is a plan. Thresh has no customers yet.
 
 ## Buyers
 

@@ -19,7 +19,7 @@ import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from sybil_sieve import scan  # noqa: E402
+from thresh import scan  # noqa: E402
 
 MAX_BYTES = 20_000_000   # the limit Telegram sets for bots
 HELP = "Send me a CSV with from, to and timestamp columns. Write a number such as 70 in the caption to call wallets suspect from 70%."

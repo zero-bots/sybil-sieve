@@ -5,10 +5,10 @@ import aiohttp
 from bittensor import http_auth
 from bittensor.wallet import Wallet
 
-from sybil_sieve import transport
-from sybil_sieve.challenge import build_challenge
-from sybil_sieve.protocol import ROUTE, LabelRequest, to_vector
-from sybil_sieve.strategies import STRATEGIES
+from thresh import transport
+from thresh.challenge import build_challenge
+from thresh.protocol import ROUTE, LabelRequest, to_vector
+from thresh.strategies import STRATEGIES
 
 PORT = 18990
 

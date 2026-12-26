@@ -1,7 +1,7 @@
 """Follow a list in the weeks before the snapshot. Run it once a day with a fresh export; it tells you what changed since last time.
 
-    python -m sybil_sieve.watch campaign.json today.csv --exchange 0xabc...
-    python -m sybil_sieve.watch campaign.json today.csv --webhook https://...      # sends totals only, never an address
+    python -m thresh.watch campaign.json today.csv --exchange 0xabc...
+    python -m thresh.watch campaign.json today.csv --webhook https://...      # sends totals only, never an address
 
 campaign.json holds the last verdict of every wallet and one line of totals per run. It contains your wallet list: keep it private.
 Exit code 1 means something needs a look, so a cron job can send you a mail.
@@ -15,8 +15,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from sybil_sieve import scan
-from sybil_sieve.api import notify
+from thresh import scan
+from thresh.api import notify
 
 WAVE = 20   # this many new wallets with the same first payer is a wave
 
@@ -48,7 +48,7 @@ def step(state: dict, texts: list[str], wallets=None, exchanges=(), threshold: f
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m sybil_sieve.watch", description="Compare today's list with the last run.")
+    ap = argparse.ArgumentParser(prog="python -m thresh.watch", description="Compare today's list with the last run.")
     ap.add_argument("state", type=Path)
     ap.add_argument("files", nargs="+", type=Path)
     ap.add_argument("--wallets", type=Path)

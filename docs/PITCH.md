@@ -1,4 +1,4 @@
-# Sybil Sieve: one-page pitch
+# Thresh: one-page pitch
 
 *A Bittensor subnet that pays miners to tell bot farms from people. Built by the ZeroBots developer · contact@zerobots.network*
 
@@ -42,7 +42,7 @@ farms learn those rules fast. What is missing is a bot score that keeps improvin
 | Other subnets | Sybil miners and validators | Scores for their own registrants |
 
 - **First user:** ZeroBots, a human-verification product on BNB Chain run by the same developer. Its quest and
-  pass flows are where Sybil Sieve scores go first, as a second opinion.
+  pass flows are where Thresh scores go first, as a second opinion.
 - **Then:** BNB Chain quest and airdrop teams reached through ZeroBots channels, and Bittensor subnet owners.
 - **Pricing (planned, not live):** per wallet scored, paid in TAO or alpha; revenue buys alpha, tying subnet value
   to outside demand. A free tier for small community airdrops keeps the farm-pattern dataset growing.

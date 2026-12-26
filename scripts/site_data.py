@@ -9,8 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve import baseline  # noqa: E402
-from sybil_sieve.challenge import build_challenge  # noqa: E402
+from thresh import baseline  # noqa: E402
+from thresh.challenge import build_challenge  # noqa: E402
 
 OUT = ROOT / "site" / "data"
 OUT.mkdir(exist_ok=True)

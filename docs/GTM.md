@@ -21,7 +21,7 @@
 ## First users
 
 1. **ZeroBots itself.** ZeroBots runs a human-verification product on BNB Chain, and the developer building this
-   subnet runs ZeroBots. Its quest and pass flows are the first place Sybil Sieve scores would be used, as a
+   subnet runs ZeroBots. Its quest and pass flows are the first place Thresh scores would be used, as a
    second opinion next to its own checks.
 2. **BNB Chain projects** running quests and airdrops. They are reached through the ZeroBots channels we
    already have.

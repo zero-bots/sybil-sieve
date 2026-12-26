@@ -1,4 +1,4 @@
-# Run Sybil Sieve on a local subtensor chain
+# Run Thresh on a local subtensor chain
 
 This runs a real subtensor chain on one machine (no Docker needed), creates the subnet, registers 1 validator
 and 3 miners, runs scoring rounds over signed HTTP, sets weights on chain, then reads them back from chain

@@ -23,7 +23,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from hop_track import DATA, OUT, S3, answers, build, fetch, labels
 
-from sybil_sieve import reward
+from thresh import reward
 
 HOP = "0xc5102fe9359fd9a28f877a67e36b0f050d81a3cc"
 DAYS = [str(dt.date(2022, 6, 9) + dt.timedelta(i)) for i in range(30)]

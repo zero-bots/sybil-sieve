@@ -13,8 +13,8 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np
 from hop_track import OUT, SLOT_SECONDS, build
 
-from sybil_sieve import baseline, reward
-from sybil_sieve.contribution import _predict, fit
+from thresh import baseline, reward
+from thresh.contribution import _predict, fit
 
 WARM, DAY = 20, 86400 // SLOT_SECONDS
 CUTS = (1, 7, 30, 60, 90)

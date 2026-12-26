@@ -1,4 +1,4 @@
-// The open graph and baseline miners, ported line by line from sybil_sieve/baseline.py.
+// The open graph and baseline miners, ported line by line from thresh/baseline.py.
 // tests/js/parity.test.mjs checks that both give the same answers.
 const near = (a, b) => Math.abs(a - b) <= 0.15 * b;
 const count = (sorted, lo, hi) => {

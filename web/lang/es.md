@@ -1,6 +1,6 @@
-Español|Sybil Sieve en español|Encuentra granjas de billeteras antes de repartir tus tokens.
+Español|Thresh en español|Encuentra granjas de billeteras antes de repartir tus tokens.
 # Encuentra las granjas antes de repartir
-Una persona puede crear cientos de billeteras y quedarse con la parte de cientos de usuarios. Sybil Sieve busca las señales que dejan esas granjas: el mismo pagador, los mismos pasos, el mismo momento.
+Una persona puede crear cientos de billeteras y quedarse con la parte de cientos de usuarios. Thresh busca las señales que dejan esas granjas: el mismo pagador, los mismos pasos, el mismo momento.
 
 ## Revisa una lista
 1. Exporta las transacciones de tus participantes como CSV.

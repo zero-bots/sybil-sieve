@@ -1,7 +1,7 @@
 """The payout by contribution at the start of a run, when no miner has been admitted yet."""
-from sybil_sieve import baseline
-from sybil_sieve.challenge import build_challenge
-from sybil_sieve.validator_core import ValidatorCore
+from thresh import baseline
+from thresh.challenge import build_challenge
+from thresh.validator_core import ValidatorCore
 
 
 def test_clones_do_not_enter_together_with_the_leader():

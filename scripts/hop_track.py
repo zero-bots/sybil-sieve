@@ -33,8 +33,8 @@ import pyarrow.parquet as pq
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from sybil_sieve import baseline, reward  # noqa: E402
-from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
+from thresh import baseline, reward  # noqa: E402
+from thresh.validator_core import ValidatorCore  # noqa: E402
 
 DATA, OUT = ROOT / "data" / "hop", ROOT / "results" / "hop"
 HOP = "https://raw.githubusercontent.com/hop-protocol/hop-airdrop/9551fceaa2d0460cefe16bf9eedbbd80b2b1845b/src/data/"
@@ -151,7 +151,7 @@ def main():
         p = np.concatenate([a[name] for a in ans]) >= 0.5
         rows[name] |= dict(flagged_sybil=float(p[Y == 1].mean()), flagged_kept=float(p[Y == 0].mean()))
     # the subnet's combined answer: fitted on earlier batches, tested on the next one
-    from sybil_sieve.contribution import _predict, fit, logit
+    from thresh.contribution import _predict, fit, logit
     comb = []
     for i in range(10, len(batches)):
         X = np.vstack([np.stack([logit(ans[j][m]) for m in MODELS], 1) for j in range(max(0, i - 20), i)])

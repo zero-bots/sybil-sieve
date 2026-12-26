@@ -28,4 +28,4 @@ runs:
       run: |
         echo "scores=$OUT" >> "$GITHUB_OUTPUT"
         read -ra files <<< "$FILES"
-        python3 -m sybil_sieve.scan "${files[@]}" --threshold "$THRESHOLD" --fail-over "$FAIL_OVER" --out "$OUT" | tee -a "$GITHUB_STEP_SUMMARY"
+        python3 -m thresh.scan "${files[@]}" --threshold "$THRESHOLD" --fail-over "$FAIL_OVER" --out "$OUT" | tee -a "$GITHUB_STEP_SUMMARY"

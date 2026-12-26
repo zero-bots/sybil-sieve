@@ -16,7 +16,7 @@ sys.path.insert(0, str(ROOT))
 _s = importlib.util.spec_from_file_location("bnb_diag", ROOT / "scripts" / "bnb_diag.py")
 D = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(D)
-from sybil_sieve.strategies import STRATEGIES  # noqa: E402
+from thresh.strategies import STRATEGIES  # noqa: E402
 
 HUB = 100_000  # funder/collector nonce at or above this = large service hot wallet (fixed on dev)
 

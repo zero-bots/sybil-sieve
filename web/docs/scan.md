@@ -81,8 +81,8 @@ The page keeps the totals of your last eight scans on your device, never the add
 The same reading and the same model, without a browser:
 
 ```bash
-python -m sybil_sieve.scan transfers.csv --out scores.csv
-python -m sybil_sieve.scan transfers.csv --wallets claimers.txt --exchange 0xabc --threshold 0.7
+python -m thresh.scan transfers.csv --out scores.csv
+python -m thresh.scan transfers.csv --wallets claimers.txt --exchange 0xabc --threshold 0.7
 ```
 
 Check that a claim file pays what you expect before you put its root in a contract:

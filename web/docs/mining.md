@@ -76,7 +76,7 @@ Ideas the open miners don’t use yet: sweeps back to one collector, transaction
 
 ## Go live
 
-> Sybil Sieve has no NetUID yet, so this section can’t be followed today. It is the command we run on our local chain.
+> Thresh has no NetUID yet, so this section can’t be followed today. It is the command we run on our local chain.
 
 Register a hotkey and start the miner with the same file you tested:
 

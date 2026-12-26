@@ -21,7 +21,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from contribution import MODELS, ROOT, ROUNDS, SECRETS, noise, shares, world  # noqa: E402
-from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
+from thresh.validator_core import ValidatorCore  # noqa: E402
 
 CLONES = (0, 1, 2, 3, 5, 8, 12, 19)
 POPULATIONS = {"mixed": ["graph", "baseline", "slot"], "specialists": ["fund", "slot", "script"]}

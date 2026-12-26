@@ -1,7 +1,7 @@
 """Score the wallets in a transaction export with the open graph miner. Same reading and same scores as the website.
 
-    python -m sybil_sieve.scan transfers.csv --out scores.csv
-    python -m sybil_sieve.scan transfers.csv more.csv --wallets claimers.txt --exchange 0xabc... --threshold 0.7
+    python -m thresh.scan transfers.csv --out scores.csv
+    python -m thresh.scan transfers.csv more.csv --wallets claimers.txt --exchange 0xabc... --threshold 0.7
 """
 from __future__ import annotations
 
@@ -13,7 +13,7 @@ import re
 import sys
 from pathlib import Path
 
-from sybil_sieve import baseline
+from thresh import baseline
 
 FIELDS = {
     "src": r"(from|sender|source|from[_ ]?address|src)", "dst": r"(to|recipient|receiver|destination|to[_ ]?address|dst)",
@@ -110,7 +110,7 @@ def report(texts: list[str], wallets: list[str] | None = None, exchanges=(), thr
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m sybil_sieve.scan", description="Score the wallets in a transaction export.")
+    ap = argparse.ArgumentParser(prog="python -m thresh.scan", description="Score the wallets in a transaction export.")
     ap.add_argument("files", nargs="+", type=Path, help="CSV or TSV exports with from, to and timestamp columns")
     ap.add_argument("--wallets", type=Path, help="only score these wallets, one per line")
     ap.add_argument("--exchange", nargs="*", default=[], help="payers that are an exchange or bridge, not a shared owner")

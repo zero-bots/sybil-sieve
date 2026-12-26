@@ -1,8 +1,8 @@
 """What did the wallets do after the airdrop? The outcome arrives weeks later and nobody chose it, so it can check a decision.
 
-    python -m sybil_sieve.after token_transfers.csv --scores scores.csv --start 2022-06-09 --days 30 --out later.csv
+    python -m thresh.after token_transfers.csv --scores scores.csv --start 2022-06-09 --days 30 --out later.csv
 
-token_transfers.csv is an export of the airdropped token's transfers. scores.csv is what `sybil_sieve.scan --out` wrote before the airdrop.
+token_transfers.csv is an export of the airdropped token's transfers. scores.csv is what `thresh.scan --out` wrote before the airdrop.
 "moved" = sent any of the token within the window. "gathered" = sent it to an address that also got it from 2 to 49 other wallets on the
 list. Larger receivers are treated as exchanges and pools. Friends can share an exchange account, so gathering is a sign, not proof.
 """
@@ -14,7 +14,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-from sybil_sieve import scan
+from thresh import scan
 
 MIN_SHARED, MAX_SHARED = 3, 50
 
@@ -41,9 +41,9 @@ def compare(verdicts: dict[str, str], res: dict[str, dict]) -> list[dict]:
 
 
 def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(prog="python -m sybil_sieve.after", description="Compare a decision with what the wallets did later.")
+    ap = argparse.ArgumentParser(prog="python -m thresh.after", description="Compare a decision with what the wallets did later.")
     ap.add_argument("files", nargs="+", type=Path, help="exports of the token's transfers")
-    ap.add_argument("--scores", type=Path, required=True, help="CSV written by sybil_sieve.scan --out")
+    ap.add_argument("--scores", type=Path, required=True, help="CSV written by thresh.scan --out")
     ap.add_argument("--start", required=True, help="when claiming opened, for example 2022-06-09")
     ap.add_argument("--days", type=float, default=30)
     ap.add_argument("--out", type=Path, help="write the later label of every wallet")

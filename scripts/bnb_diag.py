@@ -24,7 +24,7 @@ import importlib.util  # noqa: E402
 _spec = importlib.util.spec_from_file_location("bnb_track", ROOT / "scripts" / "bnb_track.py")
 bt = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(bt)
-from sybil_sieve import baseline, reward  # noqa: E402
+from thresh import baseline, reward  # noqa: E402
 
 _nonce: dict[str, int] = {}
 

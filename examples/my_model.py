@@ -1,7 +1,7 @@
 """A small miner with one idea the open models don't use: farms often sweep what is left back to one address."""
 from collections import Counter, defaultdict
 
-from sybil_sieve import baseline
+from thresh import baseline
 
 
 def predict(addresses, txs):

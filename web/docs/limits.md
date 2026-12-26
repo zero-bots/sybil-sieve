@@ -1,5 +1,5 @@
 # Known limits
-What Sybil Sieve can’t do today, and how each gap could hurt.
+What Thresh can’t do today, and how each gap could hurt.
 
 ## The model
 

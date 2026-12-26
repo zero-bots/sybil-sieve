@@ -1,6 +1,6 @@
 """An MCP server, so an AI assistant can answer "are there farms in this list?". It reads local files and has no network access.
 
-    {"mcpServers": {"sieve": {"command": "python", "args": ["-m", "sybil_sieve.mcp"]}}}
+    {"mcpServers": {"thresh": {"command": "python", "args": ["-m", "thresh.mcp"]}}}
 """
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-from sybil_sieve import scan
+from thresh import scan
 
 NOTE = "A score is a reason to look and not proof. On 30,000 real Hop wallets the 50% line caught 74.9% of removed wallets and wrongly flagged 20.3% of kept ones."
 FILES = {"type": "array", "items": {"type": "string"}, "description": "Paths of CSV exports with from, to and timestamp columns"}

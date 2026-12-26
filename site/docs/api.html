@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>API and other tools, Sybil Sieve docs</title>
+<title>API and other tools, Thresh docs</title>
 <meta name="description" content="Run the open miner from your own code, an AI assistant, a GitHub workflow or the command line. All of it runs on your machine.">
 <link rel="canonical" href="https://sieve.zerobots.network/docs/api.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="API and other tools, Sybil Sieve docs">
+<meta property="og:title" content="API and other tools, Thresh docs">
 <meta property="og:description" content="Run the open miner from your own code, an AI assistant, a GitHub workflow or the command line. All of it runs on your machine.">
 <meta property="og:url" content="https://sieve.zerobots.network/docs/api.html">
 <meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
@@ -25,7 +25,7 @@
 <body class="paper" data-root="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Thresh</a>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../play.html">Play</a>
     <a href="../scan.html">Scan a list</a>
@@ -46,7 +46,7 @@
 <h2 id="http-api">HTTP API</h2>
 <pre tabindex="0" data-name="Terminal"><code><span class="k">git</span> clone https://github.com/zero-bots/sybil-sieve &amp;&amp; <span class="k">cd</span> sybil-sieve
 <span class="k">pip</span> install -r requirements.txt
-<span class="k">python</span> -m sybil_sieve.api <span class="k">--port</span> <span class="m">8090</span></code></pre>
+<span class="k">python</span> -m thresh.api <span class="k">--port</span> <span class="m">8090</span></code></pre>
 <pre tabindex="0" data-name="Python"><code><span class="k">import</span> json, urllib.request
 
 body = {&quot;csv<span class="s">&quot;: [open(&quot;</span>transfers.csv<span class="s">&quot;).read()], &quot;</span>exchanges<span class="s">&quot;: [&quot;</span>0xabc<span class="s">&quot;], &quot;</span>threshold&quot;: <span class="m">0.5</span>}
@@ -111,7 +111,7 @@ print(json.load(urllib.request.urlopen(req))[<span class="s">&quot;counts&quot;<
 <p><strong>Privacy.</strong> Nothing is written to disk and no request is logged. The server listens on your own machine only, so put a TLS proxy in front before you open it to others.</p>
 <h2 id="ai-assistants">AI assistants</h2>
 <p>The MCP server lets an assistant answer “are there farms in this list?” about files on your computer. It has two tools, <code>scan_wallets</code> and <code>explain_wallet</code>, and makes no network calls. The assistant you connect does see the results.</p>
-<pre tabindex="0" data-name="JSON"><code>{&quot;mcpServers<span class="s">&quot;: {&quot;</span>sieve<span class="s">&quot;: {&quot;</span>command<span class="s">&quot;: &quot;</span>python<span class="s">&quot;, &quot;</span>args<span class="s">&quot;: [&quot;</span>-m<span class="s">&quot;, &quot;</span>sybil_sieve.mcp<span class="s">&quot;], &quot;</span>env<span class="s">&quot;: {&quot;</span>PYTHONPATH<span class="s">&quot;: &quot;</span>/path/to/sybil-sieve&quot;}}}}</code></pre>
+<pre tabindex="0" data-name="JSON"><code>{&quot;mcpServers<span class="s">&quot;: {&quot;</span>thresh<span class="s">&quot;: {&quot;</span>command<span class="s">&quot;: &quot;</span>python<span class="s">&quot;, &quot;</span>args<span class="s">&quot;: [&quot;</span>-m<span class="s">&quot;, &quot;</span>thresh.mcp<span class="s">&quot;], &quot;</span>env<span class="s">&quot;: {&quot;</span>PYTHONPATH<span class="s">&quot;: &quot;</span>/path/to/sybil-sieve&quot;}}}}</code></pre>
 <h2 id="github-action">GitHub Action</h2>
 <p>Keep a claim list in a repository and check it on every change:</p>
 <pre tabindex="0" data-name="YAML"><code>- uses: actions/checkout@v4

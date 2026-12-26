@@ -26,7 +26,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 from hop_track import MAX_OUT, MODELS, ROOT, S3, SLOT_SECONDS, answers, fetch
 
-from sybil_sieve import reward
+from thresh import reward
 
 DATA, OUT = ROOT / "data" / "l0", ROOT / "results" / "l0"
 LIST = "https://raw.githubusercontent.com/psrvere/layerzero-sybil-checker/main/initialList.csv"

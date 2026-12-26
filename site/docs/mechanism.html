@@ -5,11 +5,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>How pay works, Sybil Sieve docs</title>
+<title>How pay works, Thresh docs</title>
 <meta name="description" content="A miner is paid for how much better the combined answer is with it than without it. Copies add nothing, so they earn nothing.">
 <link rel="canonical" href="https://sieve.zerobots.network/docs/mechanism.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="How pay works, Sybil Sieve docs">
+<meta property="og:title" content="How pay works, Thresh docs">
 <meta property="og:description" content="A miner is paid for how much better the combined answer is with it than without it. Copies add nothing, so they earn nothing.">
 <meta property="og:url" content="https://sieve.zerobots.network/docs/mechanism.html">
 <meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
@@ -25,7 +25,7 @@
 <body class="paper" data-root="../">
 <a class="skip" href="#main">Skip to content</a>
 <header class="bar">
-  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Thresh</a>
   <nav class="nav" id="nav" aria-label="Main">
     <a href="../play.html">Play</a>
     <a href="../scan.html">Scan a list</a>
@@ -92,7 +92,7 @@ skill        = 0.6 × ranking + 0.4 × calibration</code></pre>
     <span class="c"># value(S) is the skill of the combined answer of the miners in S</span>
     share = shapley(admitted, value)[miner]
     <span class="k">return</span> share * min(<span class="m">1</span>, skill(miner) / value([miner]))</code></pre>
-<p>Pay then feeds a moving average for each <span class="term" tabindex="0">hotkey<span role="tooltip">The key a miner or validator signs with. One person can own several.</span></span> (10% new, 90% old). The averages, scaled to add up to one, are the <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span> the validator sets on chain. The full code is in <a href="https://github.com/zero-bots/sybil-sieve/blob/main/sybil_sieve/contribution.py"><code>contribution.py</code></a>.</p>
+<p>Pay then feeds a moving average for each <span class="term" tabindex="0">hotkey<span role="tooltip">The key a miner or validator signs with. One person can own several.</span></span> (10% new, 90% old). The averages, scaled to add up to one, are the <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span> the validator sets on chain. The full code is in <a href="https://github.com/zero-bots/sybil-sieve/blob/main/thresh/contribution.py"><code>contribution.py</code></a>.</p>
 <h2 id="why-clones-dont-pay">Why clones don’t pay</h2>
 <figure><svg viewBox="0 0 720 290" role="img" aria-label="A source alone and the same source with three clones earn the same in total"><rect x="168" y="60" width="44" height="160" rx="10" fill="#14181F"/><rect x="168" y="70" width="44" height="150" rx="10" fill="#C6FF3D"><animate attributeName="height" values="0;150;150" keyTimes="0;.25;1" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="220;70;70" keyTimes="0;.25;1" dur="6s" repeatCount="indefinite"/></rect><text x="190" y="262" fill="#F2F4F7" font-size="17" font-family="Space Grotesk, sans-serif" font-weight="500" text-anchor="middle">Source only</text><rect x="412" y="60" width="44" height="160" rx="10" fill="#14181F"/><rect x="412" y="70" width="44" height="150" rx="10" fill="#C6FF3D"><animate attributeName="height" values="0;150;150" keyTimes="0;.25;1" dur="6s" repeatCount="indefinite"/><animate attributeName="y" values="220;70;70" keyTimes="0;.25;1" dur="6s" repeatCount="indefinite"/></rect><rect x="476" y="60" width="44" height="160" rx="10" fill="#14181F"/><circle cx="498" cy="210" r="6" fill="#FF6B6B"/><rect x="540" y="60" width="44" height="160" rx="10" fill="#14181F"/><circle cx="562" cy="210" r="6" fill="#FF6B6B"/><rect x="604" y="60" width="44" height="160" rx="10" fill="#14181F"/><circle cx="626" cy="210" r="6" fill="#FF6B6B"/><text x="530" y="262" fill="#F2F4F7" font-size="17" font-family="Space Grotesk, sans-serif" font-weight="500" text-anchor="middle">Source and 3 clones</text></svg><figcaption>One operator’s pay, before and after adding clones.</figcaption></figure>
 

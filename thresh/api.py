@@ -1,6 +1,6 @@
 """A small HTTP API around the open graph miner. Standard library only, nothing is written to disk.
 
-    python -m sybil_sieve.api --port 8090
+    python -m thresh.api --port 8090
     curl -H "Authorization: Bearer trial" -d '{"csv": ["from,to,timestamp\\n..."]}' http://127.0.0.1:8090/v1/scan
 
 Body: {"csv": [text], "wallets": [address], "exchanges": [address], "threshold": 0.5}
@@ -18,7 +18,7 @@ import time
 import urllib.request
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-from sybil_sieve import scan
+from thresh import scan
 
 MAX_BYTES = 20_000_000
 
@@ -121,7 +121,7 @@ def server(port: int, quota: Quota, webhook: str | None = None, host: str = "127
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(prog="python -m sybil_sieve.api")
+    ap = argparse.ArgumentParser(prog="python -m thresh.api")
     ap.add_argument("--port", type=int, default=8090)
     ap.add_argument("--host", default="127.0.0.1", help="keep the default and put a TLS proxy in front")
     ap.add_argument("--webhook", help="https address that gets the totals of every finished scan")

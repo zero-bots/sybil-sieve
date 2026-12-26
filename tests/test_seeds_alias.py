@@ -1,9 +1,9 @@
 import numpy as np
 
-from sybil_sieve import alias, baseline
-from sybil_sieve.challenge import build_challenge
-from sybil_sieve.protocol import to_vector
-from sybil_sieve.seeds import SeedChain, check, seed_for
+from thresh import alias, baseline
+from thresh.challenge import build_challenge
+from thresh.protocol import to_vector
+from thresh.seeds import SeedChain, check, seed_for
 
 
 def test_seed_chain_checks_out_and_any_swap_is_caught():

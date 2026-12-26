@@ -1,4 +1,4 @@
-// Claim-page widget. Lets a wallet owner see their own result and answer it. Talks only to the desk you run (python -m sybil_sieve.appeals).
+// Claim-page widget. Lets a wallet owner see their own result and answer it. Talks only to the desk you run (python -m thresh.appeals).
 //   <script src="widget.js" defer></script>
 //   <wallet-check desk="https://desk.example.org"></wallet-check>
 (() => {

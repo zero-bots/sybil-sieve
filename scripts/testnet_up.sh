@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Bring Sybil Sieve up on Bittensor testnet: 1 owner/validator + 3 miners on one Linux/WSL host.
+# Bring Thresh up on Bittensor testnet: 1 owner/validator + 3 miners on one Linux/WSL host.
 # Needs ~3 test TAO on the OWNER coldkey (subnet create-cost was 1 test TAO on 2026-12-15) and
 # ~0.5 test TAO on the MINER coldkey for burns/fees. Check prices first: btcli -n test subnets create-cost
 # Usage:

@@ -1,4 +1,4 @@
-"""Create the Sybil Sieve subnet on a local subtensor and register 1 validator + 3 miners.
+"""Create the Thresh subnet on a local subtensor and register 1 validator + 3 miners.
 
 Dev accounts only (//Alice owns the subnet and validates, //Bob owns the miners); nothing here
 touches testnet or mainnet. Wallets go to ~/.sybil-sieve/localnet-wallets. Prints NETUID=<n>.
