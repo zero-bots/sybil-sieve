@@ -2,7 +2,7 @@
 
 Local run: 40 rounds, 11 miners, 6400 wallet-labels requested, 53637 transactions shipped, wall time 280.8 s.
 Unregistered caller refused by miner: True.
-Copy-group payout rule: record (the group's reward goes to its member with the best own skill history); validator code at commit b3cb9c7. The clone-attack table below scores single rounds with no history, so both rules split the same way there.
+Copy-group payout rule: record (the group's reward goes to its member with the best own skill history); validator code at commit a9deb7f. The clone-attack table below scores single rounds with no history, so both rules split the same way there.
 
 | miner | honest | mean skill (planted) | answered | final weight |
 |---|---|---|---|---|

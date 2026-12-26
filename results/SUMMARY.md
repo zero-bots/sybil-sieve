@@ -2,7 +2,7 @@
 
 Local run: 40 rounds, 11 miners, 6400 wallet-labels requested, 53637 transactions shipped, wall time 281.1 s.
 Unregistered caller refused by miner: True.
-Payout rule: contribution (each miner is paid for what it adds to the combined answer); validator code at commit e781f3f. Runs under the earlier rules are kept in `rank-decay-old-rule/` and `even-split-old-rule/`.
+Payout rule: contribution (each miner is paid for what it adds to the combined answer); validator code at commit e281905. Runs under the earlier rules are kept in `rank-decay-old-rule/` and `even-split-old-rule/`.
 
 | miner | honest | mean skill (planted) | answered | final weight |
 |---|---|---|---|---|
