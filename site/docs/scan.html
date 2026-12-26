@@ -82,6 +82,7 @@
 <blockquote>
 <p>Include the payments that funded each wallet. Without them the scanner can’t see a shared payer, and that is one of its three clues.</p>
 </blockquote>
+<p>You can add several files at once. A transaction that appears in two exports counts once. A file that only lists wallets, such as a form or quest export, becomes the claim list: only those wallets get scored, and repeats are removed.</p>
 <h2 id="read-the-result">Read the result</h2>
 <div class="scroll"><table>
 <thead>
@@ -105,7 +106,59 @@
 </tr>
 </tbody>
 </table></div>
-<p>The main clue tells you why, for example “Same steps as 13 wallets”. Move the slider to be stricter or looser. The download holds every wallet, its score, and how many others share each clue.</p>
+<p>The main clue tells you why, for example “Same steps as 13 wallets”. As you move the slider, two numbers show how often that setting was right and wrong on Hop’s real wallets.</p>
+<h2 id="decide">Decide</h2>
+<ul>
+<li><strong>Share the tokens.</strong> Type the pool and choose what review and suspect wallets get. You see how much would reach suspects with and without the filter.</li>
+<li><strong>Exchanges and bridges.</strong> Payers that funded five or more wallets are listed. Tick the ones you know are an exchange, and they stop linking people to each other. Many different amounts are typical of an exchange.</li>
+<li><strong>Never exclude.</strong> Paste team, market maker and partner wallets.</li>
+<li><strong>Your decision.</strong> Change any wallet by hand. Each change goes into a log with the time, your name, and the verdict before and after.</li>
+<li><strong>Compare.</strong> Remember one setting, change something, and see how many wallets moved.</li>
+<li><strong>Write a reply.</strong> For a wallet that was held back, you get a draft answer that names the clue and says what would clear it up.</li>
+</ul>
+<h2 id="take-it-with-you">Take it with you</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Download</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Results</td>
+<td>Wallet, score, verdict, who decided, main clue. All wallets or one verdict</td>
+</tr>
+<tr>
+<td>Decision log</td>
+<td>Every change made by hand</td>
+</tr>
+<tr>
+<td>Report</td>
+<td>Totals, settings and error rates, with no address. Save it as a PDF from the print window</td>
+</tr>
+<tr>
+<td>Share image</td>
+<td>One percentage and no address</td>
+</tr>
+<tr>
+<td>Merkle tree</td>
+<td>Address and amount for every paid wallet, in the format of OpenZeppelin’s <code>StandardMerkleTree</code>. EVM addresses only</td>
+</tr>
+</tbody>
+</table></div>
+<p>The page keeps the totals of your last eight scans on your device, never the addresses. “Forget them” removes them.</p>
+<h2 id="from-the-command-line">From the command line</h2>
+<p>The same reading and the same model, without a browser:</p>
+<pre tabindex="0"><code><span class="k">python</span> -m sybil_sieve.scan transfers.csv <span class="k">--out</span> scores.csv
+<span class="k">python</span> -m sybil_sieve.scan transfers.csv <span class="k">--wallets</span> claimers.txt <span class="k">--exchange</span> 0xabc <span class="k">--threshold</span> <span class="m">0.7</span></code></pre>
+<p>Check that a claim file pays what you expect before you put its root in a contract:</p>
+<pre tabindex="0"><code>import { StandardMerkleTree } from &quot;@openzeppelin/merkle-tree&quot;;
+import fs from &quot;fs&quot;;
+
+const tree = StandardMerkleTree.load(JSON.parse(fs.readFileSync(&quot;wallet-scan-merkle.json&quot;)));
+console.log(tree.root);
+for (const [i, [address, amount]] of tree.entries()) console.log(address, amount, tree.getProof(i));</code></pre>
 <h2 id="how-far-to-trust-it">How far to trust it</h2>
 <p>On 30,000 real wallets from Hop’s airdrop, the 50% line caught 75 in 100 wallets that Hop removed. It also flagged 20 in 100 that Hop kept. Use the score to decide who to look at first, and give people a way to appeal.</p>
 <ul>
@@ -113,7 +166,7 @@
 <li>Two wallets count as starting together within about 30 seconds.</li>
 <li>The map shows the 500 highest scores. The table and download hold all of them.</li>
 <li>Files up to 40 MB are accepted.</li>
-</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/scan.md">Improve this page</a><a href="results.html">Next: Results</a></div></article><aside class="toc" aria-label="On this page"><a href="#prepare-the-file">Prepare the file</a><a href="#read-the-result">Read the result</a><a href="#how-far-to-trust-it">How far to trust it</a></aside></div>
+</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/scan.md">Improve this page</a><a href="results.html">Next: Results</a></div></article><aside class="toc" aria-label="On this page"><a href="#prepare-the-file">Prepare the file</a><a href="#read-the-result">Read the result</a><a href="#decide">Decide</a><a href="#take-it-with-you">Take it with you</a><a href="#from-the-command-line">From the command line</a><a href="#how-far-to-trust-it">How far to trust it</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

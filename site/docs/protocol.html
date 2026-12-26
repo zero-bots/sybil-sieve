@@ -130,7 +130,7 @@
 </table></div>
 <p>A miner that times out (12 seconds by default) or returns a broken answer earns nothing for the round.</p>
 <h2 id="signing">Signing</h2>
-<p>Requests are signed with <code>bittensor.http_auth</code>. The signature covers the method, path, body, time and the receiver’s hotkey, so a request can’t be replayed or sent on to someone else.</p>
+<p>Requests are signed with <code>bittensor.http_auth</code>. The signature covers the method, path, body, time and the receiver’s <span class="term" tabindex="0">hotkey<span role="tooltip">The key a miner or validator signs with. One person can own several.</span></span>, so a request can’t be replayed or sent on to someone else.</p>
 <pre tabindex="0"><code><span class="k">from</span> bittensor <span class="k">import</span> http_auth
 
 headers = http_auth.sign(wallet, method=<span class="s">&quot;POST&quot;</span>, path=<span class="s">&quot;/label&quot;</span>,

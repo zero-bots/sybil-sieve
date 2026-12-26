@@ -42,10 +42,10 @@
 </header>
 <main id="main">
 <div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html" aria-current=page>Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="run-a-validator">Run a validator</h1>
-<p>A validator builds the questions, grades the answers, publishes each round and sets weights.</p>
+<p>A validator builds the questions, grades the answers, publishes each round and sets <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span>.</p>
 <h2 id="start-it">Start it</h2>
 <blockquote class="warn">
-<p>There is no public NetUID yet. These commands were run on a local chain, except <code>--commit-seeds</code>, which is new and hasn’t been tried on a live chain.</p>
+<p>There is no public <span class="term" tabindex="0">NetUID<span role="tooltip">One market on Bittensor with its own rules, and the number that identifies it.</span></span> yet. These commands were run on a local chain, except <code>--commit-seeds</code>, which is new and hasn’t been tried on a live chain.</p>
 </blockquote>
 <pre tabindex="0"><code><span class="k">python</span> neurons/validator.py <span class="k">--netuid</span> &lt;N&gt; <span class="k">--network</span> test \
   <span class="k">--wallet.name</span> my-validator <span class="k">--wallet.hotkey</span> default \
@@ -64,7 +64,7 @@
 </tr>
 <tr>
 <td><code>--difficulty 0.4</code></td>
-<td>How careful the planted farms are, from 0 to 1</td>
+<td>How careful the <span class="term" tabindex="0">planted farms<span role="tooltip">A wallet the validator created, so its true label is known.</span></span> are, from 0 to 1</td>
 </tr>
 <tr>
 <td><code>--rounds-dir</code></td>
@@ -92,9 +92,9 @@ round    8: published [0.0, 0.6609, 0.1695, 0.1695] recomputed [0.0, 0.6609, 0.1
 round   11: published [0.0, 0.6078, 0.1961, 0.1961] recomputed [0.0, 0.6078, 0.1961, 0.1961] MATCH
 round   14: published [0.0, 0.6133, 0.1934, 0.1934] recomputed [0.0, 0.6133, 0.1934, 0.1934] MATCH
 17 rounds replayed, 5 weight sets checked, max diff 0.00e+00</code></pre>
-<p>The script rebuilds every question from its seed, grades the answers from an empty state and compares each published weight. Files made after 26 December 2026 also carry a seed chain, which it checks link by link.</p>
+<p>The script rebuilds every question from its seed, grades the answers from an empty state and compares each published weight. Files made after 26 December 2026 also carry a <span class="term" tabindex="0">seed chain<span role="tooltip">A series of secrets in which each one hashes to the one before. Publishing the last hash first fixes them all.</span></span>, which it checks link by link.</p>
 <h2 id="do-validators-agree">Do validators agree?</h2>
-<p>Every validator asks different questions, but Yuma consensus works best when their weights point the same way. We ran four groups of three simulated validators, each with its own secret, and measured the cosine similarity of their weights. 1 means identical.</p>
+<p>Every validator asks different questions, but <span class="term" tabindex="0">Yuma consensus<span role="tooltip">Bittensor’s rule for merging the weights of many validators.</span></span> works best when their weights point the same way. We ran four groups of three simulated validators, each with its own secret, and measured the cosine similarity of their weights. 1 means identical.</p>
 <div class="scroll"><table>
 <thead>
 <tr>

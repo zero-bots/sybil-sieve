@@ -11,6 +11,28 @@ Hop Protocol published both the wallets it removed from its 2022 airdrop as sybi
 
 AUC 0.5 is a coin flip. The last row only counts transactions: farm wallets often do little, which explains part of the signal. Hop’s list is a set of decisions and not proof. [Method and limits](https://github.com/zero-bots/sybil-sieve/blob/main/results/hop/HOP.md)
 
+### At each threshold
+
+A stricter line catches fewer farms and hits fewer real people. The scanner shows this row as you move its slider.
+
+| Suspect from | Removed wallets caught | Kept wallets flagged |
+|---|---|---|
+{curve_rows}
+
+### Quiet wallets are hit harder
+
+Both tables below use the 50% line.
+
+| What the wallet had done | Kept wallets | Kept wallets flagged | Removed wallets caught |
+|---|---|---|---|
+{group_rows}
+
+A wallet with one or two transactions gives little to go on, and it looks like many others. Check those by hand.
+
+| First transaction | Wallets | AUC | Removed wallets caught | Kept wallets flagged |
+|---|---|---|---|---|
+{month_rows}
+
 > **An earlier test failed.** On BNB Chain we labelled wallets by whether they later sent funds to a shared collector. The miners did worse than a coin flip, because that label mostly marked exchange withdrawals. [We published it anyway](https://github.com/zero-bots/sybil-sieve/blob/main/results/bnb/BNB.md).
 
 ## Local run

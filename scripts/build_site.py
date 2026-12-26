@@ -34,6 +34,7 @@ def values() -> dict[str, str]:
     skill = [sum(r["skill"][i] for r in run["log"]) / run["rounds"] for i in range(len(run["miners"]))]
     names = {"graph": "Graph", "baseline": "Baseline", "fund": "Funding only", "script": "Script only", "slot": "Same moment only", "few_txs": "Counting transactions"}
     curve = agree["curve"]
+    split = json.loads((RES / "hop" / "curve.json").read_text())
     row = lambda *c: "| " + " | ".join(str(x) for x in c) + " |"
     tests = re.search(r"(\d+) tests? collected", subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True).stdout)
     pops = {"mixed": "Graph, baseline, same moment", "specialists": "Three specialists"}
@@ -49,6 +50,10 @@ def values() -> dict[str, str]:
         agreement_rows="\n".join(row(pops[p], *(show(agree["agreement"][p][r]["mean"]) for r in (9, 19, 29, 39)), show(agree["agreement"][p][39]["low"])) for p in pops),
         agree_low=show(agree["agreement"]["specialists"][39]["low"]),
         d_exact=f"{mean['contribution|copied D 0.0'][1]:.0%}", d_noisy=f"{mean['contribution|copied D 0.1'][1]:.0%}",
+        hop_wallets=f"{split['wallets']:,}", hop_small=f"{split['groups']['1 to 2 transactions']['wrong']:.0%}",
+        curve_rows="\n".join(row(f"{r['at']}%", pct(r["caught"]), pct(r["wrong"])) for r in split["curve"] if r["at"] % 10 == 0),
+        group_rows="\n".join(row(g, f"{r['kept']:,}", pct(r["wrong"]), pct(r["caught"])) for g, r in split["groups"].items()),
+        month_rows="\n".join(row(m, f"{r['wallets']:,}", f"{r['auc']:.3f}", pct(r["caught"]), pct(r["wrong"])) for m, r in split["months"].items()),
         txs=f"{sum(r['txs'] for r in run['log']):,}", tests=tests.group(1),
         try_model=out("sim/try_model.py", "examples/my_model.py", "--difficulty", "0.9"),
         verify=out("scripts/verify_rounds.py", "--rounds", "results/localnet/rounds", "--log", "results/localnet/rounds.jsonl"),
@@ -111,6 +116,37 @@ def fill(text: str, vals: dict[str, str]) -> str:
     return re.sub(r"\{([a-z_]+)\}", lambda m: vals[m.group(1)] if m.group(1) in vals else m.group(0), text)
 
 
+WORDS = {"Hotkey": r"hotkeys?", "Weight": r"weights", "Subnet, NetUID": r"NetUID", "Emission": r"emission", "Yuma consensus": r"Yuma consensus", "AUC": r"AUC", "Log loss": r"log loss",
+         "Shapley value": r"Shapley(?: value| split)?", "Planted wallet": r"planted (?:wallets?|farms?)", "Seed chain": r"seed chain", "Clone": r"clones?"}
+
+
+def explain(body: str, meaning: dict[str, str]) -> str:
+    """Marks the first use of each glossary word in running text, so its meaning shows on hover, focus or tap."""
+    left = dict(WORDS)
+
+    def mark(text: str) -> str:
+        for term, pat in list(left.items()):
+            m = re.search(rf"(?<![\w-]){pat}(?![\w-])", text, re.I)
+            if m and "\0" not in text[m.start():m.end()]:
+                del left[term]
+                text = f"{text[:m.start()]}\0{len(found)}\0{text[m.end():]}"
+                found.append(f'<span class="term" tabindex="0">{m.group(0)}<span role="tooltip">{meaning[term]}</span></span>')
+        return text
+
+    def block(m: re.Match) -> str:
+        parts, depth = re.split(r"(<[^>]+>)", m.group(0)), 0
+        for i, p in enumerate(parts):
+            if p.startswith("<"):
+                depth += 1 if re.match(r"<(a|code|b|strong)\b", p) else -1 if re.match(r"</(a|code|b|strong)>", p) else 0
+            elif not depth:
+                parts[i] = mark(p)
+        return "".join(parts)
+
+    found: list[str] = []
+    body = re.sub(r"<(p|li|td)>.*?</\1>", block, body, flags=re.S)
+    return re.sub(r"\0(\d+)\0", lambda m: found[int(m.group(1))], body)
+
+
 def page(path: str, meta: dict[str, str], content: str, depth: int = 0):
     root = "../" * depth
     scripts = f'<script type="module" src="{root}{meta["script"]}"></script>'
@@ -127,6 +163,7 @@ def main():
         head, body = f.read_text().split("---\n", 2)[1:]
         page(f.name, dict(line.split(": ", 1) for line in head.strip().splitlines()), fill(body, vals))
     source = {n: (WEB / "docs" / f"{n}.md").read_text() for n in ORDER}
+    meaning = {k: html.escape(v) for k, v in re.findall(r"^\*\*(.+?)\.\*\* (.+)$", source["glossary"], re.M)}
     titles = {n: s.split("\n", 1)[0][2:] for n, s in source.items()}
     for i, n in enumerate(ORDER):
         text = fill(re.sub(r"\{figure:(\w+)\}", lambda m: figs[m.group(1)], source[n]), vals)
@@ -136,6 +173,9 @@ def main():
         body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
         warn = ("wrongly", "All or nothing", "no NetUID", "no public NetUID", "failed", "plan.", "hasn’t run")
         body = re.sub(r"<blockquote>(.*?)</blockquote>", lambda m: f'<blockquote class="warn">{m.group(1)}</blockquote>' if any(w in m.group(1) for w in warn) else m.group(0), body, flags=re.S)
+        plain = body
+        if n != "glossary":
+            body = explain(body, meaning)
         heads = [t for t in md.toc_tokens[0]["children"]]
         links = "".join(f"<h2>{g}</h2>" + "".join(f'<a href="{p if p != "index" else "./"}{".html" if p != "index" else ""}"{" aria-current=page" if p == n else ""}>{titles[p]}</a>' for p in ps) for g, ps in NAV)
         nxt = ORDER[i + 1] if i + 1 < len(ORDER) else None
@@ -146,7 +186,7 @@ def main():
         intro = re.sub(r"[`*\[\]]|\([^)]*\)", "", text.split("\n", 2)[1])
         page(f"docs/{n}.html", dict(title=f"{titles[n]}, Sybil Sieve docs", description=intro, theme="#F5F8EC", body="paper", script="docs.js"), content, 1)
         strip = lambda s: html.unescape(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", s, flags=re.S))
-        for part in re.split(r"(?=<h2 )", body):
+        for part in re.split(r"(?=<h2 )", plain):
             m = re.match(r'<h2 id="([^"]+)">(.*?)</h2>', part)
             search.append(dict(page=titles[n], title=strip(m.group(2)) if m else titles[n], url=f"{n}.html" + (f"#{m.group(1)}" if m else ""), text=" ".join(strip(part).split())[:700]))
     (SITE / "docs" / "search.json").write_text(json.dumps(search, ensure_ascii=False, separators=(",", ":")))

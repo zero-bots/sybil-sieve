@@ -51,7 +51,7 @@
 <span class="k">pip</span> install -r requirements.txt
 <span class="k">python</span> -m pytest -q</code></pre>
 <h2 id="2-watch-miners-compete">2. Watch miners compete</h2>
-<p>This starts one validator and eleven miners. They talk over real HTTP requests signed with throwaway hotkeys.</p>
+<p>This starts one validator and eleven miners. They talk over real HTTP requests signed with throwaway <span class="term" tabindex="0">hotkeys<span role="tooltip">The key a miner or validator signs with. One person can own several.</span></span>.</p>
 <pre tabindex="0"><code><span class="k">python</span> sim/run_local.py <span class="k">--rounds</span> <span class="m">8</span> <span class="k">--out</span> /tmp/sieve</code></pre>
 <p>Each line is one round. The number beside a miner is its share of all miner pay.</p>
 <pre tabindex="0"><code>round   3  wallets=160 bots=93  graph=0.000  baseline=0.000  ...

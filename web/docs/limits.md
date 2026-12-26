@@ -4,6 +4,7 @@ What Sybil Sieve can’t do today, and how each gap could hurt.
 ## The model
 
 - **It wrongly flags real people.** On Hop’s data it flagged about one in five wallets that kept their airdrop. Never exclude a wallet on this score alone.
+- **Quiet wallets are hit harder.** At the 50% line it flagged {hop_small} of the kept wallets that had made only one or two transactions.
 - **Planted farms are easier than real ones.** The graph miner reaches 0.93 skill on our farms and 0.47 on Hop’s wallets. A miner could learn our generator’s habits and not real farms.
 - **It needs company.** A wallet is judged by what it shares with others in the batch.
 

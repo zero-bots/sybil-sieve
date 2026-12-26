@@ -1,6 +1,13 @@
 # Changes
 What changed, and why.
 
+## 26 December 2026, third update
+
+- **Scanner desk:** token split, exceptions, decision log, comparison of two settings, claim lists, replies to appeals, a report without addresses and a Merkle tree.
+- **Error rates at every threshold**, measured on Hop’s wallets, and split by wallet activity and by month.
+- **Fixed:** the scanner turned Solana, Tron and Bitcoin addresses into lower case, which made them wrong in the download.
+- **New:** `python -m sybil_sieve.scan`, and meanings that appear when you point at a word.
+
 ## 26 December 2026, second update
 
 - **Locked questions.** All round seeds now come from one published hash, mixed with a later block hash.

@@ -100,7 +100,155 @@
 </tr>
 </tbody>
 </table></div>
-<p>AUC 0.5 is a coin flip. The last row only counts transactions: farm wallets often do little, which explains part of the signal. Hop’s list is a set of decisions and not proof. <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/hop/HOP.md">Method and limits</a></p>
+<p><span class="term" tabindex="0">AUC<span role="tooltip">The chance that a random farm wallet scores higher than a random real one. 0.5 is guessing and 1 is perfect.</span></span> 0.5 is a coin flip. The last row only counts transactions: farm wallets often do little, which explains part of the signal. Hop’s list is a set of decisions and not proof. <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/hop/HOP.md">Method and limits</a></p>
+<h3 id="at-each-threshold">At each threshold</h3>
+<p>A stricter line catches fewer farms and hits fewer real people. The scanner shows this row as you move its slider.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Suspect from</th>
+<th>Removed wallets caught</th>
+<th>Kept wallets flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20%</td>
+<td>89.0%</td>
+<td>46.1%</td>
+</tr>
+<tr>
+<td>30%</td>
+<td>82.9%</td>
+<td>30.0%</td>
+</tr>
+<tr>
+<td>40%</td>
+<td>79.2%</td>
+<td>24.8%</td>
+</tr>
+<tr>
+<td>50%</td>
+<td>74.9%</td>
+<td>20.3%</td>
+</tr>
+<tr>
+<td>60%</td>
+<td>69.7%</td>
+<td>17.1%</td>
+</tr>
+<tr>
+<td>70%</td>
+<td>62.5%</td>
+<td>14.0%</td>
+</tr>
+<tr>
+<td>80%</td>
+<td>54.0%</td>
+<td>10.6%</td>
+</tr>
+<tr>
+<td>90%</td>
+<td>37.8%</td>
+<td>6.2%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="quiet-wallets-are-hit-harder">Quiet wallets are hit harder</h3>
+<p>Both tables below use the 50% line.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>What the wallet had done</th>
+<th>Kept wallets</th>
+<th>Kept wallets flagged</th>
+<th>Removed wallets caught</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 to 2 transactions</td>
+<td>2,005</td>
+<td>45.6%</td>
+<td>80.1%</td>
+</tr>
+<tr>
+<td>3 to 9 transactions</td>
+<td>5,947</td>
+<td>34.4%</td>
+<td>83.0%</td>
+</tr>
+<tr>
+<td>10 or more transactions</td>
+<td>13,974</td>
+<td>10.7%</td>
+<td>59.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>A wallet with one or two transactions gives little to go on, and it looks like many others. Check those by hand.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>First transaction</th>
+<th>Wallets</th>
+<th>AUC</th>
+<th>Removed wallets caught</th>
+<th>Kept wallets flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2021-09</td>
+<td>8,783</td>
+<td>0.872</td>
+<td>70.5%</td>
+<td>7.7%</td>
+</tr>
+<tr>
+<td>2021-10</td>
+<td>4,289</td>
+<td>0.849</td>
+<td>79.1%</td>
+<td>20.8%</td>
+</tr>
+<tr>
+<td>2021-11</td>
+<td>6,129</td>
+<td>0.742</td>
+<td>72.4%</td>
+<td>30.4%</td>
+</tr>
+<tr>
+<td>2021-12</td>
+<td>3,986</td>
+<td>0.803</td>
+<td>75.3%</td>
+<td>24.2%</td>
+</tr>
+<tr>
+<td>2022-01</td>
+<td>2,457</td>
+<td>0.703</td>
+<td>53.0%</td>
+<td>17.0%</td>
+</tr>
+<tr>
+<td>2022-02</td>
+<td>2,021</td>
+<td>0.849</td>
+<td>85.0%</td>
+<td>30.8%</td>
+</tr>
+<tr>
+<td>2022-03</td>
+<td>2,335</td>
+<td>0.804</td>
+<td>81.4%</td>
+<td>33.1%</td>
+</tr>
+</tbody>
+</table></div>
 <blockquote class="warn">
 <p><strong>An earlier test failed.</strong> On BNB Chain we labelled wallets by whether they later sent funds to a shared collector. The miners did worse than a coin flip, because that label mostly marked exchange withdrawals. <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/bnb/BNB.md">We published it anyway</a>.</p>
 </blockquote>
@@ -188,7 +336,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Runner-up, 3 clones, exact</td>
+<td>Runner-up, 3 <span class="term" tabindex="0">clones<span role="tooltip">An extra hotkey that repeats another miner’s answer, often with a little noise.</span></span>, exact</td>
 <td>28.8%</td>
 <td>28.7%</td>
 <td>0.0%</td>
@@ -311,7 +459,7 @@
 </table></div>
 <p>“Leader” copies the best model, “runner-up” the second best, and “specialist” a model that uses only one clue.</p>
 <h2 id="local-chain">Local chain</h2>
-<p>On 22 December 2026 the subnet ran on a local Bittensor chain with one validator and three miners. The weights read back from chain storage match what the validator sent. That run used the older payout. <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/localnet_proof.json">Proof file</a></p>
+<p>On 22 December 2026 the subnet ran on a local Bittensor chain with one validator and three miners. The <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span> read back from chain storage match what the validator sent. That run used the older payout. <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/localnet_proof.json">Proof file</a></p>
 <h2 id="run-it-all-again">Run it all again</h2>
 <pre tabindex="0"><code><span class="k">python</span> sim/run_local.py <span class="k">--rounds</span> <span class="m">40</span>     <span class="c"># about 5 minutes</span>
 <span class="k">python</span> sim/contribution.py              <span class="c"># clone farms</span>

@@ -74,7 +74,7 @@ Every number in this file comes from a file in `results/` or from a command list
 - **Current SDK.** Built on bittensor 11.3.11 (no Axon/Dendrite): its own pydantic protocol over
   `bittensor.http_auth` signed HTTP, with the `ServeAxon` and `SetWeights` intents. Unregistered callers are
   refused by miners.
-- **Tests:** `pytest` (35 tests: reward math, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 5 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
+- **Tests:** `pytest` (39 tests: reward math, wallet scanner, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 10 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
 - **Locked questions, private names.** The validator publishes the end of a hash chain first and reveals one link per round
   (`sybil_sieve/seeds.py`). Each miner sees the same wallets under its own names and order (`sybil_sieve/alias.py`).
   The on-chain commitment call (`--commit-seeds`) has not run on a live chain yet.

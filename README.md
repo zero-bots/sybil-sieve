@@ -43,7 +43,8 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
    - **It ranks real wallets too.** On the sybil list Hop published for its airdrop (30,000 Arbitrum wallets, 60
      batches) the shipped graph miner reaches a mean AUC of **0.798**, above 0.5 in 59 of 60 batches, with nothing
      tuned. It also flags 20.3% of the wallets that kept their airdrop, so it can't exclude wallets by itself.
-     [results/hop/HOP.md](results/hop/HOP.md).
+     [results/hop/HOP.md](results/hop/HOP.md). Error rates at every threshold: [CURVE.md](results/hop/CURVE.md). Wallets with only one or two
+     transactions are flagged by mistake far more often (45.6% at the 50% line).
    - **First check on real BNB Chain data.** Three windows of real USDT transfers (600 wallets each, public
      RPC reads only), with a label held back until later: did the wallet sweep funds to a shared collector? Our
      heuristics scored **worse than a coin flip** (AUC 0.25-0.46) on all three, so real data is much harder than
@@ -66,7 +67,10 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
    Addresses are fresh every round and renamed for each miner. The seeds come from a hash chain whose anchor
    is published first, so the validator can't pick easy rounds ([seeds.py](sybil_sieve/seeds.py)).
 
-5. **Read next**: [docs/DESIGN.md](docs/DESIGN.md) (incentive math, a table of 12
+5. **Score your own list.** `python -m sybil_sieve.scan transfers.csv --out scores.csv`, or use the scanner on the website, which also
+   splits the tokens, keeps a decision log and builds the claim contract's Merkle tree. Nothing is uploaded.
+
+6. **Read next**: [docs/DESIGN.md](docs/DESIGN.md) (incentive math, a table of 12
    attacks and defences), [docs/PROPOSAL.md](docs/PROPOSAL.md) (problem, users,
    roadmap), [docs/TESTNET.md](docs/TESTNET.md) (deploy steps).
 

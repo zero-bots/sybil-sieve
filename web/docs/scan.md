@@ -23,6 +23,8 @@ from,to,timestamp,value,method
 
 > Include the payments that funded each wallet. Without them the scanner can’t see a shared payer, and that is one of its three clues.
 
+You can add several files at once. A transaction that appears in two exports counts once. A file that only lists wallets, such as a form or quest export, becomes the claim list: only those wallets get scored, and repeats are removed.
+
 ## Read the result
 
 | Verdict | Meaning at the default 50% |
@@ -31,7 +33,48 @@ from,to,timestamp,value,method
 | Review | 30% to 49% |
 | Fine | Below 30% |
 
-The main clue tells you why, for example “Same steps as 13 wallets”. Move the slider to be stricter or looser. The download holds every wallet, its score, and how many others share each clue.
+The main clue tells you why, for example “Same steps as 13 wallets”. As you move the slider, two numbers show how often that setting was right and wrong on Hop’s real wallets.
+
+## Decide
+
+- **Share the tokens.** Type the pool and choose what review and suspect wallets get. You see how much would reach suspects with and without the filter.
+- **Exchanges and bridges.** Payers that funded five or more wallets are listed. Tick the ones you know are an exchange, and they stop linking people to each other. Many different amounts are typical of an exchange.
+- **Never exclude.** Paste team, market maker and partner wallets.
+- **Your decision.** Change any wallet by hand. Each change goes into a log with the time, your name, and the verdict before and after.
+- **Compare.** Remember one setting, change something, and see how many wallets moved.
+- **Write a reply.** For a wallet that was held back, you get a draft answer that names the clue and says what would clear it up.
+
+## Take it with you
+
+| Download | What is in it |
+|---|---|
+| Results | Wallet, score, verdict, who decided, main clue. All wallets or one verdict |
+| Decision log | Every change made by hand |
+| Report | Totals, settings and error rates, with no address. Save it as a PDF from the print window |
+| Share image | One percentage and no address |
+| Merkle tree | Address and amount for every paid wallet, in the format of OpenZeppelin’s `StandardMerkleTree`. EVM addresses only |
+
+The page keeps the totals of your last eight scans on your device, never the addresses. “Forget them” removes them.
+
+## From the command line
+
+The same reading and the same model, without a browser:
+
+```bash
+python -m sybil_sieve.scan transfers.csv --out scores.csv
+python -m sybil_sieve.scan transfers.csv --wallets claimers.txt --exchange 0xabc --threshold 0.7
+```
+
+Check that a claim file pays what you expect before you put its root in a contract:
+
+```js
+import { StandardMerkleTree } from "@openzeppelin/merkle-tree";
+import fs from "fs";
+
+const tree = StandardMerkleTree.load(JSON.parse(fs.readFileSync("wallet-scan-merkle.json")));
+console.log(tree.root);
+for (const [i, [address, amount]] of tree.entries()) console.log(address, amount, tree.getProof(i));
+```
 
 ## How far to trust it
 

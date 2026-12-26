@@ -7,17 +7,43 @@ script: scan.js
 ---
 <div class="wrap page">
   <div class="head"><h1>Scan a wallet list</h1><p class="lead">Drop in a transaction export. You get every wallet with a score, a reason and a place on the map. The file stays on your device: this page has no server to send it to.</p></div>
-  <label class="drop"><h3>Drop a CSV file here</h3><p>From, to and timestamp columns are required. Value and method make it better. Exports from Etherscan-style explorers work as they are.</p><span class="btn">Choose a file</span><input type="file" accept=".csv,.tsv,.txt,text/csv" hidden></label>
+  <label class="drop"><h3>Drop CSV files here</h3><p>From, to and timestamp columns are required. Value and method make it better. Add claim lists from forms or quests too, and only those wallets get scored.</p><span class="btn">Choose files</span><input type="file" accept=".csv,.tsv,.txt,text/csv" multiple hidden></label>
   <div class="btns tools-row"><button class="btn line sample">Try the sample file</button><button class="btn line with-list" aria-expanded="false">Only score certain wallets</button></div>
   <div class="listbox" hidden><label for="only">One address per line. Leave it empty to score every wallet that used an app.</label><textarea id="only" class="mono" rows="5" spellcheck="false"></textarea></div>
   <p class="err" role="alert"></p>
+  <div class="past" hidden><h3>Past scans on this device</h3><ul></ul><button class="btn line forget">Forget them</button></div>
   <section class="out" hidden>
     <div class="head"><h2 class="sum"></h2><p class="lead sum-more"></p></div>
     <canvas class="scanview" role="img" aria-label="Wallets grouped by shared payer or script. Coral ones score above the threshold."></canvas>
     <div class="slide"><label for="cut">Suspect from <output for="cut">50%</output> upward</label><input id="cut" type="range" min="20" max="95" step="5" value="50"></div>
-    <div class="notice"><p><b>Use this to decide who to look at, not who to exclude.</b> On 30,000 real wallets, the same model at 50% flagged 20 in 100 wallets that the airdrop team had decided to keep.</p></div>
-    <div class="btns"><button class="btn save">Download the results</button><button class="btn line suspects">Copy suspect addresses</button></div>
-    <div class="scroll"><table class="list"><thead><tr><th>Wallet</th><th>Score</th><th>Verdict</th><th>Main clue</th></tr></thead><tbody></tbody></table></div>
+    <div class="odds"><div><b class="caught"></b><span>of Hop’s removed wallets are caught at this setting</span></div><div><b class="wrong"></b><span>of the wallets Hop kept are flagged by mistake</span></div></div>
+    <div class="notice"><p><b>Use this to decide who to look at, not who to exclude.</b> Both numbers come from {hop_wallets} real wallets. Wallets with only one or two transactions are flagged by mistake more often, {hop_small} at 50%.</p></div>
+
+    <div class="desk"><div>
+      <section class="panel"><h3>Share the tokens</h3>
+        <div class="fields"><label>Tokens to give away<input id="pool" inputmode="decimal" value="1000000"></label><label>Review wallets get<select id="part-review"><option value="1">A full share</option><option value="0.5" selected>Half a share</option><option value="0">Nothing yet</option></select></label><label>Suspect wallets get<select id="part-suspect"><option value="0.5">Half a share</option><option value="0.25">A quarter</option><option value="0" selected>Nothing</option></select></label></div>
+        <div class="pour" aria-hidden="true"><div><span>No filter</span><i class="flow a"></i></div><div><span>Your setting</span><i class="flow b"></i></div></div>
+        <p class="pay"></p>
+      </section>
+      <section class="panel"><h3>Compare two settings</h3><p class="cmp">Remember this setting, then move the slider or change an exception.</p><button class="btn line hold">Remember this setting</button></section>
+    </div><div>
+      <section class="panel"><h3>Exchanges and bridges</h3><p class="payers-more"></p><ul class="payers"></ul></section>
+      <section class="panel"><h3>Never exclude</h3><label for="safe">Team, market maker or partner wallets, one per line.</label><textarea id="safe" class="mono" rows="4" spellcheck="false"></textarea></section>
+    </div></div>
+
+    <section class="panel take"><h3>Take it with you</h3>
+      <div class="btns"><button class="btn save">All results</button><button class="btn line one" data-v="keep">Fine only</button><button class="btn line one" data-v="review">Review only</button><button class="btn line one" data-v="suspect">Suspect only</button><button class="btn line log">Decision log</button></div>
+      <div class="btns"><button class="btn line report">Report without addresses</button><button class="btn line card">Share image</button></div>
+      <div class="fields tree"><label>Token decimals<input id="decimals" inputmode="numeric" value="18"></label><button class="btn line merkle">Merkle tree for the claim contract</button></div>
+      <p class="tree-more" role="status"></p>
+    </section>
+
+    <h3 class="list-title">Every wallet, highest score first</h3>
+    <div class="fields who"><label>Your name for the decision log<input id="who" autocomplete="off" maxlength="60" placeholder="Optional"></label></div>
+    <div class="scroll"><table class="list"><thead><tr><th>Wallet</th><th>Score</th><th>Verdict</th><th>Main clue</th><th>Your decision</th><th></th></tr></thead><tbody></tbody></table></div>
     <button class="btn line more" hidden>Show more wallets</button>
+
   </section>
 </div>
+<dialog class="reply"><h3>Reply to an appeal</h3><p>Check the wallet yourself before you send this.</p><textarea rows="11" aria-label="Reply text"></textarea><div class="btns"><button class="btn copy">Copy the reply</button><button class="btn line shut">Close</button></div></dialog>
+<section class="print" aria-hidden="true"></section>

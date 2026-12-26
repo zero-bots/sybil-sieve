@@ -96,9 +96,9 @@
 <p>Ideas the open miners don’t use yet: sweeps back to one collector, transaction amounts that repeat, gaps between actions, and funding chains longer than two hops.</p>
 <h2 id="go-live">Go live</h2>
 <blockquote class="warn">
-<p>Sybil Sieve has no NetUID yet, so this section can’t be followed today. It is the command we run on our local chain.</p>
+<p>Sybil Sieve has no <span class="term" tabindex="0">NetUID<span role="tooltip">One market on Bittensor with its own rules, and the number that identifies it.</span></span> yet, so this section can’t be followed today. It is the command we run on our local chain.</p>
 </blockquote>
-<p>Add your function to <code>STRATEGIES</code> in <code>sybil_sieve/strategies.py</code> and to the <code>--strategy</code> choices in <code>neurons/miner.py</code>, register a hotkey, and start it:</p>
+<p>Add your function to <code>STRATEGIES</code> in <code>sybil_sieve/strategies.py</code> and to the <code>--strategy</code> choices in <code>neurons/miner.py</code>, register a <span class="term" tabindex="0">hotkey<span role="tooltip">The key a miner or validator signs with. One person can own several.</span></span>, and start it:</p>
 <pre tabindex="0"><code><span class="k">python</span> neurons/miner.py <span class="k">--netuid</span> &lt;N&gt; <span class="k">--network</span> test \
   <span class="k">--wallet.name</span> my-miner <span class="k">--wallet.hotkey</span> default \
   <span class="k">--port</span> <span class="m">8091</span> <span class="k">--external-ip</span> &lt;your public ip&gt; <span class="k">--strategy</span> my_model</code></pre>

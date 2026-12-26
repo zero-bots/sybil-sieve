@@ -4,7 +4,8 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { open } from "../../site/lib/puzzle.js";
 import { Replay, checkChain } from "../../site/lib/score.js";
-import { parse, scan } from "../../site/lib/scan-core.js";
+import { join, parse, scan } from "../../site/lib/scan-core.js";
+import { amounts, busyPayers, chain, hex, keccak, merkle, readList, split } from "../../site/lib/airdrop.js";
 
 const data = (f) => JSON.parse(readFileSync(new URL(`../../site/data/${f}`, import.meta.url)));
 
@@ -33,7 +34,7 @@ test("scanner reads an explorer export with quoted fields and odd headers", () =
     '"0x1","2024-01-01 10:00:00","0xF","0xA","1,000.5",0,Transfer\r\n0x2,2024-01-01 10:01:00,0xa,0xDEX,0,0.2,"Swap, exact"\n';
   const { txs, problems } = parse(csv);
   assert.equal(problems.length, 0);
-  assert.deepEqual(txs[0], { time: Date.UTC(2024, 0, 1, 10) / 1000, src: "0xf", dst: "0xa", amount: 1000.5, method: "transfer" });
+  assert.deepEqual(txs[0], { time: Date.UTC(2024, 0, 1, 10) / 1000, src: "0xf", dst: "0xa", amount: 1000.5, method: "transfer", plain: true });
   assert.equal(txs[1].method, "swap, exact");
   assert.ok(parse("a,b\n1,2").problems.length);
 });
@@ -45,4 +46,45 @@ test("scanner finds the planted farm in the sample file", () => {
   assert.ok(farm.length >= 20 && people.length >= 40);
   assert.ok(farm.filter((r) => r.p >= 0.5).length / farm.length > 0.9);
   assert.ok(people.filter((r) => r.p >= 0.5).length / people.length < 0.1);
+});
+
+const bytes = (s) => new TextEncoder().encode(s);
+test("keccak-256 matches known values, also across a block boundary", () => {
+  assert.equal(hex(keccak(bytes(""))), "0xc5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470");
+  assert.equal(hex(keccak(bytes("transfer(address,uint256)"))).slice(0, 10), "0xa9059cbb");
+  assert.equal(hex(keccak(bytes("a".repeat(136)))), "0xa6c4d403279fe3e0af03729caada8374b5ca54d8065329a3ebcaeb4b60aa386e");
+});
+
+test("merkle tree is the one OpenZeppelin's library builds", () => {
+  const list = Array.from({ length: 7 }, (_, i) => [`0x${String(i + 1).repeat(40)}`, BigInt(i + 1) * 10n ** 18n]);
+  const t = merkle(list);
+  assert.equal(t.tree[0], "0x523b47f85a2dc1f47afe58047e3c7faeb2564a957b34eed9c543ce8209696973");
+  assert.equal(merkle(list.slice(0, 1)).tree.length, 1);
+});
+
+test("lists: finds the wallet column, keeps Solana case, names the chain", () => {
+  const sol = "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU", evm = `0x${"Ab".repeat(20)}`;
+  assert.deepEqual(readList(`name,Wallet Address\nx,${evm}\ny,oops\n`), [evm.toLowerCase()]);
+  assert.deepEqual(readList(`${sol}\n${sol}`), [sol, sol]);
+  assert.equal(chain([sol]).name, "Solana");
+  assert.deepEqual(chain([evm, evm, sol]), { name: "EVM", others: 1 });
+  const { txs } = parse(`from,to,timestamp\n${sol},abc,1700000000`);
+  assert.equal(txs[0].src, sol);
+});
+
+test("an exchange that paid many people stops counting as a shared payer", () => {
+  const rows = ["from,to,timestamp,value,method"];
+  for (let i = 0; i < 8; i++) rows.push(`0xcex,0xw${i},${1700000000 + i * 9000},1,Transfer`, `0xw${i},0xapp${i},${1700003000 + i * 9000},0,do${i}`);
+  const { txs } = parse(rows.join("\n"));
+  assert.equal(scan(txs)[0].siblings, 7);
+  assert.equal(scan(txs, null, new Set(["0xcex"]))[0].siblings, 0);
+  assert.deepEqual(busyPayers(txs, scan(txs).map((r) => r.wallet)), [{ payer: "0xcex", wallets: 8, amounts: 1 }]);
+  assert.equal(join([txs, txs]).length, txs.length);
+});
+
+test("token split: the pool is never exceeded and excluded wallets get nothing", () => {
+  const part = { keep: 1, review: 0.5, suspect: 0 }, s = split(1000, { keep: 2, review: 2, suspect: 4 }, part);
+  assert.deepEqual([s.farmBefore, s.farmAfter, Math.round(s.keep), Math.round(s.review)], [500, 0, 333, 167]);
+  const got = amounts("1000.5", 6, [{ wallet: "a", verdict: "keep" }, { wallet: "b", verdict: "review" }, { wallet: "c", verdict: "suspect" }], part);
+  assert.deepEqual(got, [["a", 667000000n], ["b", 333500000n]]);
 });

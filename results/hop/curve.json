@@ -1,0 +1,150 @@
+{
+ "wallets": 30000,
+ "removed": 7837,
+ "curve": [
+  {
+   "at": 20,
+   "caught": 0.8898,
+   "wrong": 0.4609
+  },
+  {
+   "at": 25,
+   "caught": 0.8557,
+   "wrong": 0.3576
+  },
+  {
+   "at": 30,
+   "caught": 0.8293,
+   "wrong": 0.2996
+  },
+  {
+   "at": 35,
+   "caught": 0.82,
+   "wrong": 0.2814
+  },
+  {
+   "at": 40,
+   "caught": 0.7919,
+   "wrong": 0.2478
+  },
+  {
+   "at": 45,
+   "caught": 0.7682,
+   "wrong": 0.2219
+  },
+  {
+   "at": 50,
+   "caught": 0.7489,
+   "wrong": 0.2027
+  },
+  {
+   "at": 55,
+   "caught": 0.7253,
+   "wrong": 0.1874
+  },
+  {
+   "at": 60,
+   "caught": 0.6967,
+   "wrong": 0.1711
+  },
+  {
+   "at": 65,
+   "caught": 0.6653,
+   "wrong": 0.1539
+  },
+  {
+   "at": 70,
+   "caught": 0.6254,
+   "wrong": 0.1396
+  },
+  {
+   "at": 75,
+   "caught": 0.5857,
+   "wrong": 0.1235
+  },
+  {
+   "at": 80,
+   "caught": 0.5405,
+   "wrong": 0.1056
+  },
+  {
+   "at": 85,
+   "caught": 0.4788,
+   "wrong": 0.089
+  },
+  {
+   "at": 90,
+   "caught": 0.3778,
+   "wrong": 0.0622
+  },
+  {
+   "at": 95,
+   "caught": 0.2433,
+   "wrong": 0.0277
+  }
+ ],
+ "groups": {
+  "1 to 2 transactions": {
+   "kept": 2005,
+   "removed": 1177,
+   "wrong": 0.4564,
+   "caught": 0.8012
+  },
+  "3 to 9 transactions": {
+   "kept": 5947,
+   "removed": 4072,
+   "wrong": 0.3435,
+   "caught": 0.8301
+  },
+  "10 or more transactions": {
+   "kept": 13974,
+   "removed": 2433,
+   "wrong": 0.1068,
+   "caught": 0.5988
+  }
+ },
+ "months": {
+  "2021-09": {
+   "wallets": 8783,
+   "auc": 0.872,
+   "caught": 0.7049,
+   "wrong": 0.0768
+  },
+  "2021-10": {
+   "wallets": 4289,
+   "auc": 0.849,
+   "caught": 0.7913,
+   "wrong": 0.2077
+  },
+  "2021-11": {
+   "wallets": 6129,
+   "auc": 0.742,
+   "caught": 0.7241,
+   "wrong": 0.3043
+  },
+  "2021-12": {
+   "wallets": 3986,
+   "auc": 0.803,
+   "caught": 0.7528,
+   "wrong": 0.2425
+  },
+  "2022-01": {
+   "wallets": 2457,
+   "auc": 0.703,
+   "caught": 0.5303,
+   "wrong": 0.1697
+  },
+  "2022-02": {
+   "wallets": 2021,
+   "auc": 0.849,
+   "caught": 0.8496,
+   "wrong": 0.3075
+  },
+  "2022-03": {
+   "wallets": 2335,
+   "auc": 0.804,
+   "caught": 0.8139,
+   "wrong": 0.3307
+  }
+ }
+}
