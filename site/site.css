@@ -32,10 +32,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; z-index: 99; background: var(--ink); color: #fff; padding: 12px; }
 
 .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 14px max(24px, (100vw - 1280px) / 2); background: var(--bg); color: var(--fg); }
-.brand { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
-.mark { flex: none; fill: currentColor; overflow: visible; } .mark circle { fill: var(--coral); } .ink .mark, .foot .mark { color: var(--lime); }
+.brand { display: flex; gap: .22em; align-items: center; font-weight: 700; font-size: 1.85rem; line-height: 1; letter-spacing: -.04em; text-decoration: none; white-space: nowrap; }
+.mark { flex: none; width: .82em; height: .82em;   /* a little taller than the capital T, with strokes as thick as its stem */ fill: currentColor; overflow: visible; } .mark circle { fill: var(--coral); } .ink .mark, .foot .mark { color: var(--lime); }
 .brand:hover .mark circle { r: 128px; } .mark circle { transition: r .3s cubic-bezier(.2, .8, .3, 1.4); }
-.big-brand { font-size: 2.65rem; gap: 17px; letter-spacing: -.04em; }
+.big-brand { font-size: 3.4rem; }
 .nav { display: flex; gap: 26px; margin-left: auto; font-size: 1rem; font-weight: 500; }
 .nav a { text-decoration: none; padding: 8px 0; box-shadow: inset 0 0 0 currentColor; transition: box-shadow .2s; }
 .nav a:hover, .nav a[aria-current] { box-shadow: inset 0 -3px 0 currentColor; }
@@ -196,7 +196,7 @@ td.n { font-variant-numeric: tabular-nums; }
   .hero { align-items: start; } .hero .wrap { padding: 20px 0 330px; } .hero .lead { margin: 20px 0 22px; } .hero h1 { font-size: clamp(3.2rem, 16.5vw, 6rem); }
   .incident .wrap, .split, .clones, .round, .hundreds, .paths, .arena, .result { grid-template-columns: 1fr; }
   .hundreds { grid-template-columns: 1fr 1fr; gap: 20px; } .dots { gap: 3px; } .dots i { border-width: 1.5px; }
-  .bar { gap: 4px; } .social a { width: 36px; } .brand { font-size: 1.375rem; gap: 8px; } .bar .mark { width: 28px; height: 28px; } .big-brand { font-size: 2.65rem; gap: 17px; } .menu { margin-left: 6px; padding: 6px 14px; }
+  .bar { gap: 4px; } .social a { width: 36px; } .brand { font-size: 1.6rem; } .big-brand { font-size: 3.4rem; } .menu { margin-left: 6px; padding: 6px 14px; }
   .incident .plate { box-shadow: none; background: none; } .payout canvas { height: 120px; } .clones { gap: 32px; }
   .lens { display: flex; flex-direction: column; gap: 0; } .lens-view { order: -1; height: 52svh; top: 64px; z-index: 1; background: var(--bg); } .lens-steps section { min-height: 74vh; align-content: start; padding-top: 32px; }
   .tool { grid-template-columns: 1fr; } .tool:nth-child(even) .art { order: 0; }
@@ -259,7 +259,7 @@ html.big { font-size: 125%; }
 @media (max-width: 860px) { .claim-demo { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
 .langs { display: flex; flex-wrap: wrap; gap: 8px 24px; padding-block: 28px 0; } .langs a { text-decoration: none; padding: 6px 0; } .langs a:hover { text-decoration: underline; }
 .intro { max-width: 720px; margin-top: 24px; } .intro:is(:lang(ja), :lang(ko), :lang(zh)) :is(h1, h2) { letter-spacing: 0; line-height: 1.2; } .intro:is(:lang(ja), :lang(zh)) h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); } .intro:lang(ko) { word-break: keep-all; }
-@media (max-width: 480px) { html.big .bar { gap: 10px; padding-inline: 14px; } html.big .bar .social a { width: 34px; } html.big .bar .brand { gap: 8px; font-size: 1.05rem; } html.big .bar .menu { padding: 6px 12px; font-size: 1rem; } }
+@media (max-width: 480px) { html.big .bar { gap: 10px; padding-inline: 14px; } html.big .bar .social a { width: 34px; } html.big .bar .brand { font-size: 1.3rem; } html.big .bar .menu { padding: 6px 12px; font-size: 1rem; } }
 
 /* Docs: every page opens with its own moving grains, and a chute follows the reader */
 .scene { position: relative; overflow: hidden; margin-top: -1px; } body:has(.scene) .bar { --bg: var(--lime); }
