@@ -13,7 +13,7 @@ script: scan.js
   <p class="err" role="alert"></p>
   <div class="past" hidden><h3>Past scans on this device</h3><ul></ul><button class="btn line forget">Forget them</button></div>
   <section class="out" hidden>
-    <div class="head"><h2 class="sum"></h2><p class="lead sum-more"></p></div>
+    <div class="head"><h2 class="sum"></h2><p class="lead sum-more"></p><p class="people"></p></div>
     <canvas class="scanview" role="img" aria-label="Wallets grouped by shared payer or script. Coral ones score above the threshold."></canvas>
     <div class="slide"><label for="cut">Suspect from <output for="cut">50%</output> upward</label><input id="cut" type="range" min="20" max="95" step="5" value="50"></div>
     <div class="odds"><div><b class="caught"></b><span>of Hop’s removed wallets are caught at this setting</span></div><div><b class="wrong"></b><span>of the wallets Hop kept are flagged by mistake</span></div></div>
@@ -21,7 +21,7 @@ script: scan.js
 
     <div class="desk"><div>
       <section class="panel"><h3>Share the tokens</h3>
-        <div class="fields"><label>Tokens to give away<input id="pool" inputmode="decimal" value="1000000"></label><label>Review wallets get<select id="part-review"><option value="1">A full share</option><option value="0.5" selected>Half a share</option><option value="0">Nothing yet</option></select></label><label>Suspect wallets get<select id="part-suspect"><option value="0.5">Half a share</option><option value="0.25">A quarter</option><option value="0" selected>Nothing</option></select></label></div>
+        <div class="fields"><label>Tokens to give away<input id="pool" inputmode="decimal" value="1000000"></label><label>Review wallets get<select id="part-review"><option value="1">A full share</option><option value="0.5" selected>Half a share</option><option value="0.25">A quarter now</option><option value="0">Nothing yet</option></select></label><label>Suspect wallets get<select id="part-suspect"><option value="0.5">Half a share</option><option value="0.25">A quarter</option><option value="0" selected>Nothing</option></select></label></div>
         <div class="pour" aria-hidden="true"><div><span>No filter</span><i class="flow a"></i></div><div><span>Your setting</span><i class="flow b"></i></div></div>
         <p class="pay"></p>
       </section>
@@ -31,9 +31,15 @@ script: scan.js
       <section class="panel"><h3>Never exclude</h3><label for="safe">Team, market maker or partner wallets, one per line.</label><textarea id="safe" class="mono" rows="4" spellcheck="false"></textarea></section>
     </div></div>
 
+    <section class="panel use"><h3>What was the list for?</h3><p>See what the suspect wallets changed. The second file is read on your device too.</p>
+      <div class="fields"><label>Purpose<select id="use"><option value="rules">Sharing tokens: which rule pays farms least</option><option value="referrals">Referrals: who invited themselves</option><option value="votes">A vote: the result without suspects</option><option value="season">A points season or mint list: places without suspects</option><option value="funding">Quadratic funding: the match per project</option><option value="holders">Token holders: how many really hold it</option><option value="loops">Trading: money that goes back and forth</option></select></label><label class="btn line pick" hidden>Add the second file<input id="use-file" type="file" accept=".csv,.tsv,.txt,text/csv" hidden></label></div>
+      <p class="use-more" role="status"></p><div class="scroll"><table class="use-list"></table></div><button class="btn line use-save" hidden>Save this table</button>
+    </section>
+
     <section class="panel take"><h3>Take it with you</h3>
       <div class="btns"><button class="btn save">All results</button><button class="btn line one" data-v="keep">Fine only</button><button class="btn line one" data-v="review">Review only</button><button class="btn line one" data-v="suspect">Suspect only</button><button class="btn line log">Decision log</button></div>
-      <div class="btns"><button class="btn line report">Report without addresses</button><button class="btn line card">Share image</button></div>
+      <div class="btns"><label class="split-to">Reviewers<input id="people" placeholder="Ann, Ben" autocomplete="off"></label><button class="btn line queue">Share out the review list</button></div>
+      <div class="btns"><button class="btn line public">Public summary page</button><button class="btn line report">Report without addresses</button><button class="btn line card">Share image</button></div>
       <div class="fields tree"><label>Token decimals<input id="decimals" inputmode="numeric" value="18"></label><button class="btn line merkle">Merkle tree for the claim contract</button></div>
       <p class="tree-more" role="status"></p>
     </section>

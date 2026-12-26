@@ -5,6 +5,7 @@ import test from "node:test";
 import { open } from "../../site/lib/puzzle.js";
 import { Replay, checkChain } from "../../site/lib/score.js";
 import { join, parse, scan } from "../../site/lib/scan-core.js";
+import * as U from "../../site/lib/uses.js";
 import { amounts, busyPayers, chain, hex, keccak, merkle, readList, split } from "../../site/lib/airdrop.js";
 
 const data = (f) => JSON.parse(readFileSync(new URL(`../../site/data/${f}`, import.meta.url)));
@@ -87,4 +88,31 @@ test("token split: the pool is never exceeded and excluded wallets get nothing",
   assert.deepEqual([s.farmBefore, s.farmAfter, Math.round(s.keep), Math.round(s.review)], [500, 0, 333, 167]);
   const got = amounts("1000.5", 6, [{ wallet: "a", verdict: "keep" }, { wallet: "b", verdict: "review" }, { wallet: "c", verdict: "suspect" }], part);
   assert.deepEqual(got, [["a", 667000000n], ["b", 333500000n]]);
+});
+
+test("uses: one owner's wallets are found in referrals, votes, seasons, funding and holdings", () => {
+  const W = (n) => `0x${String(n).padStart(40, "0")}`, tx = (time, src, dst, amount, method, plain) => ({ time, src, dst, amount, method, plain }), txs = [];
+  for (let i = 1; i <= 12; i++) {
+    const farm = i <= 8;
+    txs.push(tx(i * 5000, farm ? W(99) : W(100 + i), W(i), farm ? 1 : i, "transfer", true), tx(i * 5000 + 900 * i, W(i), farm ? W(50) : W(200 + i), 0, farm ? "claim" : `go${i}`, false));
+  }
+  const res = scan(txs), o = U.owners(res), bad = new Set(res.filter((r) => r.p >= 0.5).map((r) => r.wallet));
+  assert.equal(bad.size, 8); assert.equal(new Set(o.values()).size, 5);
+  assert.deepEqual(U.referrals([2, 3, 9].map((n) => ({ wallet: W(n), by: W(1) })), o, bad), [{ referrer: W(1), invited: 3, suspect: 2, self: 2 }]);
+  const all = [...Array(12)].map((_, i) => ({ wallet: W(i + 1), choice: i < 8 ? "A" : "B", amount: 1 }));
+  assert.deepEqual(U.votes(all, bad), [{ choice: "A", before: 8, after: 0 }, { choice: "B", before: 4, after: 4 }]);
+  const f = U.funding(all, o);
+  assert.ok(Math.abs(f[0].before - 56 / 68) < 1e-9 && f[0].after < 1e-9 && Math.abs(f[1].after - 1) < 1e-9);
+  assert.equal(U.season(all, bad).filter((r) => r.after).length, 4);
+  assert.equal(U.holders(all, o).list[0].wallets, 8);
+  const r = U.rules(txs, res);
+  assert.ok(Math.abs(r[0].farm - 8 / 12) < 1e-9 && Math.abs(r[3].farm - 1 / 5) < 1e-9);
+});
+
+test("uses: reads the table, names a missing column, finds money that goes in circles", () => {
+  const a = `0x${"1".repeat(40)}`, b = `0x${"2".repeat(40)}`;
+  assert.deepEqual(U.readUse(`Voter,Choice,Votes\n${a},yes,"1,000"\nnobody,no,5\n`, ["choice", "amount"]).rows, [{ wallet: a, choice: "yes", amount: 1000 }]);
+  assert.match(U.readUse(`wallet\n${a}\n`, ["by"]).problem, /referrer/);
+  const l = U.loops([{ src: a, dst: b, amount: 10 }, { src: b, dst: a, amount: 9 }, { src: a, dst: "x", amount: 1 }]);
+  assert.equal(l.share, 0.9); assert.equal(l.pairs.length, 1);
 });

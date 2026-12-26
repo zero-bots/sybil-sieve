@@ -59,6 +59,7 @@ def values() -> dict[str, str]:
         run_rows="\n".join(row(m.replace("_", " ").capitalize(), f"{s:.3f}", pct(run["log"][-1]["weights"][i])) for i, (m, s) in enumerate(zip(run["miners"], skill))),
         agreement_rows="\n".join(row(pops[p], *(show(agree["agreement"][p][r]["mean"]) for r in (9, 19, 29, 39)), show(agree["agreement"][p][39]["low"])) for p in pops),
        
+        agree_low=show(min(v[39]["low"] for v in agree["agreement"].values())),
         d_exact=f"{mean['contribution|copied D 0.0'][1]:.0%}", d_noisy=f"{mean['contribution|copied D 0.1'][1]:.0%}",
         hop_wallets=f"{split['wallets']:,}", hop_small=f"{split['groups']['1 to 2 transactions']['wrong']:.0%}",
         curve_rows="\n".join(row(f"{r['at']}%", pct(r["caught"]), pct(r["wrong"])) for r in split["curve"] if r["at"] % 10 == 0),

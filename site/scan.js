@@ -1,6 +1,7 @@
 import { $, $$, calm, clamp, mix, stage, dot, random, el, load, root, LIME, CORAL, FOG } from "./lib/kit.js";
 import { join, norm, parse, scan } from "./lib/scan-core.js";
 import { amounts, busyPayers, chain, merkle, readList, split } from "./lib/airdrop.js";
+import * as U from "./lib/uses.js";
 import { place } from "./lib/puzzle.js";
 
 const MAX_BYTES = 40e6, PAGE = 20, PAST = "sieve.past", drop = $(".drop"), file = $("input[type=file]"), err = $(".err"), out = $(".out"), cut = $("#cut");
@@ -55,9 +56,10 @@ function render() {
   $("output[for=cut]").textContent = `${cut.value}%`;
   $(".sum").textContent = `${n.suspect} suspect, ${n.review} to review, ${n.keep} fine`;
   if (at) { $(".caught").textContent = pct(at.caught); $(".wrong").textContent = pct(at.wrong); }
-  $("tbody").replaceChildren(...res.slice(0, shown).map(row));
+  $(".list tbody").replaceChildren(...res.slice(0, shown).map(row));
   $(".more").hidden = res.length <= shown;
-  share(n); compare(); view.redraw();
+  share(n); compare(); useIt(); view.redraw();
+  $(".people").textContent = `${plural(res.length, "wallet")}, about ${num(new Set(U.owners(res, cut.value / 100).values()).size)} likely owners at this setting.`;
 }
 function row(r) {
   const v = verdict(r), pick = el("select", { ariaLabel: `Your decision for ${r.wallet}` }, ...[["", "By score"], ["keep", "Keep"], ["review", "Review later"], ["suspect", "Exclude"]].map(([value, textContent]) => el("option", { value, textContent })));
@@ -99,6 +101,7 @@ function compare() {
 function payers() {
   const top = busyPayers(txs, res.map((r) => r.wallet)).slice(0, 8);
   $(".payers-more").textContent = top.length ? "These addresses sent the first money to several wallets. Tick the ones you know are an exchange or a bridge, and they stop counting as a shared payer." : "No single address funded five or more of these wallets.";
+  if (res.length > 250 && top.some((p) => p.amounts > p.wallets / 4)) $(".payers-more").textContent += " Do this first: in a list this long, one unnamed exchange can make hundreds of strangers look linked.";
   $(".payers").replaceChildren(...top.map((p) => {
     const box = el("input", { type: "checkbox" });
     box.addEventListener("change", () => { box.checked ? ignore.add(p.payer) : ignore.delete(p.payer); score(false); });
@@ -106,6 +109,37 @@ function payers() {
   }));
 }
 $("#safe").addEventListener("input", () => { safe = lines("#safe"); if (res.length) render(); });
+
+/* What the list was for */
+const badOnes = () => new Set(res.filter((r) => verdict(r) === "suspect").map((r) => r.wallet));
+const USE = {
+  rules: { say: "How much of the pool suspect wallets would get under each rule, before you exclude anyone.", go: () => [["Rule", "Goes to suspects"], U.rules(txs, res, cut.value / 100).map((r) => [r.rule, pct(r.farm)])] },
+  referrals: { need: ["by"], say: "Add a CSV with a wallet and a referrer column.", go: (rows, o) => { const l = U.referrals(rows, o, badOnes()); return [["Referrer", "Invited", "Suspect", "Likely the same owner"], l.map((r) => [r.referrer, r.invited, r.suspect, r.self]), `${plural(l.filter((r) => r.self).length, "referrer")} of ${l.length} probably invited their own wallets.`]; } },
+  votes: { need: ["choice"], maybe: "amount", say: "Add a CSV with a wallet and a choice column. A votes column is optional.", go: (rows) => { const l = U.votes(rows, badOnes()), best = (k) => [...l].sort((a, b) => b[k] - a[k])[0].choice; return [["Choice", "As counted", "Without suspects"], l.map((r) => [r.choice, num(r.before), num(r.after)]), !l.some((r) => r.after) ? "Every vote in this file came from a suspect wallet." : best("before") === best("after") ? `“${best("before")}” leads either way.` : `“${best("before")}” leads as counted. “${best("after")}” leads without the suspects.`]; } },
+  season: { need: ["amount"], say: "Add a CSV with a wallet and a points column.", go: (rows) => { const l = U.season(rows, badOnes()), all = l.reduce((a, r) => a + r.points, 0), bad = l.filter((r) => !r.after).reduce((a, r) => a + r.points, 0); return [["Wallet", "Points", "Place", "Place without suspects"], l.map((r) => [r.wallet, num(r.points), r.before, r.after ?? "Suspect"]), `Suspects hold ${pct(all ? bad / all : 0)} of the points.`]; } },
+  funding: { need: ["choice", "amount"], say: "Add a CSV with wallet, project and amount columns.", go: (rows, o) => [["Project", "Share of the match", "With each owner counted once"], U.funding(rows, o).map((r) => [r.choice, pct(r.before), pct(r.after)])] },
+  holders: { need: ["amount"], say: "Add a CSV with a wallet and a balance column.", go: (rows, o) => { const h = U.holders(rows, o); return [["Holder", "Wallets", "Share of the balances"], h.list.map((r) => [r.wallet, r.wallets, `${(r.share * 100).toFixed(1)}%`]), `The ten largest wallets hold ${pct(h.top10)}. The ten largest likely owners hold ${pct(h.top10owners)}.`]; } },
+  loops: { say: "Uses the transaction export itself. Load the transfers of one token only, because amounts of different tokens can’t be added up.", go: () => { const l = U.loops(txs); return [["One side", "Other side", "Amount that came back"], l.pairs.map((p) => [p.a, p.b, num(p.amount)]), `${pct(l.share)} of all payments only went back and forth between two addresses. Market makers do this too.`]; } } };
+let extra = null, made = null;
+function useIt() {
+  const u = USE[$("#use").value], box = $(".use-list"), say = $(".use-more");
+  $(".pick").hidden = !u.need; box.replaceChildren(); $(".use-save").hidden = true; made = null; say.textContent = u.say;
+  if (!res.length || (u.need && extra === null)) return;
+  let rows = [];
+  if (u.need) {
+    let got = U.readUse(extra, u.maybe ? [...u.need, u.maybe] : u.need);
+    if (got.problem && u.maybe) got = U.readUse(extra, u.need);
+    if (got.problem) { say.textContent = got.problem; return; }
+    rows = got.rows;
+  }
+  const [head, body, note] = u.go(rows, U.owners(res, cut.value / 100));
+  made = [head, ...body]; say.textContent = [note ?? u.say, body.length > 30 ? "The first 30 rows are shown. The saved table has them all." : ""].filter(Boolean).join(" ");
+  box.replaceChildren(el("thead", {}, el("tr", {}, ...head.map((h) => el("th", { textContent: h })))), el("tbody", {}, ...body.slice(0, 30).map((r) => el("tr", {}, ...r.map((c) => el("td", { textContent: c, className: /^0x\w{30}/.test(c) ? "mono" : "" }))))));
+  $(".use-save").hidden = !body.length;
+}
+$("#use").addEventListener("change", () => { extra = null; useIt(); });
+$("#use-file").addEventListener("change", async (e) => { const f = e.target.files[0]; if (!f) return; if (f.size > MAX_BYTES) $(".use-more").textContent = "This file is over 40 MB, which is too much for a browser tab."; else { extra = await f.text(); useIt(); } e.target.value = ""; });
+$(".use-save").addEventListener("click", () => give(`${$("#use").value}.csv`, made.map((r) => r.map((c) => cell(String(c))).join(",")).join("\n")));
 
 /* Map */
 function layout(burst) {
@@ -174,6 +208,18 @@ $(".merkle").addEventListener("click", () => {
   const tree = merkle(rows);
   give("merkle.json", JSON.stringify(tree), "application/json");
   say.textContent = `${plural(rows.length, "wallet")} in the tree. Root: ${tree.tree[0]}. The file opens with OpenZeppelin’s StandardMerkleTree.`;
+});
+
+$(".queue").addEventListener("click", (e) => {
+  const names = $("#people").value.split(",").map((s) => s.trim()).filter(Boolean), todo = res.filter((r) => verdict(r) === "review");
+  if (!names.length || !todo.length) { e.target.textContent = names.length ? "Nothing to review" : "Type the names first"; setTimeout(() => { e.target.textContent = "Share out the review list"; }, 2500); return; }
+  give("review-queue.csv", ["reviewer,wallet,score,main_clue,decision,note", ...todo.map((r, i) => [cell(names[i % names.length]), cell(r.wallet), r.p, cell(reason(r)), "", ""].join(","))].join("\n"));
+});
+$(".public").addEventListener("click", () => {
+  const n = count(), at = curve.find((c) => c.at === Number(cut.value)), why = {};
+  res.filter((r) => verdict(r) === "suspect").forEach((r) => { const k = decided.has(r.wallet) ? "Marked by a person" : { FUNDING_TREE: "Shared payer and similar amount", SAME_SCRIPT: "Same steps as other wallets", SAME_SLOT: "Started at the same moment" }[r.reason] ?? "Other"; why[k] = (why[k] ?? 0) + 1; });
+  const line = ([a, b]) => `<tr><th>${a}</th><td>${b}</td></tr>`, part = (a) => `<table>${a.map(line).join("")}</table>`;
+  give("public-summary.html", `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>How we checked the wallet list</title><style>body{font:18px/1.5 system-ui,sans-serif;max-width:680px;margin:48px auto;padding:0 20px;background:#F5F8EC;color:#0B0D10}table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 0;border-bottom:1px solid #0B0D1030}td{text-align:right}</style><h1>How we checked the wallet list</h1><p>Checked on ${stamp.slice(0, 10)}. This page holds totals only and names no wallet.</p>${part([["Wallets checked", num(res.length)], ["Kept", num(n.keep)], ["Still being reviewed", num(n.review)], ["Held back", num(n.suspect)], ["Changed by a person", num(new Set(log.map((l) => l.wallet)).size)]])}<h2>Why wallets were held back</h2>${part(Object.entries(why))}<h2>How often the check is wrong</h2><p>${at ? `On 30,000 real wallets from an earlier airdrop, this setting caught ${pct(at.caught)} of the wallets that team removed and wrongly flagged ${pct(at.wrong)} of those it kept.` : "The check makes mistakes."} If your wallet was held back, write to us and a person will look at it.</p></html>`, "text/html");
 });
 
 /* Report and image: totals only */

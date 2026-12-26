@@ -44,6 +44,22 @@ The main clue tells you why, for example “Same steps as 13 wallets”. As you 
 - **Compare.** Remember one setting, change something, and see how many wallets moved.
 - **Write a reply.** For a wallet that was held back, you get a draft answer that names the clue and says what would clear it up.
 
+## See what it changed
+
+Choose what the list was for, and add a second CSV where one is needed.
+
+| Purpose | Second file needs | You get |
+|---|---|---|
+| Sharing tokens | Nothing | What farms would get under four rules: per wallet, by days active, by apps used, or per likely owner |
+| Referrals | wallet, referrer | Who probably invited their own wallets |
+| A vote | wallet, choice, and votes if they differ | The result with and without suspects |
+| Points season or mint list | wallet, points | Places with and without suspects |
+| Quadratic funding | wallet, project, amount | Each project’s share of the match when one owner counts once |
+| Token holders | wallet, balance | How much the ten largest likely owners hold |
+| Trading | Nothing. Load the transfers of one token | How much money only went back and forth |
+
+Above the map you also see about how many owners are behind the wallets. It merges suspects who share a payer or the same steps, so it is an estimate.
+
 ## Take it with you
 
 | Download | What is in it |
@@ -51,6 +67,8 @@ The main clue tells you why, for example “Same steps as 13 wallets”. As you 
 | Results | Wallet, score, verdict, who decided, main clue. All wallets or one verdict |
 | Decision log | Every change made by hand |
 | Report | Totals, settings and error rates, with no address. Save it as a PDF from the print window |
+| Review queue | The review wallets, shared out between the reviewers you name |
+| Public summary page | A page for your community: totals, reasons and error rates, with no address |
 | Share image | One percentage and no address |
 | Merkle tree | Address and amount for every paid wallet, in the format of OpenZeppelin’s `StandardMerkleTree`. EVM addresses only |
 

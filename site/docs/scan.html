@@ -116,6 +116,55 @@
 <li><strong>Compare.</strong> Remember one setting, change something, and see how many wallets moved.</li>
 <li><strong>Write a reply.</strong> For a wallet that was held back, you get a draft answer that names the clue and says what would clear it up.</li>
 </ul>
+<h2 id="see-what-it-changed">See what it changed</h2>
+<p>Choose what the list was for, and add a second CSV where one is needed.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Purpose</th>
+<th>Second file needs</th>
+<th>You get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sharing tokens</td>
+<td>Nothing</td>
+<td>What farms would get under four rules: per wallet, by days active, by apps used, or per likely owner</td>
+</tr>
+<tr>
+<td>Referrals</td>
+<td>wallet, referrer</td>
+<td>Who probably invited their own wallets</td>
+</tr>
+<tr>
+<td>A vote</td>
+<td>wallet, choice, and votes if they differ</td>
+<td>The result with and without suspects</td>
+</tr>
+<tr>
+<td>Points season or mint list</td>
+<td>wallet, points</td>
+<td>Places with and without suspects</td>
+</tr>
+<tr>
+<td>Quadratic funding</td>
+<td>wallet, project, amount</td>
+<td>Each project’s share of the match when one owner counts once</td>
+</tr>
+<tr>
+<td>Token holders</td>
+<td>wallet, balance</td>
+<td>How much the ten largest likely owners hold</td>
+</tr>
+<tr>
+<td>Trading</td>
+<td>Nothing. Load the transfers of one token</td>
+<td>How much money only went back and forth</td>
+</tr>
+</tbody>
+</table></div>
+<p>Above the map you also see about how many owners are behind the wallets. It merges suspects who share a payer or the same steps, so it is an estimate.</p>
 <h2 id="take-it-with-you">Take it with you</h2>
 <div class="scroll"><table>
 <thead>
@@ -136,6 +185,14 @@
 <tr>
 <td>Report</td>
 <td>Totals, settings and error rates, with no address. Save it as a PDF from the print window</td>
+</tr>
+<tr>
+<td>Review queue</td>
+<td>The review wallets, shared out between the reviewers you name</td>
+</tr>
+<tr>
+<td>Public summary page</td>
+<td>A page for your community: totals, reasons and error rates, with no address</td>
 </tr>
 <tr>
 <td>Share image</td>
@@ -166,7 +223,7 @@ for (const [i, [address, amount]] of tree.entries()) console.log(address, amount
 <li>Two wallets count as starting together within about 30 seconds.</li>
 <li>The map shows the 500 highest scores. The table and download hold all of them.</li>
 <li>Files up to 40 MB are accepted.</li>
-</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/scan.md">Improve this page</a><a href="api.html">Next: API and other tools</a></div></article><aside class="toc" aria-label="On this page"><a href="#prepare-the-file">Prepare the file</a><a href="#read-the-result">Read the result</a><a href="#decide">Decide</a><a href="#take-it-with-you">Take it with you</a><a href="#from-the-command-line">From the command line</a><a href="#how-far-to-trust-it">How far to trust it</a></aside></div>
+</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/scan.md">Improve this page</a><a href="api.html">Next: API and other tools</a></div></article><aside class="toc" aria-label="On this page"><a href="#prepare-the-file">Prepare the file</a><a href="#read-the-result">Read the result</a><a href="#decide">Decide</a><a href="#see-what-it-changed">See what it changed</a><a href="#take-it-with-you">Take it with you</a><a href="#from-the-command-line">From the command line</a><a href="#how-far-to-trust-it">How far to trust it</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

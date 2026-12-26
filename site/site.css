@@ -233,3 +233,7 @@ dialog { border: 0; border-radius: 28px; padding: 30px; width: min(640px, 100% -
 @page { margin: 18mm 16mm; }
 .term > span { background: var(--lime, #C6FF3D); color: #0B0D12; }
 @media print { @page { margin: 12mm 16mm; } .print { font-size: 12px; } .print td, .print th { padding-block: 5px !important; } .print h2, .print h3 { margin-block: 12px 4px !important; break-after: avoid; } }
+.use, .use .scroll { min-width: 0; } .use-list { width: 100%; } .use-list td.mono { white-space: nowrap; } .use select { max-width: 100%; } .pick { align-self: end; cursor: pointer; } .people { font-weight: 500; font-size: 20px; margin-top: 12px; }
+.split-to { display: flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; } .split-to input { min-height: 48px; width: 180px; padding: 0 14px; border: 2px solid #0B0D1033; border-radius: 14px; background: var(--bg); font: inherit; }
+.fields #use { width: min(460px, 100%); }
+.fields label { min-width: 0; max-width: 100%; } .use .fields { width: 100%; }
