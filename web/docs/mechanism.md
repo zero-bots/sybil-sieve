@@ -1,5 +1,5 @@
 # How pay works
-A miner is paid for how much better the combined answer is with it than without it. Copies add nothing, so they earn nothing.
+A miner is paid for how much better the combined answer is with it than without it. Copies add almost nothing, so they earn almost nothing.
 
 {figure:flow}
 

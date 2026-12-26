@@ -32,7 +32,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 16px; top: 16px; z-index: 99; background: var(--ink); color: #fff; padding: 12px; }
 
 .bar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 28px; padding: 14px max(24px, (100vw - 1280px) / 2); background: var(--bg); color: var(--fg); }
-.brand { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 1.25rem; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
+.brand { display: flex; gap: 10px; align-items: center; font-weight: 700; font-size: 1.5rem; line-height: 1; letter-spacing: -.03em; text-decoration: none; white-space: nowrap; }
+.mark { flex: none; fill: currentColor; overflow: visible; } .mark circle { fill: var(--coral); } .ink .mark, .foot .mark { color: var(--lime); }
+.brand:hover .mark circle { r: 128px; } .mark circle { transition: r .3s cubic-bezier(.2, .8, .3, 1.4); }
+.big-brand { font-size: 2.65rem; gap: 17px; letter-spacing: -.04em; }
 .nav { display: flex; gap: 26px; margin-left: auto; font-size: 1rem; font-weight: 500; }
 .nav a { text-decoration: none; padding: 8px 0; box-shadow: inset 0 0 0 currentColor; transition: box-shadow .2s; }
 .nav a:hover, .nav a[aria-current] { box-shadow: inset 0 -3px 0 currentColor; }
@@ -180,7 +183,7 @@ td.n { font-variant-numeric: tabular-nums; }
 .next { display: flex; justify-content: space-between; gap: 20px; margin-top: 72px !important; border-top: 2px solid var(--rule); padding-top: 22px; font-weight: 700; }
 
 .foot { --fg: #F2F4F7; --bg: var(--ink); --soft: #A9B2C0; --rule: #FFFFFF26; background: var(--bg); color: var(--fg); padding: 80px 0 0; overflow: hidden; }
-.foot-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.25fr; gap: 40px; } .foot-lead { display: grid; gap: 18px; } .foot-lead p { max-width: 26em; color: var(--soft); }
+.foot-grid { display: grid; grid-template-columns: 1.7fr 1fr 1fr 1.25fr; gap: 40px; } .foot-lead { display: grid; gap: 18px; align-content: start; } .foot-lead p { max-width: 26em; color: var(--soft); }
 .foot h2 { font-size: 1.0625rem; letter-spacing: 0; margin-bottom: 10px; line-height: 1.3; } .foot-grid a { display: block; padding: 6px 0; text-decoration: none; overflow-wrap: anywhere; } .foot-grid a:hover { text-decoration: underline; }
 .foot-end { padding-top: 48px; } .foot-end p { font-size: 0.9375rem; color: var(--soft); } .foot-sieve { width: 100%; height: 170px; margin-top: 20px; }
 
@@ -193,7 +196,7 @@ td.n { font-variant-numeric: tabular-nums; }
   .hero { align-items: start; } .hero .wrap { padding: 20px 0 330px; } .hero .lead { margin: 20px 0 22px; } .hero h1 { font-size: clamp(3.2rem, 16.5vw, 6rem); }
   .incident .wrap, .split, .clones, .round, .hundreds, .paths, .arena, .result { grid-template-columns: 1fr; }
   .hundreds { grid-template-columns: 1fr 1fr; gap: 20px; } .dots { gap: 3px; } .dots i { border-width: 1.5px; }
-  .bar { gap: 4px; } .social a { width: 36px; } .brand { font-size: 1.125rem; gap: 9px; } .menu { margin-left: 6px; padding: 6px 14px; }
+  .bar { gap: 4px; } .social a { width: 36px; } .brand { font-size: 1.375rem; gap: 8px; } .bar .mark { width: 28px; height: 28px; } .big-brand { font-size: 2.65rem; gap: 17px; } .menu { margin-left: 6px; padding: 6px 14px; }
   .incident .plate { box-shadow: none; background: none; } .payout canvas { height: 120px; } .clones { gap: 32px; }
   .lens { display: flex; flex-direction: column; gap: 0; } .lens-view { order: -1; height: 52svh; top: 64px; z-index: 1; background: var(--bg); } .lens-steps section { min-height: 74vh; align-content: start; padding-top: 32px; }
   .tool { grid-template-columns: 1fr; } .tool:nth-child(even) .art { order: 0; }

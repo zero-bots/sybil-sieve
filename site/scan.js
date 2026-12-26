@@ -236,8 +236,8 @@ $(".report").addEventListener("click", () => {
 });
 $(".card").addEventListener("click", async () => {
   const n = count(), c = el("canvas", { width: 1200, height: 630 }), x = c.getContext("2d"), logo = new Image(), font = (px, w = 700) => { x.font = `${w} ${px}px "Space Grotesk", sans-serif`; };
-  logo.src = `${root}assets/logo-512.png`; await Promise.all([logo.decode(), document.fonts.ready]);
-  x.fillStyle = LIME; x.fillRect(0, 0, 1200, 630); x.drawImage(logo, 64, 56, 56, 56); x.fillStyle = "#0B0D10"; font(28); x.fillText($(".brand").textContent.trim(), 138, 94);
+  logo.src = `${root}assets/mark-512.png`; await Promise.all([logo.decode(), document.fonts.ready]);
+  x.fillStyle = LIME; x.fillRect(0, 0, 1200, 630); x.drawImage(logo, 64, 56, 56, 56); x.fillStyle = "#0B0D10"; font(40); x.fillText($(".brand").textContent.trim(), 136, 98);
   font(168); x.fillText(pct(n.suspect / res.length), 56, 330); font(44, 500); x.fillText("of this wallet list", 64, 404); x.fillText("looks like wallet farms", 64, 458);
   font(24, 500); x.fillText(`${num(res.length)} wallets checked. A score is a reason to look, not proof.`, 64, 562);
   const side = Math.ceil(Math.sqrt(100)), farm = Math.round((n.suspect / res.length) * 100);

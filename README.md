@@ -1,4 +1,4 @@
-<img src="site/assets/logo-512.png" width="96" alt="Thresh logo">
+<img src="site/assets/mark-512.png" width="96" alt="Thresh logo">
 
 # Thresh
 
