@@ -49,7 +49,7 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
      batches) the shipped graph miner reaches a mean AUC of **0.798**, above 0.5 in 59 of 60 batches, with nothing
      tuned. It also flags 20.3% of the wallets that kept their airdrop, so it can't exclude wallets by itself.
      [results/hop/HOP.md](results/hop/HOP.md). Error rates at every threshold: [CURVE.md](results/hop/CURVE.md). Wallets with only one or two
-     transactions are flagged by mistake far more often (45.6% at the 50% line).
+     transactions are flagged by mistake far more often (44.0% at the 50% line with the model the scanner uses).
    - **First check on real BNB Chain data.** Three windows of real USDT transfers (600 wallets each, public
      RPC reads only), with a label held back until later: did the wallet sweep funds to a shared collector? Our
      heuristics scored **worse than a coin flip** (AUC 0.25-0.46) on all three, so real data is much harder than

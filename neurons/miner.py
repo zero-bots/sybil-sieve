@@ -36,7 +36,7 @@ def parse():
     ap.add_argument("--wallet.path", dest="wallet_path", default=None)
     ap.add_argument("--port", type=int, default=8091)
     ap.add_argument("--external-ip", default=None, help="IP published on chain (required unless --no-serve)")
-    ap.add_argument("--strategy", default="graph", choices=["graph", "baseline"])
+    ap.add_argument("--strategy", default="graph", choices=["crowd", "graph", "baseline"])
     ap.add_argument("--model", type=Path, default=None, help="your own file with predict(addresses, txs), used instead of --strategy")
     ap.add_argument("--no-serve", action="store_true", help="skip the ServeAxon transaction (already published)")
     return ap.parse_args()

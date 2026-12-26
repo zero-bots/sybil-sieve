@@ -46,7 +46,10 @@ def values() -> dict[str, str]:
     after = json.loads((RES / "hop" / "after.json").read_text())
     main_rule = after["rules"]["3 to 50"]
     l0 = json.loads((RES / "l0" / "summary.json").read_text())
+    crowd = json.loads((RES / "crowd.json").read_text())
     return dict(
+        crowd_rows="\n".join(row(who, label, f"{v['auc']:.3f}", pct(v["listed"]), pct(v["others"])) for key, who in (("hop", "Hop"), ("l0", "LayerZero")) for k, label in (("before", "Graph"), ("after", "Graph with the correction")) for v in [crowd[key]["held_out"][k]]),
+        crowd_before=pct(crowd["l0"]["held_out"]["before"]["others"]), crowd_wrong=pct(crowd["l0"]["held_out"]["after"]["others"]),
         after_wallets=f"{after['kept_wallets_that_got_hop']:,}", after_auc=f"{main_rule['auc']:.3f}", after_low=f"{main_rule['auc_interval'][0]:.3f}", after_high=f"{main_rule['auc_interval'][1]:.3f}", after_count=f"{main_rule['count_only']:.3f}",
         after_rows="\n".join(row(b["score"].capitalize(), f"{b['wallets']:,}", pct(b["gathered"])) for b in main_rule["bands"]),
         l0_wallets=f"{l0['wallets']:,}", l0_auc=f"{l0['auc']['graph']['mean']:.3f}", l0_low="{0:.3f}".format(l0["auc"]["graph"]["interval"][0]), l0_high="{1:.3f}".format(*l0["auc"]["graph"]["interval"]),

@@ -82,7 +82,7 @@ def scan(txs: list[dict], wallets: list[str] | None = None, exchanges: set[str] 
                            program="system" if plain else t["dst"], action="transfer" if plain else t["method"]))
     mapped.sort(key=lambda t: t["slot"])
     ws = list(dict.fromkeys(map(norm, wallets) if wallets else (t["src"] for t in mapped if t["program"] != "system")))
-    p, why = baseline.predict(ws, mapped, two_hop=True)
+    p, why = baseline.predict(ws, mapped, two_hop=True, crowd=True)
     return sorted((dict(wallet=w, score=p[w], clue=why[w]) for w in ws), key=lambda r: -r["score"])
 
 

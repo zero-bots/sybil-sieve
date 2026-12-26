@@ -102,7 +102,7 @@
 </table></div>
 <p><span class="term" tabindex="0">AUC<span role="tooltip">The chance that a random farm wallet scores higher than a random real one. 0.5 is guessing and 1 is perfect.</span></span> 0.5 is a coin flip. The last row only counts transactions: farm wallets often do little, which explains part of the signal. Hop’s list is a set of decisions and not proof. <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/hop/HOP.md">Method and limits</a></p>
 <h3 id="at-each-threshold">At each threshold</h3>
-<p>A stricter line catches fewer farms and hits fewer real people. The scanner shows this row as you move its slider.</p>
+<p>A stricter line catches fewer farms and hits fewer real people. The scanner shows this row as you move its slider. This table and the two below use the scanner’s model, which has <a href="#a-fix-for-busy-chains">the crowd correction</a>.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -114,48 +114,48 @@
 <tbody>
 <tr>
 <td>20%</td>
-<td>89.0%</td>
-<td>46.1%</td>
+<td>87.9%</td>
+<td>41.1%</td>
 </tr>
 <tr>
 <td>30%</td>
-<td>82.9%</td>
-<td>30.0%</td>
+<td>81.1%</td>
+<td>26.3%</td>
 </tr>
 <tr>
 <td>40%</td>
-<td>79.2%</td>
-<td>24.8%</td>
+<td>77.4%</td>
+<td>22.6%</td>
 </tr>
 <tr>
 <td>50%</td>
-<td>74.9%</td>
-<td>20.3%</td>
+<td>72.8%</td>
+<td>18.3%</td>
 </tr>
 <tr>
 <td>60%</td>
-<td>69.7%</td>
-<td>17.1%</td>
+<td>67.4%</td>
+<td>15.8%</td>
 </tr>
 <tr>
 <td>70%</td>
-<td>62.5%</td>
-<td>14.0%</td>
+<td>60.1%</td>
+<td>12.9%</td>
 </tr>
 <tr>
 <td>80%</td>
-<td>54.0%</td>
-<td>10.6%</td>
+<td>51.4%</td>
+<td>9.7%</td>
 </tr>
 <tr>
 <td>90%</td>
-<td>37.8%</td>
-<td>6.2%</td>
+<td>34.4%</td>
+<td>5.5%</td>
 </tr>
 </tbody>
 </table></div>
 <h3 id="quiet-wallets-are-hit-harder">Quiet wallets are hit harder</h3>
-<p>Both tables below use the 50% line.</p>
+<p>Both tables use the 50% line.</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -169,20 +169,20 @@
 <tr>
 <td>1 to 2 transactions</td>
 <td>2,005</td>
-<td>45.6%</td>
-<td>80.1%</td>
+<td>44.0%</td>
+<td>79.8%</td>
 </tr>
 <tr>
 <td>3 to 9 transactions</td>
 <td>5,947</td>
-<td>34.4%</td>
-<td>83.0%</td>
+<td>32.0%</td>
+<td>81.2%</td>
 </tr>
 <tr>
 <td>10 or more transactions</td>
 <td>13,974</td>
-<td>10.7%</td>
-<td>59.9%</td>
+<td>8.9%</td>
+<td>56.6%</td>
 </tr>
 </tbody>
 </table></div>
@@ -201,51 +201,51 @@
 <tr>
 <td>2021-09</td>
 <td>8,783</td>
-<td>0.872</td>
-<td>70.5%</td>
-<td>7.7%</td>
+<td>0.878</td>
+<td>66.9%</td>
+<td>4.9%</td>
 </tr>
 <tr>
 <td>2021-10</td>
 <td>4,289</td>
-<td>0.849</td>
-<td>79.1%</td>
-<td>20.8%</td>
+<td>0.851</td>
+<td>77.0%</td>
+<td>19.1%</td>
 </tr>
 <tr>
 <td>2021-11</td>
 <td>6,129</td>
 <td>0.742</td>
-<td>72.4%</td>
-<td>30.4%</td>
+<td>70.2%</td>
+<td>28.3%</td>
 </tr>
 <tr>
 <td>2021-12</td>
 <td>3,986</td>
-<td>0.803</td>
-<td>75.3%</td>
-<td>24.2%</td>
+<td>0.802</td>
+<td>73.3%</td>
+<td>23.0%</td>
 </tr>
 <tr>
 <td>2022-01</td>
 <td>2,457</td>
-<td>0.703</td>
+<td>0.708</td>
 <td>53.0%</td>
-<td>17.0%</td>
+<td>15.7%</td>
 </tr>
 <tr>
 <td>2022-02</td>
 <td>2,021</td>
-<td>0.849</td>
-<td>85.0%</td>
-<td>30.8%</td>
+<td>0.846</td>
+<td>84.2%</td>
+<td>30.2%</td>
 </tr>
 <tr>
 <td>2022-03</td>
 <td>2,335</td>
-<td>0.804</td>
-<td>81.4%</td>
-<td>33.1%</td>
+<td>0.805</td>
+<td>80.7%</td>
+<td>31.6%</td>
 </tr>
 </tbody>
 </table></div>
@@ -449,6 +449,51 @@
 </tbody>
 </table></div>
 <p>The ranking holds: 0.774, close to Hop. <strong>The cut-off doesn’t.</strong> At 50% the graph miner flags 71.8% of the wallets that weren’t listed. On a busy chain thousands of strangers start in the same half minute, and it reads that as a clue. On a quarter of the batches, leaving out the same-moment clue cut the wrongly flagged wallets from 77% to 28%. The script clue alone stays usable: it catches 48.0% and wrongly flags 7.6%.</p>
+<h3 id="a-fix-for-busy-chains">A fix for busy chains</h3>
+<p>The scanner and the <code>crowd</code> miner now ask whether a moment was busier than the minutes around it. A wallet gets the same-moment clue only for neighbours beyond what strangers would give there: the local rate plus two standard deviations.</p>
+<p>We picked those two settings on half of the batches from both airdrops. These are the other half, 15,000 wallets each:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Airdrop</th>
+<th>Model</th>
+<th>AUC</th>
+<th>Listed or removed wallets flagged</th>
+<th>Other wallets flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hop</td>
+<td>Graph</td>
+<td>0.800</td>
+<td>75.7%</td>
+<td>21.3%</td>
+</tr>
+<tr>
+<td>Hop</td>
+<td>Graph with the correction</td>
+<td>0.800</td>
+<td>73.9%</td>
+<td>19.3%</td>
+</tr>
+<tr>
+<td>LayerZero</td>
+<td>Graph</td>
+<td>0.765</td>
+<td>90.8%</td>
+<td>70.0%</td>
+</tr>
+<tr>
+<td>LayerZero</td>
+<td>Graph with the correction</td>
+<td>0.771</td>
+<td>76.3%</td>
+<td>30.9%</td>
+</tr>
+</tbody>
+</table></div>
+<p>It gives up some catches to stop hitting strangers. On LayerZero three wallets in ten are still wrongly flagged, so the score remains a reason to look closer. On our invented batches, where crowds are rare, the correction makes the miner slightly worse. That is why <code>graph</code> is still the default miner, and <code>crowd</code> is a choice.</p>
 <blockquote>
 <p><strong>What isn’t clean here.</strong> LayerZero’s repository is gone, so we read a public copy of the list. Farmers who were never caught count as honest in this test.</p>
 </blockquote>

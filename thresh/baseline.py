@@ -9,10 +9,19 @@ import bisect
 import math
 from collections import defaultdict
 
+NEAR, AROUND = 3, 15   # slots either side: the same moment, and the neighbourhood it is compared with
 REASONS = ("FUNDING_TREE", "SAME_SCRIPT", "SAME_SLOT", "HUMAN_DIVERSE")
 
 
-def features(addresses: list[str], txs: list[dict], two_hop: bool = False) -> dict[str, dict]:
+def unusual(slots: list[int], s: int, near: int) -> float:
+    """Neighbours beyond what this stretch of time would give strangers: the local rate plus two standard deviations."""
+    lo, hi = max(slots[0], s - AROUND), min(slots[-1], s + AROUND)
+    around = bisect.bisect_right(slots, hi) - bisect.bisect_left(slots, lo) - 1
+    chance = around * (min(slots[-1], s + NEAR) - max(slots[0], s - NEAR) + 1) / (hi - lo + 1)
+    return max(0.0, near - chance - 2 * math.sqrt(chance))
+
+
+def features(addresses: list[str], txs: list[dict], two_hop: bool = False, crowd: bool = False) -> dict[str, dict]:
     targets = set(addresses)
     first_in: dict[str, dict] = {}
     outs: dict[str, list[dict]] = defaultdict(list)
@@ -54,14 +63,16 @@ def features(addresses: list[str], txs: list[dict], two_hop: bool = False) -> di
         same_slot = 0
         if w in first_act:
             s = first_act[w]
-            same_slot = bisect.bisect_right(slots, s + 3) - bisect.bisect_left(slots, s - 3) - 1
+            same_slot = bisect.bisect_right(slots, s + NEAR) - bisect.bisect_left(slots, s - NEAR) - 1
+            if crowd:  # on a busy chain strangers also act in the same moment
+                same_slot = unusual(slots, s, same_slot)
         diversity = len(set(scripts[w])) / max(1, len(scripts[w]))
         feats[w] = dict(siblings=sib, same_script=same_script, same_slot=same_slot, diversity=diversity)
     return feats
 
 
-def predict(addresses: list[str], txs: list[dict], two_hop: bool = False, only: str | None = None):
-    feats = features(addresses, txs, two_hop=two_hop)
+def predict(addresses: list[str], txs: list[dict], two_hop: bool = False, only: str | None = None, crowd: bool = False):
+    feats = features(addresses, txs, two_hop=two_hop, crowd=crowd)
     preds, reasons = {}, {}
     for w, f in feats.items():
         parts = {

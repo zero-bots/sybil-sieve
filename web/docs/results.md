@@ -13,7 +13,7 @@ AUC 0.5 is a coin flip. The last row only counts transactions: farm wallets ofte
 
 ### At each threshold
 
-A stricter line catches fewer farms and hits fewer real people. The scanner shows this row as you move its slider.
+A stricter line catches fewer farms and hits fewer real people. The scanner shows this row as you move its slider. This table and the two below use the scanner’s model, which has [the crowd correction](#a-fix-for-busy-chains).
 
 | Suspect from | Removed wallets caught | Kept wallets flagged |
 |---|---|---|
@@ -21,7 +21,7 @@ A stricter line catches fewer farms and hits fewer real people. The scanner show
 
 ### Quiet wallets are hit harder
 
-Both tables below use the 50% line.
+Both tables use the 50% line.
 
 | What the wallet had done | Kept wallets | Kept wallets flagged | Removed wallets caught |
 |---|---|---|---|
@@ -76,6 +76,18 @@ Hop could be a lucky case. So we ran the unchanged miners on {l0_wallets} other 
 {l0_rows}
 
 The ranking holds: {l0_auc}, close to Hop. **The cut-off doesn’t.** At 50% the graph miner flags {l0_wrong} of the wallets that weren’t listed. On a busy chain thousands of strangers start in the same half minute, and it reads that as a clue. On a quarter of the batches, leaving out the same-moment clue cut the wrongly flagged wallets from 77% to 28%. The script clue alone stays usable: it catches {l0_script_caught} and wrongly flags {l0_script_wrong}.
+
+### A fix for busy chains
+
+The scanner and the `crowd` miner now ask whether a moment was busier than the minutes around it. A wallet gets the same-moment clue only for neighbours beyond what strangers would give there: the local rate plus two standard deviations.
+
+We picked those two settings on half of the batches from both airdrops. These are the other half, 15,000 wallets each:
+
+| Airdrop | Model | AUC | Listed or removed wallets flagged | Other wallets flagged |
+|---|---|---|---|---|
+{crowd_rows}
+
+It gives up some catches to stop hitting strangers. On LayerZero three wallets in ten are still wrongly flagged, so the score remains a reason to look closer. On our invented batches, where crowds are rare, the correction makes the miner slightly worse. That is why `graph` is still the default miner, and `crowd` is a choice.
 
 > **What isn’t clean here.** LayerZero’s repository is gone, so we read a public copy of the list. Farmers who were never caught count as honest in this test.
 

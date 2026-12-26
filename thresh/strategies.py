@@ -7,9 +7,9 @@ import random
 from . import baseline
 
 
-def honest(two_hop: bool):
+def honest(two_hop: bool, crowd: bool = False):
     def f(addresses, txs):
-        return baseline.predict(addresses, txs, two_hop=two_hop)
+        return baseline.predict(addresses, txs, two_hop=two_hop, crowd=crowd)
     return f
 
 
@@ -41,6 +41,7 @@ def inverted(addresses, txs):
 
 
 STRATEGIES = {
+    "crowd": honest(True, True),  # graph, with the same-moment clue measured against how busy that moment was
     "graph": honest(True),       # baseline + 2-hop funding roots + fuzzy script match
     "baseline": honest(False),   # the public reference miner
     "noisy": noisy,

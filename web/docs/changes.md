@@ -3,6 +3,7 @@ What changed, and why.
 
 ## 26 December 2026, new name
 
+- **Fixed: strangers on a busy chain looked linked.** The scanner now compares each moment with the minutes around it. On LayerZero wallets kept aside for the test, wrong flags fell from {crowd_before} to {crowd_wrong}. See [the numbers](results.html#a-fix-for-busy-chains).
 - **Sybil Sieve is now Thresh.** To thresh is to beat grain loose from its husk, which is what the subnet does with wallet lists. The Python package is now `thresh`, so commands read `python -m thresh.scan`. Every old web address still works.
 
 ## 26 December 2026, fourth update

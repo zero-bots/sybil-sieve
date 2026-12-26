@@ -66,7 +66,7 @@ export function scan(txs, list = null, ignore = new Set()) {
   // without a list, score the wallets that used some app: pure funders and contracts are not claimants
   const wallets = list ? [...new Set(list.map(norm))] : [...new Set(mapped.filter((t) => t.program !== "system").map((t) => t.src))];
   const seen = new Set(mapped.flatMap((t) => [t.src, t.dst]));
-  return [...predict(wallets, mapped)].map(([wallet, r]) => ({ wallet, known: seen.has(wallet), ...r })).sort((a, b) => b.p - a.p);
+  return [...predict(wallets, mapped, { crowd: true })].map(([wallet, r]) => ({ wallet, known: seen.has(wallet), ...r })).sort((a, b) => b.p - a.p);
 }
 
 /** Joins several exports. A transaction that is in more than one file counts once. */

@@ -4,147 +4,147 @@
  "curve": [
   {
    "at": 20,
-   "caught": 0.8898,
-   "wrong": 0.4609
+   "caught": 0.8789,
+   "wrong": 0.4106
   },
   {
    "at": 25,
-   "caught": 0.8557,
-   "wrong": 0.3576
+   "caught": 0.84,
+   "wrong": 0.314
   },
   {
    "at": 30,
-   "caught": 0.8293,
-   "wrong": 0.2996
+   "caught": 0.8108,
+   "wrong": 0.2631
   },
   {
    "at": 35,
-   "caught": 0.82,
-   "wrong": 0.2814
+   "caught": 0.8081,
+   "wrong": 0.2609
   },
   {
    "at": 40,
-   "caught": 0.7919,
-   "wrong": 0.2478
+   "caught": 0.7738,
+   "wrong": 0.2259
   },
   {
    "at": 45,
-   "caught": 0.7682,
-   "wrong": 0.2219
+   "caught": 0.7491,
+   "wrong": 0.2032
   },
   {
    "at": 50,
-   "caught": 0.7489,
-   "wrong": 0.2027
+   "caught": 0.7282,
+   "wrong": 0.1831
   },
   {
    "at": 55,
-   "caught": 0.7253,
-   "wrong": 0.1874
+   "caught": 0.7026,
+   "wrong": 0.1707
   },
   {
    "at": 60,
-   "caught": 0.6967,
-   "wrong": 0.1711
+   "caught": 0.6739,
+   "wrong": 0.1584
   },
   {
    "at": 65,
-   "caught": 0.6653,
-   "wrong": 0.1539
+   "caught": 0.6386,
+   "wrong": 0.1427
   },
   {
    "at": 70,
-   "caught": 0.6254,
-   "wrong": 0.1396
+   "caught": 0.6014,
+   "wrong": 0.1292
   },
   {
    "at": 75,
-   "caught": 0.5857,
-   "wrong": 0.1235
+   "caught": 0.5595,
+   "wrong": 0.1129
   },
   {
    "at": 80,
-   "caught": 0.5405,
-   "wrong": 0.1056
+   "caught": 0.5138,
+   "wrong": 0.0965
   },
   {
    "at": 85,
-   "caught": 0.4788,
-   "wrong": 0.089
+   "caught": 0.447,
+   "wrong": 0.0821
   },
   {
    "at": 90,
-   "caught": 0.3778,
-   "wrong": 0.0622
+   "caught": 0.3438,
+   "wrong": 0.0547
   },
   {
    "at": 95,
-   "caught": 0.2433,
-   "wrong": 0.0277
+   "caught": 0.2021,
+   "wrong": 0.0216
   }
  ],
  "groups": {
   "1 to 2 transactions": {
    "kept": 2005,
    "removed": 1177,
-   "wrong": 0.4564,
-   "caught": 0.8012
+   "wrong": 0.4399,
+   "caught": 0.7978
   },
   "3 to 9 transactions": {
    "kept": 5947,
    "removed": 4072,
-   "wrong": 0.3435,
-   "caught": 0.8301
+   "wrong": 0.3198,
+   "caught": 0.8121
   },
   "10 or more transactions": {
    "kept": 13974,
    "removed": 2433,
-   "wrong": 0.1068,
-   "caught": 0.5988
+   "wrong": 0.0889,
+   "caught": 0.5656
   }
  },
  "months": {
   "2021-09": {
    "wallets": 8783,
-   "auc": 0.872,
-   "caught": 0.7049,
-   "wrong": 0.0768
+   "auc": 0.878,
+   "caught": 0.6694,
+   "wrong": 0.0489
   },
   "2021-10": {
    "wallets": 4289,
-   "auc": 0.849,
-   "caught": 0.7913,
-   "wrong": 0.2077
+   "auc": 0.851,
+   "caught": 0.7696,
+   "wrong": 0.1905
   },
   "2021-11": {
    "wallets": 6129,
    "auc": 0.742,
-   "caught": 0.7241,
-   "wrong": 0.3043
+   "caught": 0.7023,
+   "wrong": 0.2826
   },
   "2021-12": {
    "wallets": 3986,
-   "auc": 0.803,
-   "caught": 0.7528,
-   "wrong": 0.2425
+   "auc": 0.802,
+   "caught": 0.733,
+   "wrong": 0.2297
   },
   "2022-01": {
    "wallets": 2457,
-   "auc": 0.703,
+   "auc": 0.708,
    "caught": 0.5303,
-   "wrong": 0.1697
+   "wrong": 0.1569
   },
   "2022-02": {
    "wallets": 2021,
-   "auc": 0.849,
-   "caught": 0.8496,
-   "wrong": 0.3075
+   "auc": 0.846,
+   "caught": 0.8422,
+   "wrong": 0.3016
   },
   "2022-03": {
    "wallets": 2335,
-   "auc": 0.804,
-   "caught": 0.8139,
-   "wrong": 0.3307
+   "auc": 0.805,
+   "caught": 0.8071,
+   "wrong": 0.3161
   }
  }
 }

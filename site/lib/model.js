@@ -6,8 +6,16 @@ const count = (sorted, lo, hi) => {
   return at(hi + 1) - at(lo);
 };
 
+const NEAR = 3, AROUND = 15;
+/** Neighbours beyond what this stretch of time would give strangers: the local rate plus two standard deviations. */
+const unusual = (slots, s, near) => {
+  const first = slots[0], last = slots[slots.length - 1], lo = Math.max(first, s - AROUND), hi = Math.min(last, s + AROUND);
+  const chance = (count(slots, lo, hi) - 1) * (Math.min(last, s + NEAR) - Math.max(first, s - NEAR) + 1) / (hi - lo + 1);
+  return Math.max(0, near - chance - 2 * Math.sqrt(chance));
+};
+
 /** txs must be sorted by slot. Each is {slot, src, dst, amount, program, action}. */
-export function features(addresses, txs, twoHop = true) {
+export function features(addresses, txs, twoHop = true, crowd = false) {
   const targets = new Set(addresses), firstIn = new Map(), outs = new Map(addresses.map((w) => [w, []]));
   for (const t of txs) {
     if (t.action === "transfer" && !firstIn.has(t.dst)) firstIn.set(t.dst, t);
@@ -48,15 +56,15 @@ export function features(addresses, txs, twoHop = true) {
     let siblings = 0;
     if (amt) for (const o of byFunder.get(root(w)) ?? []) if (o !== w && near(firstIn.get(o).amount, amt)) siblings++;
     const same = s.steps ? Math.max(scriptCount.get(s.key) - 1, alike.get(w) ?? 0) : 0;
-    const at = firstAct.get(w);
-    out.set(w, { siblings, script: same, slot: at === undefined ? 0 : count(slots, at - 3, at + 3) - 1, funder: root(w), key: s.key, firstSlot: at, amount: amt });
+    const at = firstAct.get(w), beside = at === undefined ? 0 : count(slots, at - NEAR, at + NEAR) - 1;
+    out.set(w, { siblings, script: same, slot: crowd && at !== undefined ? unusual(slots, at, beside) : beside, funder: root(w), key: s.key, firstSlot: at, amount: amt });
   }
   return out;
 }
 
-export function predict(addresses, txs, { twoHop = true, only = null } = {}) {
+export function predict(addresses, txs, { twoHop = true, only = null, crowd = false } = {}) {
   const res = new Map();
-  for (const [w, f] of features(addresses, txs, twoHop)) {
+  for (const [w, f] of features(addresses, txs, twoHop, crowd)) {
     const parts = { FUNDING_TREE: 1.1 * Math.log1p(f.siblings), SAME_SCRIPT: 1.2 * Math.log1p(f.script), SAME_SLOT: 0.8 * Math.log1p(f.slot) };
     if (only) for (const k in parts) if (k !== only) parts[k] = 0;
     const z = parts.FUNDING_TREE + parts.SAME_SCRIPT + parts.SAME_SLOT - 2.2;

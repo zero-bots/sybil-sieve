@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import { predict } from "../../site/lib/model.js";
 import { open } from "../../site/lib/puzzle.js";
 import { Replay, checkChain } from "../../site/lib/score.js";
 import { join, parse, scan } from "../../site/lib/scan-core.js";
@@ -15,6 +16,12 @@ const data = (f) => JSON.parse(readFileSync(new URL(`../../site/data/${f}`, impo
 test("graph miner: same probability for every wallet as Python", () => {
   for (const p of [...data("game.json"), data("field.json")])
     open(p).forEach((w, i) => assert.ok(Math.abs(w.p - p.graph[i]) < 1.01e-4, `${w.name} ${w.p} ${p.graph[i]}`));
+});
+
+test("scanner's crowd correction: same probability for every wallet as Python", () => {
+  const f = JSON.parse(readFileSync(new URL("../crowd.json", import.meta.url)));
+  const got = predict(f.wallets, f.txs, { crowd: true });
+  f.p.forEach((p, i) => assert.ok(Math.abs(got.get(f.wallets[i]).p - p) < 1.01e-4, f.wallets[i]));
 });
 
 test("replaying the published run gives the published weights", () => {
