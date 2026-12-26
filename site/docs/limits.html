@@ -41,20 +41,22 @@
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
-<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html" aria-current=page>Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="known-limits">Known limits</h1>
+<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html" aria-current=page>Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="known-limits">Known limits</h1>
 <p>What Sybil Sieve can’t do today, and how each gap could hurt.</p>
 <h2 id="the-model">The model</h2>
 <ul>
 <li><strong>It wrongly flags real people.</strong> On Hop’s data it flagged about one in five wallets that kept their airdrop. Never exclude a wallet on this score alone.</li>
 <li><strong>Quiet wallets are hit harder.</strong> At the 50% line it flagged 46% of the kept wallets that had made only one or two transactions.</li>
-<li><strong>Planted farms are easier than real ones.</strong> The graph miner reaches 0.93 skill on our farms and 0.47 on Hop’s wallets. A miner could learn our generator’s habits and not real farms.</li>
+<li><strong>Planted farms are easier than real ones.</strong> The graph miner reaches 0.81 skill on our farms and 0.47 on Hop’s wallets. A miner could learn our generator’s habits and not real farms.</li>
+<li><strong>Long lists mislead it.</strong> When a few exchanges paid most of the people, a longer list links strangers who withdrew a similar amount. Naming the exchanges fixes most of that. See <a href="results.html#are-honest-groups-mistaken-for-farms">the test</a>.</li>
+<li><strong>Companies and clubs look like farms.</strong> It flags most invented companies that pay equal wages, and most clubs whose members follow one guide.</li>
 <li><strong>It needs company.</strong> A wallet is judged by what it shares with others in the batch.</li>
 </ul>
 <h2 id="the-pay">The pay</h2>
 <ul>
 <li><strong>One strong model can take everything.</strong> That is the price of not paying copies. Miners with different clues do share.</li>
 <li><strong>A close relative can take a big share.</strong> Once a second model adds a little and is admitted, the <span class="term" tabindex="0">Shapley split<span role="tooltip">A fair way to split a result: each member’s average contribution over every joining order.</span></span> treats heavily overlapping models almost equally. In one test, the open baseline took 48% beside a better model of the same family.</li>
-<li><strong>A brand-new leader can be robbed.</strong> If an established miner obtains a new leader’s answers from its first round, the copier takes 92% of the pay with exact copies, or 51% with noise. Private names make pasting fail, but they don’t stop a leaked model.</li>
+<li><strong>A brand-new leader can be robbed.</strong> If an established miner obtains a new leader’s answers from its first round, the copier takes 84% of the pay with exact copies, or 15% with noise. Private names make pasting fail, but they don’t stop a leaked model.</li>
 <li><strong>One operator with several really different models is paid for each.</strong> That is intended.</li>
 </ul>
 <h2 id="the-validator">The validator</h2>
@@ -67,7 +69,7 @@
 <ul>
 <li>There is no testnet <span class="term" tabindex="0">NetUID<span role="tooltip">One market on Bittensor with its own rules, and the number that identifies it.</span></span> yet, so nothing here has met miners we don’t control.</li>
 <li>The seed anchor has been tested in code and not on a live chain.</li>
-<li>There are no customers and no hosted API.</li>
+<li>There are no customers. The <a href="api.html">API</a> runs on your own machine, and we don’t host one.</li>
 </ul>
 <p>Found another gap? <a href="https://github.com/zero-bots/sybil-sieve/issues">Open an issue</a> or write to <a href="mailto:contact@zerobots.network">contact@zerobots.network</a>.</p><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/limits.md">Improve this page</a><a href="market.html">Next: Who would pay</a></div></article><aside class="toc" aria-label="On this page"><a href="#the-model">The model</a><a href="#the-pay">The pay</a><a href="#the-validator">The validator</a><a href="#the-project">The project</a></aside></div>
 </main>

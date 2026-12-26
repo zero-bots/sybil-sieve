@@ -80,9 +80,9 @@ function finish() {
   const you = grade((w) => marked.has(w.i)), model = grade((w) => w.p >= 0.5), a = points(you), b = points(model), fam = ws.filter((w) => w.kind === 1 && marked.has(w.i)).length;
   last = { a, b, you, round: at + 1, level: rounds[order[at % order.length]].level };
   $(".verdict").textContent = a > b ? "You beat the open miner." : a === b ? "Dead even with the open miner." : "The open miner wins this one.";
-  $(".verdict-more").textContent = `You caught ${you.hit} of ${you.bots} farm wallets and marked ${you.wrong} of ${you.people} people by mistake${fam ? `, ${fam} of them in a family that shares a payer` : ""}. The miner caught ${model.hit} and wrongly marked ${model.wrong}.`;
+  $(".verdict-more").textContent = `You caught ${you.hit} of ${you.bots} farm wallets and marked ${you.wrong} of ${you.people} people by mistake${fam ? `, ${fam} of them in an honest group` : ""}. The miner caught ${model.hit} and wrongly marked ${model.wrong}.`;
   $(".result").replaceChildren(...[["Your score", a], ["Open miner", b], ["Seconds left", Math.max(0, Math.ceil(left))]].map(([k, v]) => el("div", {}, el("b", { textContent: v }), el("span", { textContent: k }))));
-  info.replaceChildren(el("b", { textContent: "The answer" }), el("p", { textContent: "Coral wallets are the farm. A dot inside means family. Lime rings are your marks." }));
+  info.replaceChildren(el("b", { textContent: "The answer" }), el("p", { textContent: "Coral wallets are the farm. A dot inside means an honest group. Lime rings are your marks." }));
   after.hidden = false; view.redraw(); after.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "nearest" });
 }
 $(".again").addEventListener("click", () => { at++; deal(); board.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "center" }); });

@@ -41,7 +41,7 @@
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
-<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./" aria-current=page>Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="quickstart">Quickstart</h1>
+<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./" aria-current=page>Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="quickstart">Quickstart</h1>
 <p>Run a full round of miners and a validator on your own machine, then change a miner and see what it earns. No wallet, no tokens, about five minutes.</p>
 <p>You need Linux, macOS or WSL, and Python 3.10 or newer. Bittensor 11 has no native Windows build.</p>
 <h2 id="1-install">1. Install</h2>
@@ -64,10 +64,10 @@ round   4  wallets=160 bots=79  graph=1.000  baseline=0.000  ...</code></pre>
 <p><a href="https://github.com/zero-bots/sybil-sieve/blob/main/examples/my_model.py"><code>examples/my_model.py</code></a> adds one idea to the open miner. Test whether it would be paid:</p>
 <pre tabindex="0"><code><span class="k">python</span> sim/try_model.py examples/my_model.py <span class="k">--difficulty</span> <span class="m">0.9</span></code></pre>
 <pre tabindex="0"><code>30 rounds, difficulty 0.9
-  yours      skill 0.933   share of pay  90.0%
-  graph      skill 0.918   share of pay   0.0%
-  baseline   skill 0.683   share of pay   6.7%
-  slot_only  skill 0.522   share of pay   3.3%</code></pre>
+  yours      skill 0.809   share of pay  87.1%
+  graph      skill 0.791   share of pay   0.0%
+  baseline   skill 0.476   share of pay   8.3%
+  slot_only  skill 0.514   share of pay   4.6%</code></pre>
 <p>Edit the file and run it again. <a href="mining.html">Write a miner</a> explains what the validator sends and what it rewards.</p>
 <h2 id="where-to-go-next">Where to go next</h2>
 <div class="scroll"><table>

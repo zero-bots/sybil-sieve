@@ -19,8 +19,11 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB, SITE, RES = ROOT / "web", ROOT / "site", ROOT / "results"
 LAYOUT = (WEB / "layout.html").read_text()
 NAV = [("Start", ["index", "glossary"]), ("Take part", ["mining", "validating", "protocol"]), ("Understand", ["mechanism", "results", "limits"]),
-       ("Use", ["scan", "market"]), ("Project", ["changes"])]
-ORDER = ["index", "mechanism", "mining", "protocol", "validating", "scan", "results", "limits", "market", "glossary", "changes"]
+       ("Use", ["scan", "api", "market"]), ("Project", ["changes"])]
+ORDER = ["index", "mechanism", "mining", "protocol", "validating", "scan", "api", "results", "limits", "market", "glossary", "changes"]
+
+
+GROUPS = {"sybil": "Farms", "human": "Single people", "human_group": "Families, one payer and different amounts", "company": "Companies, one payer and equal amounts", "club": "Clubs, strangers following one guide"}
 
 
 def values() -> dict[str, str]:
@@ -35,12 +38,19 @@ def values() -> dict[str, str]:
     names = {"graph": "Graph", "baseline": "Baseline", "fund": "Funding only", "script": "Script only", "slot": "Same moment only", "few_txs": "Counting transactions"}
     curve = agree["curve"]
     split = json.loads((RES / "hop" / "curve.json").read_text())
+    more, fair = json.loads((RES / "hop" / "more.json").read_text()), json.loads((RES / "fairness.json").read_text())
     row = lambda *c: "| " + " | ".join(str(x) for x in c) + " |"
     tests = re.search(r"(\d+) tests? collected", subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True).stdout)
     pops = {"mixed": "Graph, baseline, same moment", "specialists": "Three specialists"}
     show = lambda x: f"{x:.2f}"
     return dict(
-        gain_mean=f"{max(gain(mean, n) for n in farms) * 100:.1f} percentage points", gain_worst=f"{max(gain(r, n) for r in runs for n in farms) * 100:.1f}",
+        gain_mean=f"{max(*(gain(mean, n) for n in farms), *(max(v[1:]) - v[0] for k, v in curve.items() if k.endswith('contribution'))) * 100:.1f} percentage points",
+        gain_worst=f"{max(agree['worst'], *(gain(r, n) for r in runs for n in farms)) * 100:.1f}", planted=f"{skill[0]:.2f}",
+        fair_rows="\n".join(row(k, f"{n:,}", pct(f / n)) for k, (f, n) in ((lab, fair["flagged"][key]) for key, lab in GROUPS.items())),
+        size_rows="\n".join(row(f"{n:,}", pct(a), pct(b)) for n, a, b in fair["size"]),
+        clue_rows="\n".join(row(k[0].upper() + k[1:], f"{v['auc']:.3f}", "" if not v["gain"] or not any(v["gain"]) else f"{v['gain'][0]:+.3f} ({v['gain'][1]:+.3f} to {v['gain'][2]:+.3f})") for k, v in more["fitted"].items()),
+        early_rows="\n".join(row(d, f"{v['auc']:.3f}", pct(v["caught"]), pct(v["wrong"])) for d, v in more["early"].items()),
+        sure_auc="{0:.3f} to {1:.3f}".format(*more["sure"]["auc"][1:]), sure_wrong="{0:.1%} to {1:.1%}".format(*more["sure"]["wrong"][1:]),
         clone_rows="\n".join(row(f"{n} clones" if n else "No clones", pct(curve["specialist|record"][i]), pct(curve["specialist|contribution"][i]))
                              for i, n in enumerate(agree["clones"]) if n in (0, 1, 3, 8, 19)),
         farm_rows="\n".join(row(n.replace("noise sd 0.0", "exact").replace("noise sd", "noise")[0].upper() + n.replace("noise sd 0.0", "exact").replace("noise sd", "noise")[1:],
@@ -48,7 +58,7 @@ def values() -> dict[str, str]:
         hop_rows="\n".join(row(names[k], f"{v['mean']:.3f}", f"{v['low']:.3f}", *((pct(v["flagged_sybil"]), pct(v["flagged_kept"])) if k != "few_txs" else ("", ""))) for k, v in hop["auc"].items()),
         run_rows="\n".join(row(m.replace("_", " ").capitalize(), f"{s:.3f}", pct(run["log"][-1]["weights"][i])) for i, (m, s) in enumerate(zip(run["miners"], skill))),
         agreement_rows="\n".join(row(pops[p], *(show(agree["agreement"][p][r]["mean"]) for r in (9, 19, 29, 39)), show(agree["agreement"][p][39]["low"])) for p in pops),
-        agree_low=show(agree["agreement"]["specialists"][39]["low"]),
+       
         d_exact=f"{mean['contribution|copied D 0.0'][1]:.0%}", d_noisy=f"{mean['contribution|copied D 0.1'][1]:.0%}",
         hop_wallets=f"{split['wallets']:,}", hop_small=f"{split['groups']['1 to 2 transactions']['wrong']:.0%}",
         curve_rows="\n".join(row(f"{r['at']}%", pct(r["caught"]), pct(r["wrong"])) for r in split["curve"] if r["at"] % 10 == 0),

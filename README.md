@@ -33,12 +33,13 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
 
    ![final weights](results/final_weights.png)
 
-   - The best model (`graph`) earns **all** of the weight. The payout goes to miners that add something to the
-     combined answer, and here no other miner does: the baseline uses the same signals, only less well.
-   - The public baseline, 2 exact clones of it, a noisy copy and 6 other weak or adversarial miners earn **0**.
+   - The best model (`graph`) earns **0.96** of the weight. The payout goes to miners that add something to the
+     combined answer. `slot_only` adds a little and earns 0.04. The baseline uses the graph's signals, only less well.
+   - The public baseline, 2 exact clones of it, a noisy copy and 5 other weak or adversarial miners earn **0**.
    - This is close to winner-takes-all, and we say so. Miners with really different signals do share: in simulation
-     three specialists earn 0.38 / 0.57 / 0.05 ([CONTRIBUTION.md](results/CONTRIBUTION.md)).
-   - Rerun on 26 Dec 2026 with the contribution payout. Under the earlier rank decay graph earned 0.717; that run is
+     three specialists earn 0.07 / 0.89 / 0.04 ([CONTRIBUTION.md](results/CONTRIBUTION.md)).
+   - Rerun on 26 Dec 2026 on the second farm generator. In the first one, farms started earlier than people did, which gave them
+     away. Its results are kept in [first-generator](results/first-generator/SUMMARY.md). Under the earlier rank decay graph earned 0.717; that run is
      kept as [rank decay (old rule)](results/rank-decay-old-rule/SUMMARY.md).
    - **It ranks real wallets too.** On the sybil list Hop published for its airdrop (30,000 Arbitrum wallets, 60
      batches) the shipped graph miner reaches a mean AUC of **0.798**, above 0.5 in 59 of 60 batches, with nothing
@@ -52,7 +53,7 @@ signed requests, and the `ServeAxon` and `SetWeights` intents.
 
 2. **Clones do not pay.** Miners are paid for what they add to one combined answer, tested on batches it was not
    fitted on. A clone, with or without noise, adds nothing its source did not. Across 15 farm types and 12
-   simulated runs each, extra clones raised the operator's share by at most 0.004 on average and 0.046 in the worst single run:
+   simulated runs each, extra clones raised the operator's share by at most 0.014 on average and 0.132 in the worst single run:
 
    ![clone farms](results/clone_attack.png)
 
@@ -87,9 +88,10 @@ validator: secret seed + block -> challenge (planted farms | delayed wallets | f
 
 The generator plants the three footprints real farms leave: funding trees,
 identical action scripts and same-slot activity. It also plants **hard
-negatives**: families funded by one wallet who then act independently. Over 10
-challenges the graph miner flagged 99.8% of sybils, 0.4% of humans and 0% of
-those human groups (see SUMMARY).
+negatives**: families funded by one wallet, companies that pay equal wages in one minute, and
+clubs of strangers who follow one guide. Over 200 challenges the graph miner flagged 99.9% of
+sybils, 0.4% of single people, 0% of families, 87.9% of companies and 69.1% of clubs. Beating it
+means telling those last two apart ([FAIRNESS.md](results/FAIRNESS.md)).
 
 ## Repo map
 

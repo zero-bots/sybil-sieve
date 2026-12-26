@@ -16,13 +16,13 @@ farms learn those rules fast. What is missing is a bot score that keeps improvin
 
 ## Evidence (all from the repo's own output)
 - Clone farms, 15 types with 2 to 19 clones, 12 simulated runs each: extra clones raised the operator's share of
-  emission by at most 0.004 on average and 0.046 in the worst single run. Under our earlier rank decay the same farms gained up to 0.27. (`results/CONTRIBUTION.md`)
+  emission by at most 0.014 on average and 0.132 in the worst single run. Under our earlier rank decay the same farms gained up to 0.22 on average. (`results/CONTRIBUTION.md`, `results/AGREEMENT.md`)
 - Real wallets: on Hop's published sybil list (30,000 Arbitrum wallets) the untuned graph miner reaches a mean AUC of
   0.798, above chance in 59 of 60 batches. It also flags 20.3% of wallets that kept their airdrop, so it ranks
   wallets for review and does not exclude them alone. (`results/hop/HOP.md`)
-- 40-round local run over signed HTTP, 11 miners: the graph miner earns the whole weight, and the baseline, its two
-  copies and seven weak or adversarial miners earn 0. (`results/SUMMARY.md`)
-- On a hard challenge (difficulty 1.0) the graph miner keeps skill 0.902 while the baseline drops to 0.623, so
+- 40-round local run over signed HTTP, 11 miners: the graph miner earns 0.96 of the weight, a miner with one different
+  clue earns 0.04, and the baseline, its two copies and six weak or adversarial miners earn 0. (`results/SUMMARY.md`)
+- On a hard challenge (difficulty 1.0) the graph miner keeps skill 0.775 while the baseline drops to 0.485, so
   better models stand out more as farms get harder.
 - Real subtensor localnet: weights set by the validator were read back from chain storage and matched within u16
   rounding; every round file replays to the same weights. (`results/localnet_proof.json`, `scripts/verify_rounds.py`)
@@ -52,7 +52,7 @@ farms learn those rules fast. What is missing is a bot score that keeps improvin
 ## Status and milestones
 | When | What |
 |---|---|
-| Now | Working prototype: local subtensor run, weights read back from chain, verifiable round files, 39 Python and 10 browser tests |
+| Now | Working prototype: local subtensor run, weights read back from chain, verifiable round files, 50 Python and 10 browser tests |
 | Testnet | Pending: subnet creation is scripted and waits for test TAO. No NetUID yet. |
 | 19 Jan 2027 | Testnet NetUID; BNB Chain track with longer windows and reviewed labels |
 | After | Score API pilot in ZeroBots quests, then outside quest and airdrop teams |

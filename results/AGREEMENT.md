@@ -4,20 +4,22 @@
 
 | miners | round | pairs paying | mean | lowest pair |
 |---|---|---|---|---|
-| graph, baseline, slot | 10 | 12 | 1.0 | 1.0 |
-| graph, baseline, slot | 20 | 12 | 1.0 | 1.0 |
-| graph, baseline, slot | 30 | 12 | 1.0 | 1.0 |
-| graph, baseline, slot | 40 | 12 | 1.0 | 1.0 |
-| fund, slot, script | 10 | 12 | 0.6545 | 0.0 |
-| fund, slot, script | 20 | 12 | 0.9834 | 0.9599 |
-| fund, slot, script | 30 | 12 | 0.948 | 0.7715 |
-| fund, slot, script | 40 | 12 | 0.9354 | 0.7728 |
+| graph, baseline, slot | 10 | 12 | 0.8331 | 0.0 |
+| graph, baseline, slot | 20 | 12 | 0.9548 | 0.7344 |
+| graph, baseline, slot | 30 | 12 | 0.9932 | 0.9609 |
+| graph, baseline, slot | 40 | 12 | 0.9754 | 0.8959 |
+| fund, slot, script | 10 | 12 | 0.9344 | 0.6063 |
+| fund, slot, script | 20 | 12 | 0.9941 | 0.9828 |
+| fund, slot, script | 30 | 12 | 0.9655 | 0.8629 |
+| fund, slot, script | 40 | 12 | 0.9927 | 0.9759 |
 
 One operator adds clones of its model (noise sd 0.1). Its share of miner emission, mean of 12 runs:
 
 | operator | payout | 0 clones | 1 clones | 2 clones | 3 clones | 5 clones | 8 clones | 12 clones | 19 clones |
 |---|---|---|---|---|---|---|---|---|---|
-| runner-up | old | 0.288 | 0.380 | 0.417 | 0.433 | 0.445 | 0.449 | 0.449 | 0.450 |
-| runner-up | new | 0.000 | 0.002 | 0.004 | 0.002 | 0.003 | 0.002 | 0.002 | 0.004 |
-| specialist | old | 0.535 | 0.668 | 0.737 | 0.770 | 0.802 | 0.816 | 0.833 | 0.844 |
-| specialist | new | 0.383 | 0.383 | 0.383 | 0.381 | 0.388 | 0.387 | 0.392 | 0.391 |
+| runner-up | old | 0.405 | 0.504 | 0.548 | 0.569 | 0.591 | 0.603 | 0.613 | 0.628 |
+| runner-up | new | 0.009 | 0.009 | 0.009 | 0.003 | 0.009 | 0.009 | 0.004 | 0.008 |
+| specialist | old | 0.307 | 0.389 | 0.432 | 0.450 | 0.473 | 0.490 | 0.509 | 0.523 |
+| specialist | new | 0.068 | 0.059 | 0.067 | 0.073 | 0.082 | 0.072 | 0.071 | 0.082 |
+
+Largest gain from clones in one run of the new payout: 0.132.

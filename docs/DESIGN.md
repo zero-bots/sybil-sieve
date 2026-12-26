@@ -112,13 +112,13 @@ reward_i  = Shapley share of v(admitted) * min(1, own skill / own skill after re
 A clone is made from its source's answer, so it can't hold information about the labels that the source lacks. Noise
 does not change that. Together the miners are paid at most v(admitted), whatever the number of hotkeys.
 In 12 simulated runs of 40 rounds, farms of 2 to 19 clones that earned up to 1.6x one hotkey's share under rank decay raised their
-operator's share by at most 0.004 on average and 0.046 in the worst single run ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The Shapley split is
+operator's share by at most 0.014 on average and 0.132 in the worst single run ([CONTRIBUTION.md](../results/CONTRIBUTION.md), [AGREEMENT.md](../results/AGREEMENT.md)). The Shapley split is
 also used by aml-subnet, another entry in this hackathon; this implementation is our own.
 
 What it costs:
 
-- **Close to winner-takes-all when one model covers the others.** In the general-model simulation `graph` takes the
-  whole reward and `baseline` gets 0, because it adds nothing. Different specialists do share (0.38 / 0.57 / 0.05).
+- **Close to winner-takes-all when one model covers the others.** In the general-model simulation `graph` takes
+  0.96 and `baseline` 0.01, because it adds almost nothing. Different specialists do share (0.07 / 0.89 / 0.04).
 - **Order matters for overlapping models.** If two models mostly overlap, the one with the better history gets most.
 - **Nothing is paid for about the first 4 rounds**, and a new miner needs 6 labelled batches before it can earn.
 - An operator with several really different models is paid for each. That is intended.

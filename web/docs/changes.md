@@ -1,6 +1,12 @@
 # Changes
 What changed, and why.
 
+## 26 December 2026, fourth update
+
+- **Fixed: the invented farms started earlier than people did.** A miner could score well by looking at time alone. The second generator removes that and adds companies and clubs. All simulations were rerun, and the old results are kept.
+- **Corrected: what clones earn.** The worst single run now covers every number of clones we tried, so it is higher than the figure we gave before: {gain_worst} points, with {gain_mean} on average.
+- **New:** HTTP API, assistant server, GitHub Action, and three new tests on Hop’s wallets.
+
 ## 26 December 2026, third update
 
 - **Scanner desk:** token split, exceptions, decision log, comparison of two settings, claim lists, replies to appeals, a report without addresses and a Merkle tree.

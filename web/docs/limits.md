@@ -5,7 +5,9 @@ What Sybil Sieve can’t do today, and how each gap could hurt.
 
 - **It wrongly flags real people.** On Hop’s data it flagged about one in five wallets that kept their airdrop. Never exclude a wallet on this score alone.
 - **Quiet wallets are hit harder.** At the 50% line it flagged {hop_small} of the kept wallets that had made only one or two transactions.
-- **Planted farms are easier than real ones.** The graph miner reaches 0.93 skill on our farms and 0.47 on Hop’s wallets. A miner could learn our generator’s habits and not real farms.
+- **Planted farms are easier than real ones.** The graph miner reaches {planted} skill on our farms and 0.47 on Hop’s wallets. A miner could learn our generator’s habits and not real farms.
+- **Long lists mislead it.** When a few exchanges paid most of the people, a longer list links strangers who withdrew a similar amount. Naming the exchanges fixes most of that. See [the test](results.html#are-honest-groups-mistaken-for-farms).
+- **Companies and clubs look like farms.** It flags most invented companies that pay equal wages, and most clubs whose members follow one guide.
 - **It needs company.** A wallet is judged by what it shares with others in the batch.
 
 ## The pay
@@ -25,6 +27,6 @@ What Sybil Sieve can’t do today, and how each gap could hurt.
 
 - There is no testnet NetUID yet, so nothing here has met miners we don’t control.
 - The seed anchor has been tested in code and not on a live chain.
-- There are no customers and no hosted API.
+- There are no customers. The [API](api.html) runs on your own machine, and we don’t host one.
 
 Found another gap? [Open an issue](https://github.com/zero-bots/sybil-sieve/issues) or write to [contact@zerobots.network](mailto:contact@zerobots.network).

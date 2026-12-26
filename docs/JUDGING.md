@@ -22,11 +22,11 @@ Every number in this file comes from a file in `results/` or from a command list
   (`tests/test_reward.py`). In the 40-round local run (23 Dec 2026), the baseline and 2 exact copies were detected in 40/40 rounds and shared 0.233, while the best honest model earned 0.717 ([SUMMARY](../results/rank-decay-old-rule/SUMMARY.md)).
 - **Update, 26 Dec 2026: noisy clones no longer pay.** The validator now pays each miner for what it adds to a
   combined answer ([DESIGN.md](DESIGN.md) 4b). Farms of 2 to 19 clones raised their operator's share of emission by
-  at most 0.004 on average and 0.046 in the worst single run over 12 simulated runs ([CONTRIBUTION.md](../results/CONTRIBUTION.md)). The price is that one model that
-  covers all others takes nearly everything: in the rerun local run `graph` earns 1.0 ([SUMMARY.md](../results/SUMMARY.md)).
+  at most 0.014 on average and 0.132 in the worst single run over 12 simulated runs ([CONTRIBUTION.md](../results/CONTRIBUTION.md), [AGREEMENT.md](../results/AGREEMENT.md)). The price is that one model that
+  covers all others takes nearly everything: in the rerun local run `graph` earns 0.96 ([SUMMARY.md](../results/SUMMARY.md)).
   The points below describe the earlier rule ([its run](../results/rank-decay-old-rule/SUMMARY.md)).
-- **Someone else copying the leader** (same file): three new hotkeys, or an older weak miner, get at most 0.004 of the emission on average.
-  A brand-new leader copied from its first round is still exposed: the established copier takes 0.92 (exact) or 0.51 (noisy).
+- **Someone else copying the leader** (same file): three new hotkeys, or an older weak miner, get at most 0.001 of the emission on average.
+  A brand-new leader copied from its first round is still exposed: the established copier takes 0.84 (exact) or 0.15 (noisy).
 - **Known weaknesses of the earlier rule, stated openly.** Copies with added noise (sd ≥ 0.1) slip past copy detection. Such a farm
   earned 1.79× what the copied miner earns alone, though still less than the leader.
   - We tested leave-one-out ensemble scoring as a fix (`sim/loo.py`, [LOO.md](../results/LOO.md), same seeds).
@@ -74,7 +74,9 @@ Every number in this file comes from a file in `results/` or from a command list
 - **Current SDK.** Built on bittensor 11.3.11 (no Axon/Dendrite): its own pydantic protocol over
   `bittensor.http_auth` signed HTTP, with the `ServeAxon` and `SetWeights` intents. Unregistered callers are
   refused by miners.
-- **Tests:** `pytest` (39 tests: reward math, wallet scanner, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 10 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
+- **Is the test fair?** Nothing but behaviour gives a farm away, and companies and clubs are planted as honest look-alikes
+  ([FAIRNESS.md](../results/FAIRNESS.md)).
+- **Tests:** `pytest` (50 tests: reward math, wallet scanner, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 10 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
 - **Locked questions, private names.** The validator publishes the end of a hash chain first and reveals one link per round
   (`sybil_sieve/seeds.py`). Each miner sees the same wallets under its own names and order (`sybil_sieve/alias.py`).
   The on-chain commitment call (`--commit-seeds`) has not run on a live chain yet.
@@ -94,8 +96,8 @@ per-query score. Details in [GTM.md](GTM.md).
 
 ## Scalability (10)
 
-- Validator work per round is linear in batch size × miners. The 40-round, 11-miner local run shipped 52,699
-  transactions in 280.8 s on one machine ([SUMMARY](../results/SUMMARY.md)).
+- Validator work per round is linear in batch size × miners. The 40-round, 11-miner local run shipped 51,910
+  transactions in 280.5 s on one machine ([SUMMARY](../results/SUMMARY.md)).
 - Challenges are generated from a seed, so many validators can run independent batches with no shared state.
 - Published round files make auditing cheap: one replay checks a validator's whole history.
 

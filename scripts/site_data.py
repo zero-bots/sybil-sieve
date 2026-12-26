@@ -29,7 +29,7 @@ def puzzle(secret, batch, difficulty):
     ids, steps = {a: i for i, a in enumerate(ch.addresses)}, {}
     at = lambda table, k: table.setdefault(k, len(table))
     txs = [[t["slot"], at(ids, t["src"]), at(ids, t["dst"]), t["amount"], at(steps, t["program"]), at(steps, t["action"])] for t in ch.txs]
-    kind = {"human": 0, "human_group": 1, "sybil": 2}
+    kind = {"human": 0, "human_group": 1, "company": 1, "club": 1, "sybil": 2}
     p, _ = baseline.predict(ch.addresses, ch.txs, two_hop=True)
     return dict(difficulty=difficulty, wallets=len(ch.addresses), names=list(ids), words=list(steps), txs=txs,
                 kind=[kind[k] for k in ch.kind], graph=[p[a] for a in ch.addresses])

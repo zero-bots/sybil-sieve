@@ -41,7 +41,7 @@
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
-<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html" aria-current=page>Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="results">Results</h1>
+<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html" aria-current=page>Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="results">Results</h1>
 <p>What we measured, how, and what it doesn’t show. Every number comes from a file in the repository.</p>
 <h2 id="real-wallets">Real wallets</h2>
 <p>Hop Protocol published both the wallets it removed from its 2022 airdrop as sybils and the wallets that kept their tokens. We ran the open miners on 30,000 of them with nothing tuned, in 60 batches of 500.</p>
@@ -249,6 +249,181 @@
 </tr>
 </tbody>
 </table></div>
+<h3 id="how-sure-are-these-numbers">How sure are these numbers?</h3>
+<p>Drawing the 60 batches again 5,000 times puts the average AUC between 0.775 to 0.821, and the share of kept wallets flagged between 17.7% to 23.3%, in 95% of the draws.</p>
+<h3 id="which-clue-should-a-better-miner-add">Which clue should a better miner add?</h3>
+<p>Each model below learns from 20 batches and is tested on the next one. Sending money to one shared address helps most. Two separate models for quiet and busy wallets did not help.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>AUC</th>
+<th>Gain, 95% interval</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Today’s three clues, fitted</td>
+<td>0.773</td>
+<td></td>
+</tr>
+<tr>
+<td>Plus steps in the same order</td>
+<td>0.772</td>
+<td>-0.001 (-0.006 to +0.003)</td>
+</tr>
+<tr>
+<td>Plus money sent to one shared address</td>
+<td>0.800</td>
+<td>+0.027 (+0.015 to +0.044)</td>
+</tr>
+<tr>
+<td>Plus same odd amounts</td>
+<td>0.779</td>
+<td>+0.007 (+0.002 to +0.012)</td>
+</tr>
+<tr>
+<td>Plus all three</td>
+<td>0.802</td>
+<td>+0.029 (+0.017 to +0.044)</td>
+</tr>
+<tr>
+<td>All six and the number of transactions</td>
+<td>0.806</td>
+<td>+0.033 (+0.020 to +0.049)</td>
+</tr>
+<tr>
+<td>The same, two models by activity</td>
+<td>0.791</td>
+<td>+0.019 (-0.019 to +0.043)</td>
+</tr>
+<tr>
+<td>Today’s miner, not fitted</td>
+<td>0.773</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Hop built its list partly from transfers that connect wallets, so this clue may look better here than it would elsewhere.</p>
+<h3 id="how-early-does-a-farm-show">How early does a farm show?</h3>
+<p>The same miner, given only what had happened by then. Waiting mostly saves honest people.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Days after the batch began</th>
+<th>AUC</th>
+<th>Removed wallets caught</th>
+<th>Kept wallets flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.702</td>
+<td>73.9%</td>
+<td>41.2%</td>
+</tr>
+<tr>
+<td>7</td>
+<td>0.725</td>
+<td>73.3%</td>
+<td>35.3%</td>
+</tr>
+<tr>
+<td>30</td>
+<td>0.763</td>
+<td>72.5%</td>
+<td>28.2%</td>
+</tr>
+<tr>
+<td>60</td>
+<td>0.777</td>
+<td>72.0%</td>
+<td>25.1%</td>
+</tr>
+<tr>
+<td>90</td>
+<td>0.793</td>
+<td>72.2%</td>
+<td>22.7%</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="are-honest-groups-mistaken-for-farms">Are honest groups mistaken for farms?</h2>
+<p>On invented wallets we know the truth. The graph miner at 50%, over 200 rounds:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Who</th>
+<th>Wallets</th>
+<th>Flagged</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Farms</td>
+<td>16,582</td>
+<td>99.9%</td>
+</tr>
+<tr>
+<td>Single people</td>
+<td>6,310</td>
+<td>0.4%</td>
+</tr>
+<tr>
+<td>Families, one payer and different amounts</td>
+<td>2,098</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>Companies, one payer and equal amounts</td>
+<td>3,491</td>
+<td>87.9%</td>
+</tr>
+<tr>
+<td>Clubs, strangers following one guide</td>
+<td>3,519</td>
+<td>69.1%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Companies and clubs are where a better miner can win. A longer list also causes mistakes when a few exchanges paid everyone:</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Wallets in the list</th>
+<th>Single people flagged</th>
+<th>With the exchanges named</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>133</td>
+<td>5.0%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>242</td>
+<td>6.7%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>452</td>
+<td>53.3%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>916</td>
+<td>81.9%</td>
+<td>0.0%</td>
+</tr>
+<tr>
+<td>1,990</td>
+<td>94.1%</td>
+<td>0.3%</td>
+</tr>
+</tbody>
+</table></div>
 <blockquote class="warn">
 <p><strong>An earlier test failed.</strong> On BNB Chain we labelled wallets by whether they later sent funds to a shared collector. The miners did worse than a coin flip, because that label mostly marked exchange withdrawals. <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/bnb/BNB.md">We published it anyway</a>.</p>
 </blockquote>
@@ -265,37 +440,37 @@
 <tbody>
 <tr>
 <td>Graph</td>
-<td>0.933</td>
-<td>100.0%</td>
+<td>0.813</td>
+<td>96.1%</td>
 </tr>
 <tr>
 <td>Baseline</td>
-<td>0.868</td>
+<td>0.796</td>
 <td>0.0%</td>
 </tr>
 <tr>
 <td>Copy 1</td>
-<td>0.868</td>
+<td>0.796</td>
 <td>0.0%</td>
 </tr>
 <tr>
 <td>Copy 2</td>
-<td>0.868</td>
+<td>0.796</td>
 <td>0.0%</td>
 </tr>
 <tr>
 <td>Noisy</td>
-<td>0.741</td>
+<td>0.629</td>
 <td>0.0%</td>
 </tr>
 <tr>
 <td>Slot only</td>
-<td>0.603</td>
-<td>0.0%</td>
+<td>0.607</td>
+<td>3.9%</td>
 </tr>
 <tr>
 <td>Random</td>
-<td>0.045</td>
+<td>0.054</td>
 <td>0.0%</td>
 </tr>
 <tr>
@@ -337,123 +512,123 @@
 <tbody>
 <tr>
 <td>Runner-up, 3 <span class="term" tabindex="0">clones<span role="tooltip">An extra hotkey that repeats another miner’s answer, often with a little noise.</span></span>, exact</td>
-<td>28.8%</td>
-<td>28.7%</td>
-<td>0.0%</td>
+<td>40.5%</td>
+<td>43.4%</td>
+<td>0.9%</td>
 <td>0.0%</td>
 <td>+0.0 pts</td>
 </tr>
 <tr>
 <td>Runner-up, 3 clones, noise 0.1</td>
-<td>28.8%</td>
-<td>43.3%</td>
-<td>0.0%</td>
-<td>0.2%</td>
-<td>+2.0 pts</td>
+<td>40.5%</td>
+<td>56.9%</td>
+<td>0.9%</td>
+<td>0.3%</td>
+<td>+0.0 pts</td>
 </tr>
 <tr>
 <td>Runner-up, 3 clones, noise 0.2</td>
-<td>28.8%</td>
-<td>43.8%</td>
-<td>0.0%</td>
-<td>0.2%</td>
-<td>+1.8 pts</td>
+<td>40.5%</td>
+<td>53.5%</td>
+<td>0.9%</td>
+<td>0.9%</td>
+<td>+0.0 pts</td>
 </tr>
 <tr>
 <td>Runner-up, 3 clones, noise 0.3</td>
-<td>28.8%</td>
-<td>42.5%</td>
-<td>0.0%</td>
-<td>0.0%</td>
+<td>40.5%</td>
+<td>51.1%</td>
+<td>0.9%</td>
+<td>0.9%</td>
 <td>+0.0 pts</td>
 </tr>
 <tr>
 <td>Runner-up, 19 clones, noise 0.1</td>
-<td>28.8%</td>
-<td>45.0%</td>
-<td>0.0%</td>
-<td>0.4%</td>
-<td>+4.6 pts</td>
+<td>40.5%</td>
+<td>62.8%</td>
+<td>0.9%</td>
+<td>0.8%</td>
+<td>+0.0 pts</td>
 </tr>
 <tr>
 <td>Runner-up, 19 clones, noise 0.2</td>
-<td>28.8%</td>
-<td>46.2%</td>
-<td>0.0%</td>
-<td>0.2%</td>
-<td>+1.8 pts</td>
+<td>40.5%</td>
+<td>58.5%</td>
+<td>0.9%</td>
+<td>0.9%</td>
+<td>+0.0 pts</td>
 </tr>
 <tr>
 <td>Leader, 3 clones, noise 0.1</td>
-<td>71.2%</td>
-<td>96.2%</td>
-<td>100.0%</td>
-<td>98.7%</td>
+<td>59.5%</td>
+<td>79.3%</td>
+<td>99.1%</td>
+<td>91.1%</td>
 <td>+0.0 pts</td>
 </tr>
 <tr>
 <td>Leader, 3 clones, noise 0.2</td>
-<td>71.2%</td>
-<td>91.6%</td>
-<td>100.0%</td>
-<td>100.0%</td>
+<td>59.5%</td>
+<td>72.5%</td>
+<td>99.1%</td>
+<td>99.1%</td>
 <td>+0.0 pts</td>
 </tr>
 <tr>
 <td>Leader, 19 clones, noise 0.2</td>
-<td>71.2%</td>
-<td>98.1%</td>
-<td>100.0%</td>
-<td>100.0%</td>
-<td>+0.0 pts</td>
+<td>59.5%</td>
+<td>79.3%</td>
+<td>99.1%</td>
+<td>99.3%</td>
+<td>+3.1 pts</td>
 </tr>
 <tr>
 <td>Specialist, 3 clones, noise 0.1</td>
-<td>53.5%</td>
-<td>77.0%</td>
-<td>38.3%</td>
-<td>38.1%</td>
-<td>+1.3 pts</td>
+<td>30.7%</td>
+<td>45.0%</td>
+<td>6.8%</td>
+<td>7.3%</td>
+<td>+4.3 pts</td>
 </tr>
 <tr>
 <td>Specialist, 3 clones, noise 0.2</td>
-<td>53.5%</td>
-<td>68.3%</td>
-<td>38.3%</td>
-<td>38.4%</td>
-<td>+1.1 pts</td>
+<td>30.7%</td>
+<td>39.6%</td>
+<td>6.8%</td>
+<td>6.3%</td>
+<td>+0.9 pts</td>
 </tr>
 <tr>
 <td>Specialist, 19 clones, noise 0.2</td>
-<td>53.5%</td>
-<td>77.1%</td>
-<td>38.3%</td>
-<td>38.3%</td>
-<td>+1.4 pts</td>
+<td>30.7%</td>
+<td>47.1%</td>
+<td>6.8%</td>
+<td>5.4%</td>
+<td>+3.1 pts</td>
 </tr>
 <tr>
 <td>Specialist, 3 clones, remapped</td>
-<td>53.5%</td>
-<td>66.4%</td>
-<td>38.3%</td>
-<td>13.0%</td>
-<td>+4.2 pts</td>
+<td>30.7%</td>
+<td>33.1%</td>
+<td>6.8%</td>
+<td>6.0%</td>
+<td>+1.7 pts</td>
 </tr>
 <tr>
 <td>Specialist, 3 clones, 20% blanked</td>
-<td>53.5%</td>
-<td>72.3%</td>
-<td>38.3%</td>
-<td>38.4%</td>
-<td>+1.1 pts</td>
+<td>30.7%</td>
+<td>41.6%</td>
+<td>6.8%</td>
+<td>6.9%</td>
+<td>+1.3 pts</td>
 </tr>
 <tr>
 <td>Specialist, 2 clones, opposite noise</td>
-<td>53.5%</td>
-<td>66.1%</td>
+<td>30.7%</td>
 <td>38.3%</td>
-<td>38.3%</td>
-<td>+0.2 pts</td>
+<td>6.8%</td>
+<td>6.1%</td>
+<td>+4.1 pts</td>
 </tr>
 </tbody>
 </table></div>
@@ -465,7 +640,7 @@
 <span class="k">python</span> sim/contribution.py              <span class="c"># clone farms</span>
 <span class="k">python</span> sim/agreement.py                 <span class="c"># validator agreement</span>
 <span class="k">python</span> sim/report.py                    <span class="c"># charts and summary</span>
-<span class="k">node</span> <span class="k">--test</span> tests/js/parity.test.mjs    <span class="c"># the website gives the same answers as the Python code</span></code></pre><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/results.md">Improve this page</a><a href="limits.html">Next: Known limits</a></div></article><aside class="toc" aria-label="On this page"><a href="#real-wallets">Real wallets</a><a href="#local-run">Local run</a><a href="#clone-farms">Clone farms</a><a href="#local-chain">Local chain</a><a href="#run-it-all-again">Run it all again</a></aside></div>
+<span class="k">node</span> <span class="k">--test</span> tests/js/parity.test.mjs    <span class="c"># the website gives the same answers as the Python code</span></code></pre><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/results.md">Improve this page</a><a href="limits.html">Next: Known limits</a></div></article><aside class="toc" aria-label="On this page"><a href="#real-wallets">Real wallets</a><a href="#are-honest-groups-mistaken-for-farms">Are honest groups mistaken for farms?</a><a href="#local-run">Local run</a><a href="#clone-farms">Clone farms</a><a href="#local-chain">Local chain</a><a href="#run-it-all-again">Run it all again</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

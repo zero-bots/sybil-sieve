@@ -13,7 +13,7 @@ Each round the validator builds a batch of about 160 wallets, along with every t
 | Delayed | 40% | Three rounds later, against the answer frozen today |
 | Filler | 20% | Never |
 
-Some of the people are families: three to six real wallets funded by one parent. A miner that only groups wallets by who paid them gets these wrong.
+Some of the people come in groups that look like a farm. Families share one parent who paid them. Companies pay equal wages in the same minute. Clubs are strangers who follow one public guide, so they take the same steps. A miner that uses a single clue gets these wrong.
 
 ## Skill
 

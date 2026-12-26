@@ -45,4 +45,4 @@ Every validator asks different questions, but Yuma consensus works best when the
 |---|---|---|---|---|---|
 {agreement_rows}
 
-When one model leads, validators agree fully. With three specialists of similar value they start apart and then mostly agree, but one pair in twelve was still at {agree_low} in round 40.
+Validators start apart, because each asks its own questions, and then move together. The last column is the pair that agreed least.

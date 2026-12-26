@@ -33,6 +33,42 @@ A wallet with one or two transactions gives little to go on, and it looks like m
 |---|---|---|---|---|
 {month_rows}
 
+### How sure are these numbers?
+
+Drawing the 60 batches again 5,000 times puts the average AUC between {sure_auc}, and the share of kept wallets flagged between {sure_wrong}, in 95% of the draws.
+
+### Which clue should a better miner add?
+
+Each model below learns from 20 batches and is tested on the next one. Sending money to one shared address helps most. Two separate models for quiet and busy wallets did not help.
+
+| Model | AUC | Gain, 95% interval |
+|---|---|---|
+{clue_rows}
+
+Hop built its list partly from transfers that connect wallets, so this clue may look better here than it would elsewhere.
+
+### How early does a farm show?
+
+The same miner, given only what had happened by then. Waiting mostly saves honest people.
+
+| Days after the batch began | AUC | Removed wallets caught | Kept wallets flagged |
+|---|---|---|---|
+{early_rows}
+
+## Are honest groups mistaken for farms?
+
+On invented wallets we know the truth. The graph miner at 50%, over 200 rounds:
+
+| Who | Wallets | Flagged |
+|---|---|---|
+{fair_rows}
+
+Companies and clubs are where a better miner can win. A longer list also causes mistakes when a few exchanges paid everyone:
+
+| Wallets in the list | Single people flagged | With the exchanges named |
+|---|---|---|
+{size_rows}
+
 > **An earlier test failed.** On BNB Chain we labelled wallets by whether they later sent funds to a shared collector. The miners did worse than a coin flip, because that label mostly marked exchange withdrawals. [We published it anyway](https://github.com/zero-bots/sybil-sieve/blob/main/results/bnb/BNB.md).
 
 ## Local run
