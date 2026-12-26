@@ -1,0 +1,15 @@
+---
+title: Latest rounds, Sybil Sieve
+description: How many farm wallets the leading miner caught, how many honest wallets it flagged by mistake, and the weights sent to the chain.
+body: ink
+theme: #0B0D10
+script: live.js
+---
+<div class="wrap page">
+  <div class="head"><h1>Right and wrong, every round</h1><p class="lead live-where">Loading the latest rounds.</p></div>
+  <p class="err" role="alert"></p>
+  <div class="live-now"><div><b class="caught">0%</b><span>of farm wallets caught</span></div><div><b class="wrong">0%</b><span>of honest wallets flagged by mistake</span></div></div>
+  <canvas class="live-chart" role="img" aria-label="Share of farm wallets caught and honest wallets flagged in every round"></canvas>
+  <p class="soft live-note">Both numbers belong to the best paid miner of that round, at a cut-off of 50%. Tap the chart to choose a round.</p>
+  <section class="live-more"><h2>What the chain received</h2><div class="scroll"><table><thead><tr><th>Round</th><th>Block</th><th>Pay sent to miners</th></tr></thead><tbody></tbody></table></div><p class="soft">The seed anchor of this run is <code class="anchor"></code>. Check every number yourself on the <a href="verify.html">verify page</a>.</p></section>
+</div>

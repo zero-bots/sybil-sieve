@@ -1,0 +1,12 @@
+---
+title: What a claimant sees, Sybil Sieve
+description: A small box for your claim page. The owner of a wallet can see its result, name other wallets they own, and answer.
+body: paper
+theme: #F5F8EC
+script: claim.js
+---
+<div class="wrap page">
+  <div class="head"><h1>Let people answer before you decide</h1><p class="lead">Put this box on your claim page. Only the owner of a wallet sees its result, because they sign for it. Then they can tell you what you couldn’t see.</p></div>
+  <div class="claim-demo"><div><div class="chips" role="group" aria-label="Choose an invented claimant"></div><wallet-check desk="https://demo.invalid"></wallet-check><p class="small">This is the real box with an invented wallet and an invented list. Nothing is sent.</p></div>
+  <div class="steps-claim"><h2>What happens</h2><ol><li>The box asks your desk for a short text.</li><li>The owner signs it in their wallet. No funds move.</li><li>Your desk checks the signature and sends back one verdict, never the list.</li><li>The owner can add other wallets of theirs, each with its own signature, and write to you.</li></ol><a class="btn" href="docs/campaign.html">Set it up</a></div></div>
+</div>

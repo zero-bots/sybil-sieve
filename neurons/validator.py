@@ -22,7 +22,7 @@ from bittensor._transport.errors import StorageFunctionNotFound
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from sybil_sieve import alias, transport  # noqa: E402
-from sybil_sieve.challenge import build_challenge  # noqa: E402
+from sybil_sieve.challenge import build_challenge, next_difficulty  # noqa: E402
 from sybil_sieve.protocol import LabelRequest  # noqa: E402
 from sybil_sieve.seeds import SeedChain, seed_for  # noqa: E402
 from sybil_sieve.validator_core import ValidatorCore  # noqa: E402
@@ -41,6 +41,7 @@ def parse():
     ap.add_argument("--timeout", type=float, default=12.0)
     ap.add_argument("--batch", type=int, default=160)
     ap.add_argument("--difficulty", type=float, default=0.4)
+    ap.add_argument("--auto-difficulty", action="store_true", help="make farms harder when the best miner has them solved (each round file says how hard it was)")
     ap.add_argument("--weights-every", type=int, default=5, help="rounds between SetWeights")
     ap.add_argument("--state", default=str(Path.home() / ".sybil-sieve" / "validator_state.json"))
     ap.add_argument("--log-json", default=None, help="append per-round results here (testnet evidence)")
@@ -63,7 +64,7 @@ async def main():
     state.parent.mkdir(parents=True, exist_ok=True)
     core = ValidatorCore()
     core.load(state)
-    rnd = 0
+    rnd, difficulty, leader = 0, a.difficulty, []
 
     async with bt.Subtensor(a.network) as client:
         if a.commit_seeds:
@@ -80,7 +81,7 @@ async def main():
             block = await client.block()
             block_hash = (await client.block_info(block)).hash
             seed = seed_for(chain.link(rnd), block_hash)
-            ch = build_challenge(seed, rnd, batch_size=a.batch, difficulty=a.difficulty)
+            ch = build_challenge(seed, rnd, batch_size=a.batch, difficulty=difficulty)
             key = secrets.token_hex(16)   # each miner gets its own wallet names and order
             views = [alias.view(ch.addresses, ch.txs, key, n.hotkey) for n in miners]
             reqs = [LabelRequest(round=rnd, addresses=v[0], txs=v[1]) for v in views]
@@ -103,9 +104,16 @@ async def main():
             if a.rounds_dir:
                 Path(a.rounds_dir).mkdir(parents=True, exist_ok=True)
                 Path(a.rounds_dir, f"round_{rnd:05d}.json").write_text(json.dumps(dict(
-                    round=rnd, block=block, block_hash=block_hash, anchor=chain.anchor, link=chain.link(rnd), seed=seed, batch=a.batch, difficulty=a.difficulty, generator=2,
+                    round=rnd, block=block, block_hash=block_hash, anchor=chain.anchor, link=chain.link(rnd), seed=seed, batch=a.batch, difficulty=difficulty, generator=2,
                     hotkeys=[n.hotkey for n in miners], uids=[n.uid for n in miners], reg_blocks=regs, payout=core.payout,
                     answers=[r for r, _ in res])))
+
+            if a.auto_difficulty and step["valid"].any():
+                leader.append(float(step["now"]["skill"].max()))
+                harder = next_difficulty(difficulty, leader)
+                if harder != difficulty:
+                    log.info("difficulty %.2f -> %.2f", difficulty, harder)
+                    difficulty, leader = harder, []   # judge the new level on its own rounds
 
             if rnd % a.weights_every == a.weights_every - 1 and miners:
                 uids = [n.uid for n in mg]

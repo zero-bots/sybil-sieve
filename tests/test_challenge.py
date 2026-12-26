@@ -48,3 +48,11 @@ def test_baseline_beats_random_on_held_out_rounds():
         rand.append(reward.skill(rng.random(len(ch.addresses)), ch.labels))
         assert set(reasons.values()) <= set(baseline.REASONS)
     assert np.mean(base) > 0.3 > np.mean(rand)
+
+
+def test_difficulty_follows_the_best_miner():
+    from sybil_sieve.challenge import next_difficulty
+    assert next_difficulty(0.4, [0.99] * 9) == 0.4
+    assert next_difficulty(0.4, [0.1] * 5 + [0.99] * 10) == 0.45
+    assert next_difficulty(0.4, [0.5] * 10) == 0.35 and next_difficulty(0.4, [0.85] * 10) == 0.4
+    assert next_difficulty(1.0, [1.0] * 10) == 1.0 and next_difficulty(0.1, [0.0] * 10) == 0.1

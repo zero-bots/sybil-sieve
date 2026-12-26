@@ -47,6 +47,25 @@ python sim/try_model.py my_model.py --rounds 30 --difficulty 0.9 --secret anythi
 
 Try several secrets. A model that wins on one and loses on the next hasn’t learned anything general.
 
+## Practise with answers
+
+```bash
+python sim/practice.py make --out practice --sets 5
+python sim/practice.py grade mine.json practice/answers_0.json
+```
+
+Each set is one round’s question with the answers in a second file. The grade shows your skill and which kinds of honest group you flag by mistake.
+
+## Build a farm instead
+
+The attacker track is a prototype and pays nothing today. You write a recipe, and the open miners try to find your farm:
+
+```bash
+python sim/red_team.py examples/red/quiet.json
+```
+
+The recipe has limits, such as at most four payers and one script, because a crowd of unrelated wallets isn’t a farm.
+
 ## What gets paid
 
 - **New information.** A better version of the open miner’s three clues can replace it. A model that sees something else can earn beside it.
@@ -59,12 +78,12 @@ Ideas the open miners don’t use yet: sweeps back to one collector, transaction
 
 > Sybil Sieve has no NetUID yet, so this section can’t be followed today. It is the command we run on our local chain.
 
-Add your function to `STRATEGIES` in `sybil_sieve/strategies.py` and to the `--strategy` choices in `neurons/miner.py`, register a hotkey, and start it:
+Register a hotkey and start the miner with the same file you tested:
 
 ```bash
 python neurons/miner.py --netuid <N> --network test \
   --wallet.name my-miner --wallet.hotkey default \
-  --port 8091 --external-ip <your public ip> --strategy my_model
+  --port 8091 --external-ip <your public ip> --model my_model.py
 ```
 
-The miner publishes its address with `ServeAxon` and answers only hotkeys that hold a validator permit.
+The miner publishes its address with `ServeAxon` and answers only hotkeys that hold a validator permit. Run [uptime](campaign.html#always-notice-when-something-stops) next to it to hear when it stops.

@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB, SITE, RES = ROOT / "web", ROOT / "site", ROOT / "results"
 LAYOUT = (WEB / "layout.html").read_text()
 NAV = [("Start", ["index", "glossary"]), ("Take part", ["mining", "validating", "protocol"]), ("Understand", ["mechanism", "results", "limits"]),
-       ("Use", ["scan", "api", "market"]), ("Project", ["changes"])]
-ORDER = ["index", "mechanism", "mining", "protocol", "validating", "scan", "api", "results", "limits", "market", "glossary", "changes"]
+       ("Use", ["scan", "campaign", "api", "market"]), ("Project", ["changes"])]
+ORDER = ["index", "mechanism", "mining", "protocol", "validating", "scan", "campaign", "api", "results", "limits", "market", "glossary", "changes"]
 
 
 GROUPS = {"sybil": "Farms", "human": "Single people", "human_group": "Families, one payer and different amounts", "company": "Companies, one payer and equal amounts", "club": "Clubs, strangers following one guide"}
@@ -43,7 +43,13 @@ def values() -> dict[str, str]:
     tests = re.search(r"(\d+) tests? collected", subprocess.run([sys.executable, "-m", "pytest", "--collect-only", "-q"], cwd=ROOT, capture_output=True, text=True).stdout)
     pops = {"mixed": "Graph, baseline, same moment", "specialists": "Three specialists"}
     show = lambda x: f"{x:.2f}"
+    after = json.loads((RES / "hop" / "after.json").read_text())
+    main_rule = after["rules"]["3 to 50"]
     return dict(
+        after_wallets=f"{after['kept_wallets_that_got_hop']:,}", after_auc=f"{main_rule['auc']:.3f}", after_low=f"{main_rule['auc_interval'][0]:.3f}", after_high=f"{main_rule['auc_interval'][1]:.3f}", after_count=f"{main_rule['count_only']:.3f}",
+        after_rows="\n".join(row(b["score"].capitalize(), f"{b['wallets']:,}", pct(b["gathered"])) for b in main_rule["bands"]),
+        hop_wrong=pct(hop["auc"]["graph"]["flagged_kept"]),
+        red_rows="\n".join(row(*m) for m in re.findall(r"^(\w+) .*missed by graph (\d+%), by baseline (\d+%)", out("sim/red_team.py", *(f"examples/red/{n}.json" for n in ("lazy", "quiet", "shuffled"))), re.M)),
         gain_mean=f"{max(*(gain(mean, n) for n in farms), *(max(v[1:]) - v[0] for k, v in curve.items() if k.endswith('contribution'))) * 100:.1f} percentage points",
         gain_worst=f"{max(agree['worst'], *(gain(r, n) for r in runs for n in farms)) * 100:.1f}", planted=f"{skill[0]:.2f}",
         fair_rows="\n".join(row(k, f"{n:,}", pct(f / n)) for k, (f, n) in ((lab, fair["flagged"][key]) for key, lab in GROUPS.items())),
@@ -161,7 +167,7 @@ def explain(body: str, meaning: dict[str, str]) -> str:
 def page(path: str, meta: dict[str, str], content: str, depth: int = 0):
     root = "../" * depth
     scripts = f'<script type="module" src="{root}{meta["script"]}"></script>'
-    doc = fill(LAYOUT, dict(title=html.escape(meta["title"]), description=html.escape(meta["description"]), path="" if path == "index.html" else path.replace("index.html", ""),
+    doc = fill(LAYOUT, dict(lang=meta.get("lang", "en"), title=html.escape(meta["title"]), description=html.escape(meta["description"]), path="" if path == "index.html" else path.replace("index.html", ""),
                             theme=meta["theme"], body=meta["body"], root=root if path != "404.html" else "/", head="", scripts=scripts if path != "404.html" else '<script type="module" src="/base.js"></script>'))
     out = SITE / path
     out.parent.mkdir(exist_ok=True)
@@ -173,6 +179,10 @@ def main():
     for f in sorted((WEB / "pages").glob("*.html")):
         head, body = f.read_text().split("---\n", 2)[1:]
         page(f.name, dict(line.split(": ", 1) for line in head.strip().splitlines()), fill(body, vals))
+    for f in sorted((WEB / "lang").glob("*.md")):   # one page per language, enough to start
+        head, body = f.read_text().split("\n", 1)
+        _, title, about = head.split("|")
+        page(f.name.replace(".md", ".html"), dict(title=title, description=about, theme="#F5F8EC", body="paper", script="base.js", lang=f.stem), '<div class="wrap page"><article class="md intro">' + markdown.markdown(fill(body, vals)) + "</article></div>")
     source = {n: (WEB / "docs" / f"{n}.md").read_text() for n in ORDER}
     meaning = {k: html.escape(v) for k, v in re.findall(r"^\*\*(.+?)\.\*\* (.+)$", source["glossary"], re.M)}
     titles = {n: s.split("\n", 1)[0][2:] for n, s in source.items()}

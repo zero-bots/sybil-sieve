@@ -63,6 +63,12 @@ menu.addEventListener("click", () => { const open = nav.classList.toggle("open")
 document.addEventListener("keydown", (e) => { if (e.key === "Escape" && nav.classList.contains("open")) menu.click(); });
 for (const a of $$(".nav a")) if (new URL(a.href).pathname === location.pathname || (a.href.endsWith("/docs/") && location.pathname.includes("/docs/"))) a.setAttribute("aria-current", "page");
 
+{ // text size, remembered on this device
+  const b = $(".size"), set = (on) => { document.documentElement.classList.toggle("big", on); b.setAttribute("aria-pressed", on); b.textContent = on ? "Normal text" : "Larger text"; };
+  let on = false; try { on = localStorage.getItem("big") === "1"; } catch { /* storage is off */ }
+  set(on); b.addEventListener("click", () => { on = !on; set(on); try { localStorage.setItem("big", on ? "1" : "0"); } catch { /* storage is off */ } });
+}
+
 { // footer: people keep slipping through, the clumps stay
   const rnd = random(9), bits = Array.from({ length: 46 }, () => ({ x: rnd(), y: rnd(), v: 0.16 + rnd() * 0.14 }));
   stage($(".foot-sieve"), (ctx, w, h, dt) => {

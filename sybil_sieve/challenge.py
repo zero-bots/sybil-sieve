@@ -60,6 +60,14 @@ def build_challenge(secret: str, rnd: int, batch_size: int = 160, difficulty: fl
     )
 
 
+def next_difficulty(now: float, leader_skill: list[float], low: float = 0.75, high: float = 0.93, step: float = 0.05, wait: int = 10) -> float:
+    """Harder farms once the best miner has them solved, easier ones when nobody can learn. Looks at the last `wait` rounds."""
+    if len(leader_skill) < wait:
+        return now
+    mean = float(np.mean(leader_skill[-wait:]))
+    return round(min(1.0, max(0.1, now + step * ((mean > high) - (mean < low)))), 3)
+
+
 @dataclass
 class LabelBook:
     """Holds miner answers on delayed wallets until their labels mature."""

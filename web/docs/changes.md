@@ -6,6 +6,9 @@ What changed, and why.
 - **Fixed: the invented farms started earlier than people did.** A miner could score well by looking at time alone. The second generator removes that and adds companies and clubs. All simulations were rerun, and the old results are kept.
 - **Corrected: what clones earn.** The worst single run now covers every number of clones we tried, so it is higher than the figure we gave before: {gain_worst} points, with {gain_mean} on average.
 - **New tools:** HTTP API, assistant server, GitHub Action, Telegram bot, Google Sheets script and a claim contract.
+- **Campaign tools:** follow a list over weeks, a desk and claim-page box where only the owner sees a verdict, a check of what wallets did later, and outage messages.
+- **For miners:** practice sets with answers, an attacker track prototype, and `--model` to run one file. The validator can raise the difficulty by itself.
+- **For everyone:** larger text, five languages for the first page, and a page with the latest rounds.
 - **New pages:** [watch the miners](../arena.html) with a reason for every payment, and [check your own wallets](../mine.html).
 - **Scanner:** referrals, votes, seasons, quadratic funding, holders, money that goes in circles, a review queue and a public summary page.
 - **New tests on Hop’s wallets:** intervals, new clues and early detection. The clone farms now run on every change.

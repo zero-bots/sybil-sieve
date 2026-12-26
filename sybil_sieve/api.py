@@ -69,8 +69,8 @@ def totals(rep: dict) -> dict:
     return {k: v for k, v in rep.items() if k != "results"}
 
 
-def notify(url: str, rep: dict) -> None:
-    req = urllib.request.Request(url, json.dumps(dict(event="scan.finished", **totals(rep))).encode(), {"Content-Type": "application/json"})
+def notify(url: str, rep: dict, event: str = "scan.finished") -> None:
+    req = urllib.request.Request(url, json.dumps(dict(event=event, **totals(rep))).encode(), {"Content-Type": "application/json"})
     try:
         urllib.request.urlopen(req, timeout=10).close()
     except OSError as e:

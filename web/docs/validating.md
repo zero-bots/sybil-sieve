@@ -46,3 +46,16 @@ Every validator asks different questions, but Yuma consensus works best when the
 {agreement_rows}
 
 Validators start apart, because each asks its own questions, and then move together. The last column is the pair that agreed least.
+
+
+## Harder questions over time
+
+Start the validator with `--auto-difficulty`. When the best miner averages above 0.93 skill for ten rounds, farms get a little harder. Below 0.75 they get easier. Each round file says how hard it was, so anyone can still rebuild it. We have tested the rule and the round files, and not yet a long live run with it.
+
+## Publish your rounds
+
+```bash
+python scripts/live.py --rounds logs/testnet_rounds --log logs/testnet_rounds.jsonl --network test --netuid <N>
+```
+
+It rebuilds every round, stops when a published weight doesn’t match, and writes one file for the [latest rounds](../live.html) page: blocks, accuracy, seed anchor and weights.

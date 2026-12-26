@@ -55,6 +55,18 @@ The same miner, given only what had happened by then. Waiting mostly saves hones
 |---|---|---|---|
 {early_rows}
 
+### What the wallets did later
+
+Hop’s list is Hop’s opinion. So we also looked at something nobody chose: what {after_wallets} wallets that kept their airdrop did with the tokens on Ethereum in the 30 days after claiming opened, on 9 June 2022. A wallet counts as gathered when it sent tokens to an address it shares with 2 to 49 other claiming wallets. Our scores come from Arbitrum history that ended ten weeks earlier.
+
+| Score before the airdrop | Wallets | Later gathered in one address |
+|---|---|---|
+{after_rows}
+
+Wallets we scored 30% or higher were gathered nearly three times as often as the rest. The score ranks them with an AUC of {after_auc} ({after_low} to {after_high}).
+
+> **A weak result, and we show it anyway.** Simply counting how few transactions a wallet made reaches {after_count}. So this supports the score only a little. Sharing an address is also not proof: friends can use one exchange account.
+
 ## Are honest groups mistaken for farms?
 
 On invented wallets we know the truth. The graph miner at 50%, over 200 rounds:
@@ -102,5 +114,6 @@ python sim/run_local.py --rounds 40     # about 5 minutes
 python sim/contribution.py              # clone farms
 python sim/agreement.py                 # validator agreement
 python sim/report.py                    # charts and summary
+python scripts/hop_after.py              # what Hop's wallets did later, 2.6 GB
 node --test tests/js/parity.test.mjs    # the website gives the same answers as the Python code
 ```

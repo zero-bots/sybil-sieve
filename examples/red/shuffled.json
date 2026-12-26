@@ -1,0 +1,12 @@
+{
+ "size": 30,
+ "payers": 4,
+ "amount_spread": 0.5,
+ "pay_window": 10000,
+ "start_window": 10000,
+ "steps": 5,
+ "step_gap": 2000,
+ "decoys": 1.0,
+ "skip": 0.3,
+ "sweep": 0.0
+}
