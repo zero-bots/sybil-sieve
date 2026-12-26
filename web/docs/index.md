@@ -3,6 +3,10 @@ Run a full round of miners and a validator on your own machine, then change a mi
 
 You need Linux, macOS or WSL, and Python 3.10 or newer. Bittensor 11 has no native Windows build.
 
+{figure:film_play}
+
+That is the job of a miner: find the wallets that belong to one person. [Try it yourself](../play.html), or run the real thing below.
+
 ## 1. Install
 
 ```bash

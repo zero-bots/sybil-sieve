@@ -3,6 +3,8 @@ The scanner runs the open miner on your own transaction export, inside your brow
 
 [Open the scanner](../scan.html)
 
+{figure:film_scan}
+
 ## Prepare the file
 
 Use a CSV or TSV with a header row and one transaction per line. Column names are matched loosely:

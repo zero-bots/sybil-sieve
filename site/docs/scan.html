@@ -41,9 +41,11 @@
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
-<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html" aria-current=page>Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="scan-a-wallet-list">Scan a wallet list</h1>
-<p>The scanner runs the open miner on your own transaction export, inside your browser. Nothing is uploaded.</p>
+<header class="scene lime" data-scene="scan"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="scan-a-wallet-list">Scan a wallet list</h1>
+<p>The scanner runs the open miner on your own transaction export, inside your browser. Nothing is uploaded.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html" aria-current=page>Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html">Read the code</a><a href="changes.html">Changes</a></aside><article class="md">
 <p><a href="../scan.html">Open the scanner</a></p>
+<figure><video src="../assets/film-scan.mp4" poster="../assets/film-scan.jpg" width="1280" height="800" muted loop playsinline controls preload="none"></video><figcaption>The scanner with our invented sample list. No sound.</figcaption></figure>
+
 <h2 id="prepare-the-file">Prepare the file</h2>
 <p>Use a CSV or TSV with a header row and one transaction per line. Column names are matched loosely:</p>
 <div class="scroll"><table>
@@ -76,7 +78,7 @@
 </tr>
 </tbody>
 </table></div>
-<pre tabindex="0"><code>from,to,timestamp,value,method
+<pre tabindex="0" data-name="Output"><code>from,to,timestamp,value,method
 0xfund…,0xaaa…,2026-03-02 08:00:00,0.05,Transfer
 0xaaa…,0xdex…,2026-03-02 08:21:14,0.02,Swap</code></pre>
 <blockquote>
@@ -207,10 +209,10 @@
 <p>The page keeps the totals of your last eight scans on your device, never the addresses. “Forget them” removes them.</p>
 <h2 id="from-the-command-line">From the command line</h2>
 <p>The same reading and the same model, without a browser:</p>
-<pre tabindex="0"><code><span class="k">python</span> -m sybil_sieve.scan transfers.csv <span class="k">--out</span> scores.csv
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> -m sybil_sieve.scan transfers.csv <span class="k">--out</span> scores.csv
 <span class="k">python</span> -m sybil_sieve.scan transfers.csv <span class="k">--wallets</span> claimers.txt <span class="k">--exchange</span> 0xabc <span class="k">--threshold</span> <span class="m">0.7</span></code></pre>
 <p>Check that a claim file pays what you expect before you put its root in a contract:</p>
-<pre tabindex="0"><code>import { StandardMerkleTree } from &quot;@openzeppelin/merkle-tree&quot;;
+<pre tabindex="0" data-name="Output"><code>import { StandardMerkleTree } from &quot;@openzeppelin/merkle-tree&quot;;
 import fs from &quot;fs&quot;;
 
 const tree = StandardMerkleTree.load(JSON.parse(fs.readFileSync(&quot;wallet-scan-merkle.json&quot;)));
@@ -223,7 +225,7 @@ for (const [i, [address, amount]] of tree.entries()) console.log(address, amount
 <li>Two wallets count as starting together within about 30 seconds.</li>
 <li>The map shows the 500 highest scores. The table and download hold all of them.</li>
 <li>Files up to 40 MB are accepted.</li>
-</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/scan.md">Improve this page</a><a href="campaign.html">Next: Run a campaign</a></div></article><aside class="toc" aria-label="On this page"><a href="#prepare-the-file">Prepare the file</a><a href="#read-the-result">Read the result</a><a href="#decide">Decide</a><a href="#see-what-it-changed">See what it changed</a><a href="#take-it-with-you">Take it with you</a><a href="#from-the-command-line">From the command line</a><a href="#how-far-to-trust-it">How far to trust it</a></aside></div>
+</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/scan.md">Improve this page</a><a href="campaign.html">Next: Run a campaign</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#prepare-the-file">Prepare the file</a><a href="#read-the-result">Read the result</a><a href="#decide">Decide</a><a href="#see-what-it-changed">See what it changed</a><a href="#take-it-with-you">Take it with you</a><a href="#from-the-command-line">From the command line</a><a href="#how-far-to-trust-it">How far to trust it</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

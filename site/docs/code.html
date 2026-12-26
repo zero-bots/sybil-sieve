@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; manifest-src 'self'; worker-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Read the code, Sybil Sieve docs</title>
+<meta name="description" content="Where each part lives, in the order a round uses it. Plain Python, no framework.">
+<link rel="canonical" href="https://sieve.zerobots.network/docs/code.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Read the code, Sybil Sieve docs">
+<meta property="og:description" content="Where each part lives, in the order a round uses it. Plain Python, no framework.">
+<meta property="og:url" content="https://sieve.zerobots.network/docs/code.html">
+<meta property="og:image" content="https://sieve.zerobots.network/assets/share-2.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:site" content="@zero_bots">
+<meta name="theme-color" content="#F5F8EC">
+<link rel="icon" href="../assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/logo-512.png">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="preload" href="../fonts/space-grotesk-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../site.css">
+</head>
+<body class="paper" data-root="../">
+<a class="skip" href="#main">Skip to content</a>
+<header class="bar">
+  <a class="brand" href="../"><img src="../assets/logo.svg" width="40" height="40" alt="">Sybil Sieve</a>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="../play.html">Play</a>
+    <a href="../scan.html">Scan a list</a>
+    <a href="../verify.html">Verify</a>
+    <a href="../docs/">Docs</a>
+    <a href="../judges.html">For judges</a>
+  </nav>
+  <div class="social">
+    <a href="https://x.com/zero_bots" aria-label="X"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M18.2 2.3h3.3l-7.2 8.2 8.5 11.2h-6.7l-5.2-6.8-6 6.8H1.6l7.7-8.8L1.2 2.3h6.8l4.7 6.2zm-1.2 17.5h1.8L7 4.1H5z"/></svg></a>
+    <a href="https://t.me/zerobots_news" aria-label="Telegram"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M21.9 4.3 18.7 19.4c-.2 1.1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.5-.6-.2L6.2 13.1l-4.9-1.5c-1.1-.3-1.1-1.1.2-1.6L20.5 2.7c.9-.3 1.7.2 1.4 1.6z"/></svg></a>
+    <a href="https://github.com/zero-bots/sybil-sieve" aria-label="GitHub"><svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+  </div>
+  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
+</header>
+<main id="main">
+<header class="scene lime" data-scene="code"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="read-the-code">Read the code</h1>
+<p>Where each part lives, in the order a round uses it. Plain Python, no framework.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html" aria-current=page>Read the code</a><a href="changes.html">Changes</a></aside><article class="md">
+<h2 id="one-round-file-by-file">One round, file by file</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>File</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>sybil_sieve/seeds.py</code></td>
+<td>Fixes every future question with one public hash</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>sybil_sieve/generator.py</code></td>
+<td>Invents people, honest groups and farms</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>sybil_sieve/challenge.py</code></td>
+<td>Picks the batch, hides which wallets count now, later or never</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>sybil_sieve/alias.py</code></td>
+<td>Renames every wallet, differently for each miner</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>sybil_sieve/transport.py</code></td>
+<td>Sends the signed request and checks the signature</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>sybil_sieve/reward.py</code></td>
+<td>Turns answers into skill and finds copies</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>sybil_sieve/contribution.py</code></td>
+<td>Combines the answers and pays what each one added</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>sybil_sieve/validator_core.py</code></td>
+<td>Holds the state between rounds and gives the <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>neurons/validator.py</code> and <code>neurons/miner.py</code> connect these steps to Bittensor. The simulations call the same <code>ValidatorCore</code>, so a local result is a result of the real code.</p>
+<h2 id="run-one-round-by-hand">Run one round by hand</h2>
+<pre tabindex="0" data-name="Python"><code><span class="k">from</span> sybil_sieve <span class="k">import</span> baseline
+<span class="k">from</span> sybil_sieve.challenge <span class="k">import</span> build_challenge
+<span class="k">from</span> sybil_sieve.validator_core <span class="k">import</span> ValidatorCore
+
+core = ValidatorCore()
+<span class="k">for</span> n <span class="k">in</span> range(<span class="m">12</span>):
+    question = build_challenge(<span class="s">&quot;my secret&quot;</span>, n)
+    good, _ = baseline.predict(question.addresses, question.txs, two_hop=True)
+    plain, _ = baseline.predict(question.addresses, question.txs)
+    result = core.step(question, [<span class="s">&quot;good&quot;</span>, <span class="s">&quot;plain&quot;</span>], [{&quot;predictions<span class="s">&quot;: good}, {&quot;</span>predictions&quot;: plain}])
+
+print(<span class="s">&quot;skill&quot;</span>, result[<span class="s">&quot;now&quot;</span>][<span class="s">&quot;skill&quot;</span>].round(<span class="m">3</span>))
+print(<span class="s">&quot;pay  &quot;</span>, core.weights([<span class="s">&quot;good&quot;</span>, <span class="s">&quot;plain&quot;</span>]).round(<span class="m">3</span>))</code></pre>
+<p>It prints how good each answer was, and what the chain would receive:</p>
+<pre tabindex="0" data-name="Output"><code>skill [0.842 0.922]
+pay   [1. 0.]</code></pre>
+<p>The second miner did better in this last round and still earns nothing. Pay follows what a miner added over many rounds, so one good round doesn’t change it.</p>
+<h2 id="the-step-that-decides-pay">The step that decides pay</h2>
+<p>Three lines carry the idea. <code>value</code> is the skill of the combined answer of a set of miners, fitted on earlier batches and tested on this one. This is a shortened version:</p>
+<pre tabindex="0" data-name="Python"><code>v = value([*paid, i])          <span class="c"># with this miner</span>
+gain = v - best                <span class="c"># what it added to the miners already paid</span>
+admitted = steady(gain)        <span class="c"># clearly above zero over at least 6 batches</span></code></pre>
+<p>Admitted miners then share the total by <span class="term" tabindex="0">Shapley value<span role="tooltip">A fair way to split a result: each member’s average contribution over every joining order.</span></span>. The full version is <a href="https://github.com/zero-bots/sybil-sieve/blob/main/sybil_sieve/contribution.py">contribution.py</a>, with its reasons written at the top.</p>
+<h2 id="around-the-core">Around the core</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Folder</th>
+<th>What is in it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sim/</code></td>
+<td>Local runs, <span class="term" tabindex="0">clone<span role="tooltip">An extra hotkey that repeats another miner’s answer, often with a little noise.</span></span> farms, validator agreement, practice sets, the attacker track</td>
+</tr>
+<tr>
+<td><code>scripts/</code></td>
+<td>Real-wallet checks, replay of published rounds, site build</td>
+</tr>
+<tr>
+<td><code>site/lib/</code></td>
+<td>The same model and scoring in JavaScript, with no library</td>
+</tr>
+<tr>
+<td><code>tests/</code></td>
+<td>83 Python tests, a check that browser and Python agree, and a contract test in a local EVM</td>
+</tr>
+<tr>
+<td><code>results/</code></td>
+<td>The numbers behind this site, with the runs we replaced</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="change-something">Change something</h2>
+<ol>
+<li>Change the code.</li>
+<li>Run <code>python -m pytest -q</code>. It includes 15 clone farms, and fails when one of them gains 15 points or more.</li>
+<li>Run <code>python scripts/build_site.py</code>. Most numbers on these pages are read from <code>results/</code> when the site is built.</li>
+</ol><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/code.md">Improve this page</a><a href="changes.html">Next: Changes</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#one-round-file-by-file">One round, file by file</a><a href="#run-one-round-by-hand">Run one round by hand</a><a href="#the-step-that-decides-pay">The step that decides pay</a><a href="#around-the-core">Around the core</a><a href="#change-something">Change something</a></aside></div>
+</main>
+<footer class="foot">
+  <div class="wrap foot-grid">
+    <div class="foot-lead"><img src="../assets/logo.svg" width="64" height="64" alt=""><p>A Bittensor subnet design where miners compete to find wallet farms, and are paid only for what they add.</p></div>
+    <div><h2>Use it</h2><a href="../play.html">Catch a farm</a><a href="../scan.html">Scan a wallet list</a><a href="../mine.html">Check your own wallets</a><a href="../arena.html">Watch the miners</a><a href="../claim.html">For claimants</a><a href="../live.html">Latest rounds</a><a href="../verify.html">Verify a run</a><a href="../judges.html">For judges</a></div>
+    <div><h2>Read</h2><a href="../docs/">Quickstart</a><a href="../docs/mechanism.html">How pay works</a><a href="../docs/mining.html">Write a miner</a><a href="../docs/limits.html">Known limits</a></div>
+    <div><h2>Follow</h2><a href="https://github.com/zero-bots/sybil-sieve">GitHub</a><a href="https://x.com/zero_bots">X</a><a href="https://t.me/zerobots_news">Telegram</a><a href="mailto:contact@zerobots.network">contact@zerobots.network</a><button class="size" type="button" aria-pressed="false">Larger text</button></div>
+  </div>
+  <nav class="wrap langs" aria-label="Languages"><a href="../" lang="en" hreflang="en">English</a><a href="../es.html" lang="es" hreflang="es">Español</a><a href="../pt.html" lang="pt" hreflang="pt">Português</a><a href="../ja.html" lang="ja" hreflang="ja">日本語</a><a href="../ko.html" lang="ko" hreflang="ko">한국어</a><a href="../zh.html" lang="zh" hreflang="zh">中文</a></nav>
+  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Not yet live on testnet. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
+</footer>
+<script type="module" src="../docs.js"></script>
+</body>
+</html>

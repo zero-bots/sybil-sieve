@@ -41,13 +41,13 @@
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
-<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html" aria-current=page>API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="api-and-other-tools">API and other tools</h1>
-<p>Run the open miner from your own code, an AI assistant, a GitHub workflow or the command line. All of it runs on your machine.</p>
+<header class="scene lime" data-scene="api"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="api-and-other-tools">API and other tools</h1>
+<p>Run the open miner from your own code, an AI assistant, a GitHub workflow or the command line. All of it runs on your machine.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html" aria-current=page>API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html">Read the code</a><a href="changes.html">Changes</a></aside><article class="md">
 <h2 id="http-api">HTTP API</h2>
-<pre tabindex="0"><code><span class="k">git</span> clone https://github.com/zero-bots/sybil-sieve &amp;&amp; <span class="k">cd</span> sybil-sieve
+<pre tabindex="0" data-name="Terminal"><code><span class="k">git</span> clone https://github.com/zero-bots/sybil-sieve &amp;&amp; <span class="k">cd</span> sybil-sieve
 <span class="k">pip</span> install -r requirements.txt
 <span class="k">python</span> -m sybil_sieve.api <span class="k">--port</span> <span class="m">8090</span></code></pre>
-<pre tabindex="0"><code><span class="k">import</span> json, urllib.request
+<pre tabindex="0" data-name="Python"><code><span class="k">import</span> json, urllib.request
 
 body = {&quot;csv<span class="s">&quot;: [open(&quot;</span>transfers.csv<span class="s">&quot;).read()], &quot;</span>exchanges<span class="s">&quot;: [&quot;</span>0xabc<span class="s">&quot;], &quot;</span>threshold&quot;: <span class="m">0.5</span>}
 req = urllib.request.Request(<span class="s">&quot;http://127.0.0.1:8090/v1/scan&quot;</span>, json.dumps(body).encode(),
@@ -111,10 +111,10 @@ print(json.load(urllib.request.urlopen(req))[<span class="s">&quot;counts&quot;<
 <p><strong>Privacy.</strong> Nothing is written to disk and no request is logged. The server listens on your own machine only, so put a TLS proxy in front before you open it to others.</p>
 <h2 id="ai-assistants">AI assistants</h2>
 <p>The MCP server lets an assistant answer “are there farms in this list?” about files on your computer. It has two tools, <code>scan_wallets</code> and <code>explain_wallet</code>, and makes no network calls. The assistant you connect does see the results.</p>
-<pre tabindex="0"><code>{&quot;mcpServers<span class="s">&quot;: {&quot;</span>sieve<span class="s">&quot;: {&quot;</span>command<span class="s">&quot;: &quot;</span>python<span class="s">&quot;, &quot;</span>args<span class="s">&quot;: [&quot;</span>-m<span class="s">&quot;, &quot;</span>sybil_sieve.mcp<span class="s">&quot;], &quot;</span>env<span class="s">&quot;: {&quot;</span>PYTHONPATH<span class="s">&quot;: &quot;</span>/path/to/sybil-sieve&quot;}}}}</code></pre>
+<pre tabindex="0" data-name="JSON"><code>{&quot;mcpServers<span class="s">&quot;: {&quot;</span>sieve<span class="s">&quot;: {&quot;</span>command<span class="s">&quot;: &quot;</span>python<span class="s">&quot;, &quot;</span>args<span class="s">&quot;: [&quot;</span>-m<span class="s">&quot;, &quot;</span>sybil_sieve.mcp<span class="s">&quot;], &quot;</span>env<span class="s">&quot;: {&quot;</span>PYTHONPATH<span class="s">&quot;: &quot;</span>/path/to/sybil-sieve&quot;}}}}</code></pre>
 <h2 id="github-action">GitHub Action</h2>
 <p>Keep a claim list in a repository and check it on every change:</p>
-<pre tabindex="0"><code>- uses: actions/checkout@v4
+<pre tabindex="0" data-name="YAML"><code>- uses: actions/checkout@v4
 - uses: zero-bots/sybil-sieve@main
   with:
     files: exports/transfers.csv
@@ -123,14 +123,14 @@ print(json.load(urllib.request.urlopen(req))[<span class="s">&quot;counts&quot;<
 <p>The run fails when more than 30% of the wallets are suspect. Totals appear in the run summary. Scores go to a CSV in the runner’s temporary folder.</p>
 <h2 id="javascript">JavaScript</h2>
 <p>The scanner’s code has no dependencies and works in a browser or Node:</p>
-<pre tabindex="0"><code>import { parse, scan } from &quot;./site/lib/scan-core.js&quot;;
+<pre tabindex="0" data-name="Output"><code>import { parse, scan } from &quot;./site/lib/scan-core.js&quot;;
 import fs from &quot;fs&quot;;
 
 const { txs } = parse(fs.readFileSync(&quot;transfers.csv&quot;, &quot;utf8&quot;));
 for (const w of scan(txs, null, new Set([&quot;0xabc&quot;]))) console.log(w.wallet, w.p, w.reason);</code></pre>
 <h2 id="telegram-bot">Telegram bot</h2>
 <p>For a team’s admins. Send the bot an export in a private chat and it answers with totals and a CSV.</p>
-<pre tabindex="0"><code>BOT_TOKEN=... BOT_ADMINS=<span class="m">12345</span>,<span class="m">67890</span> python integrations/telegram_bot.py</code></pre>
+<pre tabindex="0" data-name="Terminal"><code>BOT_TOKEN=... BOT_ADMINS=<span class="m">12345</span>,<span class="m">67890</span> python integrations/telegram_bot.py</code></pre>
 <p>Only the listed user ids get an answer, and never in a group. Telegram itself does see the file, so use the <a href="../scan.html">scanner</a> for a list that must not leave your computer.</p>
 <h2 id="google-sheets">Google Sheets</h2>
 <p><a href="https://github.com/zero-bots/sybil-sieve/blob/main/integrations/google_sheets.gs">google_sheets.gs</a> adds a menu that scores the open sheet through your own copy of the API. It is written against Google’s documentation, and we have not run it inside Google Sheets yet.</p>
@@ -138,7 +138,7 @@ for (const w of scan(txs, null, new Set([&quot;0xabc&quot;]))) console.log(w.wal
 <p><a href="https://github.com/zero-bots/sybil-sieve/blob/main/contracts/ReviewedClaim.sol">ReviewedClaim.sol</a> pays the wallets in the Merkle tree that the scanner exports. The tree stays closed for a time you choose, so people can appeal and you can replace it. Once claiming opens, nobody can change it.</p>
 <blockquote>
 <p><strong>Not audited and not deployed.</strong> It passes its test in a local EVM and runs on any EVM chain, BNB Chain included. Have it reviewed before it holds real money.</p>
-</blockquote><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/api.md">Improve this page</a><a href="results.html">Next: Results</a></div></article><aside class="toc" aria-label="On this page"><a href="#http-api">HTTP API</a><a href="#ai-assistants">AI assistants</a><a href="#github-action">GitHub Action</a><a href="#javascript">JavaScript</a><a href="#telegram-bot">Telegram bot</a><a href="#google-sheets">Google Sheets</a><a href="#claim-contract">Claim contract</a></aside></div>
+</blockquote><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/api.md">Improve this page</a><a href="results.html">Next: Results</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#http-api">HTTP API</a><a href="#ai-assistants">AI assistants</a><a href="#github-action">GitHub Action</a><a href="#javascript">JavaScript</a><a href="#telegram-bot">Telegram bot</a><a href="#google-sheets">Google Sheets</a><a href="#claim-contract">Claim contract</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

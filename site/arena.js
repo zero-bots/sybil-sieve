@@ -4,7 +4,7 @@ import { profit, why } from "./lib/arena-core.js";
 const input = $("#round"), list = $(".reasons"), play = $(".play"), NAME = (m) => m.replace("_", " ").replace(/^./, (c) => c.toUpperCase());
 let data = null, at = 0, pick = 0, timer = 0, now = [];
 
-const view = stage($(".arena"), (ctx, w, h, dt) => {
+const view = stage($(".duel"), (ctx, w, h, dt) => {
   if (!data) return;
   const { miners, rounds } = data, r = rounds[at], k = calm ? 1 : 1 - Math.exp(-dt * 7), small = w < 640, base = h - (small ? 26 : 44), X = (i) => (i + 0.5) * w / miners.length;
   ctx.strokeStyle = STEEL; ctx.lineWidth = 2; ctx.beginPath(); [0, 0.5, 1].forEach((s) => { const y = mix(base, 34, s); ctx.moveTo(0, y); ctx.lineTo(w, y); }); ctx.stroke();
@@ -33,7 +33,7 @@ function show(r) {
 const stop = () => { clearInterval(timer); timer = 0; play.textContent = "Play all rounds"; };
 play.addEventListener("click", () => { if (!data) return; if (timer) return stop(); let r = at >= 39 ? 0 : at; play.textContent = "Pause"; timer = setInterval(() => { show(r++); if (r >= data.rounds.length) stop(); }, 450); });
 input.addEventListener("input", () => { if (data) { stop(); show(+input.value); } });
-$(".arena").addEventListener("click", (e) => { if (data) { pick = clamp(Math.floor(e.offsetX / e.target.clientWidth * data.miners.length), 0, data.miners.length - 1); show(at); } });
+$(".duel").addEventListener("click", (e) => { if (data) { pick = clamp(Math.floor(e.offsetX / e.target.clientWidth * data.miners.length), 0, data.miners.length - 1); show(at); } });
 
 const ids = ["pool", "share", "price", "server", "fee"], money = (x) => `${x < 0 ? "-" : ""}$${Math.abs(x).toLocaleString("en-US", { maximumFractionDigits: 2 })}`;
 function earn() {

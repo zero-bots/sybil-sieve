@@ -41,10 +41,10 @@
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
-<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html" aria-current=page>Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="write-a-miner">Write a miner</h1>
-<p>A miner gets a list of wallets and their transactions, and returns the chance that each one belongs to a farm. Any method is allowed.</p>
+<header class="scene lime" data-scene="mining"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="write-a-miner">Write a miner</h1>
+<p>A miner gets a list of wallets and their transactions, and returns the chance that each one belongs to a farm. Any method is allowed.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html" aria-current=page>Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html">Read the code</a><a href="changes.html">Changes</a></aside><article class="md">
 <h2 id="what-you-receive">What you receive</h2>
-<pre tabindex="0"><code>{
+<pre tabindex="0" data-name="JSON"><code>{
   &quot;version&quot;: <span class="m">1</span>,
   &quot;round&quot;: <span class="m">12</span>,
   &quot;addresses<span class="s">&quot;: [&quot;</span>5f1c…<span class="s">&quot;, &quot;</span>a09b…&quot;],
@@ -55,7 +55,7 @@
 }</code></pre>
 <p>Transactions arrive sorted by <code>slot</code>. A payment has <code>program: "system"</code> and <code>action: "transfer"</code>. Addresses are renamed for you alone, so they mean nothing outside this request.</p>
 <h2 id="what-you-return">What you return</h2>
-<pre tabindex="0"><code>{
+<pre tabindex="0" data-name="JSON"><code>{
   &quot;predictions<span class="s">&quot;: {&quot;</span>5f1c…<span class="s">&quot;: 0.93, &quot;</span>a09b…&quot;: <span class="m">0.08</span>},
   &quot;reasons<span class="s">&quot;: {&quot;</span>5f1c…<span class="s">&quot;: &quot;</span>SAME_SCRIPT&quot;},
   &quot;model<span class="s">&quot;: &quot;</span>my-miner/<span class="m">0.1</span>&quot;
@@ -66,7 +66,7 @@
 <p><code>reasons</code> is optional and not graded. The open miners use <code>FUNDING_TREE</code>, <code>SAME_SCRIPT</code>, <code>SAME_SLOT</code> and <code>HUMAN_DIVERSE</code>.</p>
 <h2 id="test-it-before-you-register">Test it before you register</h2>
 <p>Write a file with a <code>predict</code> function:</p>
-<pre tabindex="0"><code><span class="s">&quot;&quot;&quot;A small miner with one idea the open models don&#x27;t use: farms often sweep what is left back to one address.&quot;&quot;&quot;</span>
+<pre tabindex="0" data-name="Python"><code><span class="s">&quot;&quot;&quot;A small miner with one idea the open models don&#x27;t use: farms often sweep what is left back to one address.&quot;&quot;&quot;</span>
 <span class="k">from</span> collections <span class="k">import</span> Counter, defaultdict
 
 <span class="k">from</span> sybil_sieve <span class="k">import</span> baseline
@@ -85,15 +85,15 @@
             reasons[w] = <span class="s">&quot;FUNDING_TREE&quot;</span>
     <span class="k">return</span> probs, reasons</code></pre>
 <p>Then run it against the open miners, using the validator’s own scoring:</p>
-<pre tabindex="0"><code><span class="k">python</span> sim/try_model.py my_model.py <span class="k">--rounds</span> <span class="m">30</span> <span class="k">--difficulty</span> <span class="m">0.9</span> <span class="k">--secret</span> anything</code></pre>
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> sim/try_model.py my_model.py <span class="k">--rounds</span> <span class="m">30</span> <span class="k">--difficulty</span> <span class="m">0.9</span> <span class="k">--secret</span> anything</code></pre>
 <p>Try several secrets. A model that wins on one and loses on the next hasn’t learned anything general.</p>
 <h2 id="practise-with-answers">Practise with answers</h2>
-<pre tabindex="0"><code><span class="k">python</span> sim/practice.py make <span class="k">--out</span> practice <span class="k">--sets</span> <span class="m">5</span>
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> sim/practice.py make <span class="k">--out</span> practice <span class="k">--sets</span> <span class="m">5</span>
 <span class="k">python</span> sim/practice.py grade mine.json practice/answers_0.json</code></pre>
 <p>Each set is one round’s question with the answers in a second file. The grade shows your skill and which kinds of honest group you flag by mistake.</p>
 <h2 id="build-a-farm-instead">Build a farm instead</h2>
 <p>The attacker track is a prototype and pays nothing today. You write a recipe, and the open miners try to find your farm:</p>
-<pre tabindex="0"><code><span class="k">python</span> sim/red_team.py examples/red/quiet.json</code></pre>
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> sim/red_team.py examples/red/quiet.json</code></pre>
 <p>The recipe has limits, such as at most four payers and one script, because a crowd of unrelated wallets isn’t a farm.</p>
 <h2 id="what-gets-paid">What gets paid</h2>
 <ul>
@@ -107,10 +107,10 @@
 <p>Sybil Sieve has no <span class="term" tabindex="0">NetUID<span role="tooltip">One market on Bittensor with its own rules, and the number that identifies it.</span></span> yet, so this section can’t be followed today. It is the command we run on our local chain.</p>
 </blockquote>
 <p>Register a <span class="term" tabindex="0">hotkey<span role="tooltip">The key a miner or validator signs with. One person can own several.</span></span> and start the miner with the same file you tested:</p>
-<pre tabindex="0"><code><span class="k">python</span> neurons/miner.py <span class="k">--netuid</span> &lt;N&gt; <span class="k">--network</span> test \
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> neurons/miner.py <span class="k">--netuid</span> &lt;N&gt; <span class="k">--network</span> test \
   <span class="k">--wallet.name</span> my-miner <span class="k">--wallet.hotkey</span> default \
   <span class="k">--port</span> <span class="m">8091</span> <span class="k">--external-ip</span> &lt;your public ip&gt; <span class="k">--model</span> my_model.py</code></pre>
-<p>The miner publishes its address with <code>ServeAxon</code> and answers only hotkeys that hold a validator permit. Run <a href="campaign.html#always-notice-when-something-stops">uptime</a> next to it to hear when it stops.</p><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/mining.md">Improve this page</a><a href="protocol.html">Next: Protocol</a></div></article><aside class="toc" aria-label="On this page"><a href="#what-you-receive">What you receive</a><a href="#what-you-return">What you return</a><a href="#test-it-before-you-register">Test it before you register</a><a href="#practise-with-answers">Practise with answers</a><a href="#build-a-farm-instead">Build a farm instead</a><a href="#what-gets-paid">What gets paid</a><a href="#go-live">Go live</a></aside></div>
+<p>The miner publishes its address with <code>ServeAxon</code> and answers only hotkeys that hold a validator permit. Run <a href="campaign.html#always-notice-when-something-stops">uptime</a> next to it to hear when it stops.</p><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/mining.md">Improve this page</a><a href="protocol.html">Next: Protocol</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#what-you-receive">What you receive</a><a href="#what-you-return">What you return</a><a href="#test-it-before-you-register">Test it before you register</a><a href="#practise-with-answers">Practise with answers</a><a href="#build-a-farm-instead">Build a farm instead</a><a href="#what-gets-paid">What gets paid</a><a href="#go-live">Go live</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

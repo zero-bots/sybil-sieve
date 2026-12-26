@@ -41,20 +41,23 @@
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
-<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./" aria-current=page>Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="quickstart">Quickstart</h1>
-<p>Run a full round of miners and a validator on your own machine, then change a miner and see what it earns. No wallet, no tokens, about five minutes.</p>
+<header class="scene lime" data-scene="index"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="quickstart">Quickstart</h1>
+<p>Run a full round of miners and a validator on your own machine, then change a miner and see what it earns. No wallet, no tokens, about five minutes.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./" aria-current=page>Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html">Read the code</a><a href="changes.html">Changes</a></aside><article class="md">
 <p>You need Linux, macOS or WSL, and Python 3.10 or newer. Bittensor 11 has no native Windows build.</p>
+<figure><video src="../assets/film-play.mp4" poster="../assets/film-play.jpg" width="1280" height="800" muted loop playsinline controls preload="none"></video><figcaption>One round of the farm game. No sound.</figcaption></figure>
+
+<p>That is the job of a miner: find the wallets that belong to one person. <a href="../play.html">Try it yourself</a>, or run the real thing below.</p>
 <h2 id="1-install">1. Install</h2>
-<pre tabindex="0"><code><span class="k">git</span> clone https://github.com/zero-bots/sybil-sieve
+<pre tabindex="0" data-name="Terminal"><code><span class="k">git</span> clone https://github.com/zero-bots/sybil-sieve
 <span class="k">cd</span> sybil-sieve
 <span class="k">python3</span> -m venv .venv &amp;&amp; <span class="k">.</span> .venv/bin/activate
 <span class="k">pip</span> install -r requirements.txt
 <span class="k">python</span> -m pytest -q</code></pre>
 <h2 id="2-watch-miners-compete">2. Watch miners compete</h2>
 <p>This starts one validator and eleven miners. They talk over real HTTP requests signed with throwaway <span class="term" tabindex="0">hotkeys<span role="tooltip">The key a miner or validator signs with. One person can own several.</span></span>.</p>
-<pre tabindex="0"><code><span class="k">python</span> sim/run_local.py <span class="k">--rounds</span> <span class="m">8</span> <span class="k">--out</span> /tmp/sieve</code></pre>
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> sim/run_local.py <span class="k">--rounds</span> <span class="m">8</span> <span class="k">--out</span> /tmp/sieve</code></pre>
 <p>Each line is one round. The number beside a miner is its share of all miner pay.</p>
-<pre tabindex="0"><code>round   3  wallets=160 bots=93  graph=0.000  baseline=0.000  ...
+<pre tabindex="0" data-name="Output"><code>round   3  wallets=160 bots=93  graph=0.000  baseline=0.000  ...
 round   4  wallets=160 bots=79  graph=1.000  baseline=0.000  ...</code></pre>
 <p>Nothing is paid for the first four rounds, because the validator needs evidence before it pays anyone.</p>
 <blockquote>
@@ -62,8 +65,8 @@ round   4  wallets=160 bots=79  graph=1.000  baseline=0.000  ...</code></pre>
 </blockquote>
 <h2 id="3-try-your-own-model">3. Try your own model</h2>
 <p><a href="https://github.com/zero-bots/sybil-sieve/blob/main/examples/my_model.py"><code>examples/my_model.py</code></a> adds one idea to the open miner. Test whether it would be paid:</p>
-<pre tabindex="0"><code><span class="k">python</span> sim/try_model.py examples/my_model.py <span class="k">--difficulty</span> <span class="m">0.9</span></code></pre>
-<pre tabindex="0"><code>30 rounds, difficulty 0.9
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> sim/try_model.py examples/my_model.py <span class="k">--difficulty</span> <span class="m">0.9</span></code></pre>
+<pre tabindex="0" data-name="Output"><code>30 rounds, difficulty 0.9
   yours      skill 0.809   share of pay  87.1%
   graph      skill 0.791   share of pay   0.0%
   baseline   skill 0.476   share of pay   8.3%
@@ -99,7 +102,7 @@ round   4  wallets=160 bots=79  graph=1.000  baseline=0.000  ...</code></pre>
 <td><a href="limits.html">Known limits</a></td>
 </tr>
 </tbody>
-</table></div><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/index.md">Improve this page</a><a href="mechanism.html">Next: How pay works</a></div></article><aside class="toc" aria-label="On this page"><a href="#1-install">1. Install</a><a href="#2-watch-miners-compete">2. Watch miners compete</a><a href="#3-try-your-own-model">3. Try your own model</a><a href="#where-to-go-next">Where to go next</a></aside></div>
+</table></div><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/index.md">Improve this page</a><a href="mechanism.html">Next: How pay works</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#1-install">1. Install</a><a href="#2-watch-miners-compete">2. Watch miners compete</a><a href="#3-try-your-own-model">3. Try your own model</a><a href="#where-to-go-next">Where to go next</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">

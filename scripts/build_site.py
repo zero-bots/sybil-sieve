@@ -19,8 +19,8 @@ ROOT = Path(__file__).resolve().parents[1]
 WEB, SITE, RES = ROOT / "web", ROOT / "site", ROOT / "results"
 LAYOUT = (WEB / "layout.html").read_text()
 NAV = [("Start", ["index", "glossary"]), ("Take part", ["mining", "validating", "protocol"]), ("Understand", ["mechanism", "results", "limits"]),
-       ("Use", ["scan", "campaign", "api", "market"]), ("Project", ["changes"])]
-ORDER = ["index", "mechanism", "mining", "protocol", "validating", "scan", "campaign", "api", "results", "limits", "market", "glossary", "changes"]
+       ("Use", ["scan", "campaign", "api", "market"]), ("Project", ["code", "changes"])]
+ORDER = ["index", "mechanism", "mining", "protocol", "validating", "scan", "campaign", "api", "results", "limits", "market", "glossary", "code", "changes"]
 
 
 GROUPS = {"sybil": "Farms", "human": "Single people", "human_group": "Families, one payer and different amounts", "company": "Companies, one payer and equal amounts", "club": "Clubs, strangers following one guide"}
@@ -52,6 +52,7 @@ def values() -> dict[str, str]:
         l0_wallets=f"{l0['wallets']:,}", l0_auc=f"{l0['auc']['graph']['mean']:.3f}", l0_low="{0:.3f}".format(l0["auc"]["graph"]["interval"][0]), l0_high="{1:.3f}".format(*l0["auc"]["graph"]["interval"]),
         l0_wrong=pct(l0["auc"]["graph"]["flagged_claimed"]), l0_script_wrong=pct(l0["auc"]["script"]["flagged_claimed"]), l0_script_caught=pct(l0["auc"]["script"]["flagged_listed"]),
         l0_rows="\n".join(row(names[k], f"{v['mean']:.3f}", "{0:.3f} to {1:.3f}".format(*v["interval"]), *((pct(v["flagged_listed"]), pct(v["flagged_claimed"])) if k != "few_txs" else ("", ""))) for k, v in l0["auc"].items()),
+        hand=out("-c", re.search(r"## Run one round by hand\n\n```python\n(.*?)```", (WEB / "docs" / "code.md").read_text(), re.S).group(1)),
         hop_wrong=pct(hop["auc"]["graph"]["flagged_kept"]),
         red_rows="\n".join(row(*m) for m in re.findall(r"^(\w+) .*missed by graph (\d+%), by baseline (\d+%)", out("sim/red_team.py", *(f"examples/red/{n}.json" for n in ("lazy", "quiet", "shuffled"))), re.M)),
         gain_mean=f"{max(*(gain(mean, n) for n in farms), *(max(v[1:]) - v[0] for k, v in curve.items() if k.endswith('contribution'))) * 100:.1f} percentage points",
@@ -112,12 +113,14 @@ def figures() -> dict[str, str]:
     chain += text(70, 146, "Public first", "#C6FF3D", 15) + text(360, 146, "Each round reveals the next link", "#98A2B3", 15) + text(650, 146, "Last", "#98A2B3", 15)
     wire = '<path d="M170 90 H550 M550 190 H170" stroke="#252B36" stroke-width="3"/>' + "".join(move("M170 90 H550", "#FF6B6B" if k == 1 else "#F2F4F7", k * .5, 3.4) + move("M550 190 H170", "#FF6B6B" if k == 1 else "#C6FF3D", 1.7 + k * .5, 3.4) for k in range(4))
     wire += ring(110, 140, 62) + ring(610, 140, 62) + text(110, 146, "Validator") + text(610, 146, "Miner") + text(360, 68, "Signed: renamed wallets and transactions", "#98A2B3", 16) + text(360, 226, "One probability for every wallet", "#98A2B3", 16)
-    return dict(flow=wrap(720, 350, "A batch goes to three miners, answers are combined, and only miners that add something are paid", flow, "Every miner sees the batch. Only the ones that improve the combined answer are paid."),
+    film = lambda name, cap: f'<figure><video src="../assets/{name}.mp4" poster="../assets/{name}.jpg" width="1280" height="800" muted loop playsinline controls preload="none"></video><figcaption>{cap}</figcaption></figure>'
+    return dict(film_scan=film("film-scan", "The scanner with our invented sample list. No sound."), film_play=film("film-play", "One round of the farm game. No sound."), flow=wrap(720, 350, "A batch goes to three miners, answers are combined, and only miners that add something are paid", flow, "Every miner sees the batch. Only the ones that improve the combined answer are paid."),
                 clones=wrap(720, 290, "A source alone and the same source with three clones earn the same in total", clones, "One operator’s pay, before and after adding clones."),
                 chain=wrap(720, 170, "A chain of hashes where every link points back to the public anchor", chain, "Every link hashes to the one before it, so the first public hash fixes them all."),
                 wire=wrap(720, 260, "The validator sends a signed request and the miner returns probabilities", wire, "One round between the validator and one miner."))
 
 
+SHELL = {"bash": "Terminal", "python": "Python", "json": "JSON", "html": "HTML", "yaml": "YAML"}
 KEYWORDS = {"python": r"\b(def|return|from|import|for|in|if|else|or|and|not|assert|lambda|set|dict|as)\b", "bash": r"^(git|cd|python3?|pip|node)\b|(?<=&& )(cd|\.)|(?<=\s)--[\w.-]+", "json": r"\b(true|false|null)\b"}
 
 
@@ -194,7 +197,7 @@ def main():
         text = fill(re.sub(r"\{figure:(\w+)\}", lambda m: figs[m.group(1)], source[n]), vals)
         md = markdown.Markdown(extensions=["tables", "fenced_code", "toc", "md_in_html"])
         body = md.convert(text)
-        body = re.sub(r'<pre><code(?: class="language-(\w+)")?>(.*?)</code></pre>', lambda m: f'<pre tabindex="0"><code>{colour(html.unescape(m.group(2)).rstrip(), m.group(1) or "text")}</code></pre>', body, flags=re.S)
+        body = re.sub(r'<pre><code(?: class="language-(\w+)")?>(.*?)</code></pre>', lambda m: f'<pre tabindex="0" data-name="{SHELL.get(m.group(1), "Output")}"><code>{colour(html.unescape(m.group(2)).rstrip(), m.group(1) or "text")}</code></pre>', body, flags=re.S)
         body = body.replace("<table>", '<div class="scroll"><table>').replace("</table>", "</table></div>")
         warn = ("wrongly", "All or nothing", "no NetUID", "no public NetUID", "failed", "plan.", "hasn’t run")
         body = re.sub(r"<blockquote>(.*?)</blockquote>", lambda m: f'<blockquote class="warn">{m.group(1)}</blockquote>' if any(w in m.group(1) for w in warn) else m.group(0), body, flags=re.S)
@@ -205,9 +208,12 @@ def main():
         links = "".join(f"<h2>{g}</h2>" + "".join(f'<a href="{p if p != "index" else "./"}{".html" if p != "index" else ""}"{" aria-current=page" if p == n else ""}>{titles[p]}</a>' for p in ps) for g, ps in NAV)
         nxt = ORDER[i + 1] if i + 1 < len(ORDER) else None
         foot = f'<div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/{n}.md">Improve this page</a>' + (f'<a href="{nxt}.html">Next: {titles[nxt]}</a>' if nxt else "") + "</div>"
-        content = (f'<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div>'
+        intro_end = body.index("</p>") + 4 if re.match(r"<h1[^>]*>.*?</h1>\s*<p>", body, re.S) else body.index("</h1>") + 5
+        opening, body = body[:intro_end], body[intro_end:]
+        content = (f'<header class="scene lime" data-scene="{n}"><canvas aria-hidden="true"></canvas><div class="wrap">{opening}</div><button class="pause" type="button" aria-pressed="false">Pause</button></header>'
+                   f'<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div>'
                    f'<button class="btn line docs-menu" aria-expanded="false">All pages</button>{links}</aside><article class="md">{body}{foot}</article>'
-                   f'<aside class="toc" aria-label="On this page">{"".join(f"""<a href="#{h["id"]}">{h["name"]}</a>""" for h in heads)}</aside></div>')
+                   f'<aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas>{"".join(f"""<a href="#{h["id"]}">{h["name"]}</a>""" for h in heads)}</aside></div>')
         intro = re.sub(r"[`*\[\]]|\([^)]*\)", "", text.split("\n", 2)[1])
         page(f"docs/{n}.html", dict(title=f"{titles[n]}, Sybil Sieve docs", description=intro, theme="#F5F8EC", body="paper", script="docs.js"), content, 1)
         strip = lambda s: html.unescape(re.sub(r"<svg.*?</svg>|<[^>]+>", " ", s, flags=re.S))

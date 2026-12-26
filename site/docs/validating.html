@@ -41,13 +41,13 @@
   <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
 </header>
 <main id="main">
-<div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html" aria-current=page>Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="changes.html">Changes</a></aside><article class="md"><h1 id="run-a-validator">Run a validator</h1>
-<p>A validator builds the questions, grades the answers, publishes each round and sets <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span>.</p>
+<header class="scene lime" data-scene="validating"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="run-a-validator">Run a validator</h1>
+<p>A validator builds the questions, grades the answers, publishes each round and sets <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span>.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html" aria-current=page>Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html">Read the code</a><a href="changes.html">Changes</a></aside><article class="md">
 <h2 id="start-it">Start it</h2>
 <blockquote class="warn">
 <p>There is no public <span class="term" tabindex="0">NetUID<span role="tooltip">One market on Bittensor with its own rules, and the number that identifies it.</span></span> yet. These commands were run on a local chain, except <code>--commit-seeds</code>, which is new and hasn’t been tried on a live chain.</p>
 </blockquote>
-<pre tabindex="0"><code><span class="k">python</span> neurons/validator.py <span class="k">--netuid</span> &lt;N&gt; <span class="k">--network</span> test \
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> neurons/validator.py <span class="k">--netuid</span> &lt;N&gt; <span class="k">--network</span> test \
   <span class="k">--wallet.name</span> my-validator <span class="k">--wallet.hotkey</span> default \
   <span class="k">--rounds-dir</span> rounds <span class="k">--log-json</span> rounds.jsonl <span class="k">--commit-seeds</span></code></pre>
 <div class="scroll"><table>
@@ -83,10 +83,10 @@
 <p>To see a subnet on your own machine, follow <a href="https://github.com/zero-bots/sybil-sieve/blob/main/docs/LOCALNET.md">LOCALNET.md</a>.</p>
 <h2 id="check-a-validator">Check a validator</h2>
 <p>You need its round files and its log, and no access to the chain or its secrets.</p>
-<pre tabindex="0"><code><span class="k">git</span> clone https://github.com/zero-bots/sybil-sieve &amp;&amp; <span class="k">cd</span> sybil-sieve
+<pre tabindex="0" data-name="Terminal"><code><span class="k">git</span> clone https://github.com/zero-bots/sybil-sieve &amp;&amp; <span class="k">cd</span> sybil-sieve
 <span class="k">pip</span> install -r requirements.txt
 <span class="k">python</span> scripts/verify_rounds.py <span class="k">--rounds</span> results/localnet/rounds <span class="k">--log</span> results/localnet/rounds.jsonl</code></pre>
-<pre tabindex="0"><code>round    2: published [0.0, 0.5859, 0.2071, 0.2071] recomputed [0.0, 0.5859, 0.2071, 0.2071] MATCH
+<pre tabindex="0" data-name="Output"><code>round    2: published [0.0, 0.5859, 0.2071, 0.2071] recomputed [0.0, 0.5859, 0.2071, 0.2071] MATCH
 round    5: published [0.0, 0.6176, 0.1912, 0.1912] recomputed [0.0, 0.6176, 0.1912, 0.1912] MATCH
 round    8: published [0.0, 0.6609, 0.1695, 0.1695] recomputed [0.0, 0.6609, 0.1695, 0.1695] MATCH
 round   11: published [0.0, 0.6078, 0.1961, 0.1961] recomputed [0.0, 0.6078, 0.1961, 0.1961] MATCH
@@ -129,8 +129,8 @@ round   14: published [0.0, 0.6133, 0.1934, 0.1934] recomputed [0.0, 0.6133, 0.1
 <h2 id="harder-questions-over-time">Harder questions over time</h2>
 <p>Start the validator with <code>--auto-difficulty</code>. When the best miner averages above 0.93 skill for ten rounds, farms get a little harder. Below 0.75 they get easier. Each round file says how hard it was, so anyone can still rebuild it. We have tested the rule and the round files, and not yet a long live run with it.</p>
 <h2 id="publish-your-rounds">Publish your rounds</h2>
-<pre tabindex="0"><code><span class="k">python</span> scripts/live.py <span class="k">--rounds</span> logs/testnet_rounds <span class="k">--log</span> logs/testnet_rounds.jsonl <span class="k">--network</span> test <span class="k">--netuid</span> &lt;N&gt;</code></pre>
-<p>It rebuilds every round, stops when a published weight doesn’t match, and writes one file for the <a href="../live.html">latest rounds</a> page: blocks, accuracy, seed anchor and weights.</p><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/validating.md">Improve this page</a><a href="scan.html">Next: Scan a wallet list</a></div></article><aside class="toc" aria-label="On this page"><a href="#start-it">Start it</a><a href="#check-a-validator">Check a validator</a><a href="#do-validators-agree">Do validators agree?</a><a href="#harder-questions-over-time">Harder questions over time</a><a href="#publish-your-rounds">Publish your rounds</a></aside></div>
+<pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> scripts/live.py <span class="k">--rounds</span> logs/testnet_rounds <span class="k">--log</span> logs/testnet_rounds.jsonl <span class="k">--network</span> test <span class="k">--netuid</span> &lt;N&gt;</code></pre>
+<p>It rebuilds every round, stops when a published weight doesn’t match, and writes one file for the <a href="../live.html">latest rounds</a> page: blocks, accuracy, seed anchor and weights.</p><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/validating.md">Improve this page</a><a href="scan.html">Next: Scan a wallet list</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#start-it">Start it</a><a href="#check-a-validator">Check a validator</a><a href="#do-validators-agree">Do validators agree?</a><a href="#harder-questions-over-time">Harder questions over time</a><a href="#publish-your-rounds">Publish your rounds</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
