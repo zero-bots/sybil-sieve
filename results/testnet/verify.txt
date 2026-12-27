@@ -1,0 +1,5 @@
+round   44: published [0.0, 1.0, 0.0, 0.0] recomputed [0.0, 1.0, 0.0, 0.0] MATCH
+round   89: published [0.0, 1.0, 0.0, 0.0] recomputed [0.0, 1.0, 0.0, 0.0] MATCH
+round  134: published [0.0, 1.0, 0.0, 0.0] recomputed [0.0, 1.0, 0.0, 0.0] MATCH
+seed chain: 140 links from anchor aab2e8aad642a9e5... MATCH
+140 rounds replayed, 3 weight sets checked, max diff 0.00e+00
