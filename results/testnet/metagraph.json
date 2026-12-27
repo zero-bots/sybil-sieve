@@ -1,0 +1,248 @@
+{
+  "netuid": 797,
+  "name": "Thresh",
+  "symbol": "Τ",
+  "identity": {
+    "subnet_name": "Thresh",
+    "github_repo": "https://github.com/zero-bots/sybil-sieve",
+    "subnet_contact": "contact@zerobots.network",
+    "subnet_url": "https://sieve.zerobots.network",
+    "discord": "",
+    "description": "Miners compete to find wallet farms and are paid for what they add",
+    "logo_url": "",
+    "additional": ""
+  },
+  "network_registered_at": 8748854,
+  "owner_hotkey": "5H9Z9W93E2SjvrGF7SSB4P5HXe4hY5pCBnssLEAbqkWSwVdC",
+  "owner_coldkey": "5FRWnGAmLqnGqdxo7so5NVRtmdmgaNnMjJGccwm56t8x4zSv",
+  "block": 8751040,
+  "tempo": 360,
+  "last_step": 8750937,
+  "blocks_since_last_step": 103,
+  "subnet_emission": 0,
+  "alpha_in": 1303015830244,
+  "alpha_out": 2061773123723,
+  "tao_in": 1462012822,
+  "alpha_out_emission": 1000000000,
+  "alpha_in_emission": 0,
+  "tao_in_emission": 0,
+  "pending_alpha_emission": 44399375547,
+  "pending_root_emission": 0,
+  "subnet_volume": 462245583,
+  "moving_price": {
+    "bits": 0
+  },
+  "rho": 10,
+  "kappa": 32767,
+  "min_allowed_weights": 1,
+  "max_weights_limit": 65535,
+  "weights_version": 0,
+  "weights_rate_limit": 100,
+  "activity_cutoff": 5000,
+  "max_validators": 64,
+  "num_uids": 4,
+  "max_uids": 256,
+  "burn": 29729422,
+  "difficulty": 10000000,
+  "registration_allowed": true,
+  "pow_registration_allowed": false,
+  "immunity_period": 5000,
+  "min_difficulty": 10000000,
+  "max_difficulty": 4611686018427387903,
+  "min_burn": 500000,
+  "max_burn": 100000000000,
+  "adjustment_alpha": 0,
+  "adjustment_interval": 100,
+  "target_regs_per_interval": 2,
+  "max_regs_per_block": 1,
+  "serving_rate_limit": 50,
+  "commit_reveal_weights_enabled": true,
+  "commit_reveal_period": 1,
+  "liquid_alpha_enabled": false,
+  "alpha_high": 58982,
+  "alpha_low": 45875,
+  "bonds_moving_avg": 900000,
+  "hotkeys": [
+    "5H9Z9W93E2SjvrGF7SSB4P5HXe4hY5pCBnssLEAbqkWSwVdC",
+    "5DcZm5TCVpFzwhx3h5R4AqM2wcH5kgJg8iht8dXtNsJuz7Ad",
+    "5HahP9nNzNdAJ7so9kSoozrV2MrfBC2m4ntoG4kM5dBLG5NX",
+    "5HQGEE1RhK3DjQskYkGcPMYsBnfbdxwwDriRuhxvg5VsbNnX"
+  ],
+  "coldkeys": [
+    "5FRWnGAmLqnGqdxo7so5NVRtmdmgaNnMjJGccwm56t8x4zSv",
+    "5EtWKwiWQq5EKqSeAXrNngq7XXmmEhgctkbTM7QJ49x2sztD",
+    "5EtWKwiWQq5EKqSeAXrNngq7XXmmEhgctkbTM7QJ49x2sztD",
+    "5EtWKwiWQq5EKqSeAXrNngq7XXmmEhgctkbTM7QJ49x2sztD"
+  ],
+  "identities": [
+    null,
+    null,
+    null,
+    null
+  ],
+  "axons": [
+    {
+      "block": 0,
+      "version": 0,
+      "ip": 0,
+      "port": 0,
+      "ip_type": 0,
+      "protocol": 0,
+      "placeholder1": 0,
+      "placeholder2": 0
+    },
+    {
+      "block": 8749960,
+      "version": 1,
+      "ip": 3221225994,
+      "port": 8091,
+      "ip_type": 4,
+      "protocol": 4,
+      "placeholder1": 0,
+      "placeholder2": 0
+    },
+    {
+      "block": 8749960,
+      "version": 1,
+      "ip": 3221225994,
+      "port": 8092,
+      "ip_type": 4,
+      "protocol": 4,
+      "placeholder1": 0,
+      "placeholder2": 0
+    },
+    {
+      "block": 8749960,
+      "version": 1,
+      "ip": 3221225994,
+      "port": 8093,
+      "ip_type": 4,
+      "protocol": 4,
+      "placeholder1": 0,
+      "placeholder2": 0
+    }
+  ],
+  "active": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "validator_permit": [
+    true,
+    true,
+    false,
+    false
+  ],
+  "pruning_score": [],
+  "last_update": [
+    8750376,
+    8749950,
+    8749954,
+    8749958
+  ],
+  "emission": [
+    147600824040,
+    147600824040,
+    0,
+    0
+  ],
+  "dividends": [
+    65535,
+    0,
+    0,
+    0
+  ],
+  "incentives": [
+    0,
+    65535,
+    0,
+    0
+  ],
+  "consensus": [
+    0,
+    65535,
+    0,
+    0
+  ],
+  "trust": [],
+  "rank": [],
+  "block_at_registration": [
+    8748854,
+    8749950,
+    8749954,
+    8749958
+  ],
+  "alpha_stake": [
+    1134799315662,
+    295201648080,
+    0,
+    0
+  ],
+  "tao_stake": [
+    408049326379983,
+    0,
+    0,
+    0
+  ],
+  "total_stake": [
+    8479687159339,
+    295201648080,
+    0,
+    0
+  ],
+  "tao_dividends_per_hotkey": [
+    [
+      "5H9Z9W93E2SjvrGF7SSB4P5HXe4hY5pCBnssLEAbqkWSwVdC",
+      0
+    ],
+    [
+      "5DcZm5TCVpFzwhx3h5R4AqM2wcH5kgJg8iht8dXtNsJuz7Ad",
+      0
+    ],
+    [
+      "5HahP9nNzNdAJ7so9kSoozrV2MrfBC2m4ntoG4kM5dBLG5NX",
+      0
+    ],
+    [
+      "5HQGEE1RhK3DjQskYkGcPMYsBnfbdxwwDriRuhxvg5VsbNnX",
+      0
+    ]
+  ],
+  "alpha_dividends_per_hotkey": [
+    [
+      "5H9Z9W93E2SjvrGF7SSB4P5HXe4hY5pCBnssLEAbqkWSwVdC",
+      2848711379
+    ],
+    [
+      "5DcZm5TCVpFzwhx3h5R4AqM2wcH5kgJg8iht8dXtNsJuz7Ad",
+      0
+    ],
+    [
+      "5HahP9nNzNdAJ7so9kSoozrV2MrfBC2m4ntoG4kM5dBLG5NX",
+      0
+    ],
+    [
+      "5HQGEE1RhK3DjQskYkGcPMYsBnfbdxwwDriRuhxvg5VsbNnX",
+      0
+    ]
+  ],
+  "collateral_locked": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "collateral_min": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "collateral_earned": [
+    0,
+    0,
+    0,
+    0
+  ]
+}

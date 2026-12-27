@@ -1,0 +1,75 @@
+metagraph netuid 797
+
+   owner_hotkey  5H9Z9W93E2SjvrGF7SSB4P5HXe4hY5pCBnssLEAbqkWSwVdC
+  owner_coldkey  5FRWnGAmLqnGqdxo7so5NVRtmdmgaNnMjJGccwm56t8x4zSv
+  registered_at  8748854
+          block  8751039
+          tempo  360  ≈ 1h 12m
+      last_step  8750937  102 blocks ago
+
+identity
+     subnet_name  Thresh
+     github_repo  https://github.com/zero-bots/sybil-sieve
+  subnet_contact  contact@zerobots.network
+      subnet_url  https://sieve.zerobots.network
+     description  Miners compete to find wallet farms and are paid for what they add
+
+pool & emission
+                   price  0.001122  τ per alpha (spot)
+            moving_price  0.000000
+                  tao_in  τ1.462012822
+                alpha_in  1,303.015830244Τ
+               alpha_out  2,060.773123723Τ
+                  volume  τ0.462245583
+         subnet_emission  τ0.000000000  per block
+         tao_in_emission  τ0.000000000  per block
+       alpha_in_emission  0.000000000Τ  per block
+      alpha_out_emission  1.000000000Τ  per block
+  pending_alpha_emission  43.968006343Τ  undistributed
+   pending_root_emission  τ0.000000000  undistributed
+
+registration
+      registration_allowed  True
+  pow_registration_allowed  False
+                      burn  29786719  = τ0.029786719
+                  min_burn  500000  = τ0.000500000
+                  max_burn  100000000000  = τ100.000000000
+                difficulty  10000000
+            min_difficulty  10000000
+            max_difficulty  4611686018427387903
+           immunity_period  5000  ≈ 16h 40m
+       adjustment_interval  100  ≈ 20m
+          adjustment_alpha  0  ≈ 0
+  target_regs_per_interval  2
+        max_regs_per_block  1
+        serving_rate_limit  50  ≈ 10m
+
+weights & bonds
+                            rho  10
+                          kappa  32767  ≈ 0.5
+            min_allowed_weights  1
+              max_weights_limit  65535  ≈ 1
+                weights_version  0
+             weights_rate_limit  100  ≈ 20m
+                activity_cutoff  5000  ≈ 16h 40m
+                 max_validators  64
+  commit_reveal_weights_enabled  True
+           commit_reveal_period  1
+           liquid_alpha_enabled  False
+                     alpha_high  58982  ≈ 0.9
+                      alpha_low  45875  ≈ 0.7
+               bonds_moving_avg  900000  ≈ 0.9
+
+neurons 4/256
+├── uid 0  default  ✓ validator
+│   8,479.687159339Τ  emission 147.600824040Τ · incentive 0.000 · dividends 1.00
+├── uid 1  m1  ✓ validator
+│     295.201648080Τ  emission 147.600824040Τ · incentive 1.000 · dividends 0.00
+├── uid 2  m2
+│       0.000000000Τ  emission 0.000000000Τ · incentive 0.000 · dividends 0.000 
+└── uid 3  m3
+        0.000000000Τ  emission 0.000000000Τ · incentive 0.000 · dividends 0.000 
+
+4 uids · 2 validator permits · 4 active
+  help: --json carries every per-uid field (trust, consensus, rank, axons); 
+btcli subnets hyperparameters 797 explains each parameter

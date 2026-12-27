@@ -1,0 +1,123 @@
+{
+ "network": "bittensor testnet",
+ "rpc": "https://test.finney.opentensor.ai",
+ "genesis_hash": "0x8f9cf856bf558a14440e75569c9e58594757048d7b3a84b5d25f6bd978263105",
+ "netuid": 797,
+ "create": {
+  "block": 8748854,
+  "extrinsic_id": "8748854-0006",
+  "block_hash": "0xe41f673a20d3e2c18030e30e391e856cd450b09ef886d1d885e215bbeaeb2dfd"
+ },
+ "start": {
+  "block": 8748858,
+  "extrinsic_id": "8748858-0006",
+  "block_hash": "0x9fc7bd5bf4a655f5f2227d6dcaec0eb622a3bfeea717315217218e2ada52607c"
+ },
+ "identity": {
+  "block": 8748885,
+  "extrinsic_id": "8748885-0006",
+  "block_hash": "0x106726a44215be4edcb182ff947fbce2bb833b9c0825c25d199e388a33a1d0a5"
+ },
+ "miner_registrations": {
+  "m1": {
+   "extrinsic_id": "8749950-0007",
+   "block_hash": "0xb7ea20439d4ea16e71bb1b6c25c1cfc5746c3e46fbfa2867883de06b28b67251"
+  },
+  "m2": {
+   "extrinsic_id": "8749954-0007",
+   "block_hash": "0xe7006852e8f6dc949c4ece013f77b719cea1b9284f50d56a90dfca96bd1f6c8d"
+  },
+  "m3": {
+   "extrinsic_id": "8749958-0007",
+   "block_hash": "0x32853df8499c3818ecf4bfe9f5a9fae6ebc47ad7bc7aee8274a904b25c9aef32"
+  }
+ },
+ "runs": {
+  "main": {
+   "rounds": 140,
+   "first_block": 8750008,
+   "last_block": 8750391,
+   "seed_anchor": "aab2e8aad642a9e5b0a5156f36bbd63526442f8975625da55845a9074ab0f89b",
+   "seed_commit": {
+    "block": 8750005,
+    "extrinsic_id": "8750005-0008",
+    "extrinsic_hash": "0x063112aa2ca32d991f2c4a67bf957ae4110b5b36eec7d7a9c3223410f73f819e",
+    "block_hash": "0xe0730749f70dca88a75a9654c19f3edc4976fb00f08a40dd20e8d89f2d79522b"
+   },
+   "set_weights": [
+    {
+     "round": 44,
+     "block": 8750128,
+     "extrinsic_id": "8750128-0006",
+     "extrinsic_hash": "0x72500906196220c031974744d1204d047a861080879172aa656e5e794f294140",
+     "block_hash": "0x0d826625c3d0c0794ceaed8779b5df047f53d999411610e5f0278ddb5a7f8158",
+     "weights": {
+      "0": 0.0,
+      "1": 1.0,
+      "2": 0.0,
+      "3": 0.0
+     }
+    },
+    {
+     "round": 89,
+     "block": 8750252,
+     "extrinsic_id": "8750252-0006",
+     "extrinsic_hash": "0x33c632a061af7d86c15840f6546784455e0a8d9099177c90d7232401ad3f1798",
+     "block_hash": "0xe90748c1f4edf62bdf5bb26f963ff30301facc3f6ea666bd85ccff8b879866d5",
+     "weights": {
+      "0": 0.0,
+      "1": 1.0,
+      "2": 0.0,
+      "3": 0.0
+     }
+    },
+    {
+     "round": 134,
+     "block": 8750376,
+     "extrinsic_id": "8750376-0007",
+     "extrinsic_hash": "0xf36d3de41246aabd989b2ea30201b535261ee8b837393ea03b82e45ed61d4327",
+     "block_hash": "0xfc2b64156aeb6c69aa65c1312df3dd0eb72ef232241ce44c42bb884c88f59d54",
+     "weights": {
+      "0": 0.0,
+      "1": 1.0,
+      "2": 0.0,
+      "3": 0.0
+     }
+    }
+   ]
+  },
+  "first": {
+   "rounds": 10,
+   "first_block": 8749965,
+   "last_block": 8749992,
+   "seed_anchor": "6ee8437e34002b55f58e5140ec4a2241e4a9ae33001921cc173d881392f131cc",
+   "seed_commit": {
+    "block": 8749962,
+    "extrinsic_id": "8749962-0006",
+    "extrinsic_hash": "0xaee0a9a734cba22ac4a1b9a14efe52de2681038ef74d3b6ee3bb2c908cd33b01",
+    "block_hash": "0x8a8c5a845ca3b31679eea3164b0fbefdfc2f3d5ebb4c77a90ac2961a9c542343"
+   },
+   "set_weights": [
+    {
+     "round": 4,
+     "block": 8749977,
+     "extrinsic_id": "8749977-0006",
+     "extrinsic_hash": "0x4bca99ca8005ab7ec5d588ab105f3b0109175e43b50a88704e7c8fc26594eaca",
+     "block_hash": "0x9e1cd78bfd4dab73da680727ffee24f8dd6c09aa168fbf433927b6047842673c",
+     "weights": {
+      "0": 0.0,
+      "1": 1.0,
+      "2": 0.0,
+      "3": 0.0
+     }
+    }
+   ]
+  }
+ },
+ "notes": [
+  "first-run stopped after 10 rounds: its second SetWeights hit the chain's 100-block rate limit",
+  "the main run (this folder) stopped after round 139 when the host machine went down unexpectedly; the round being written then is left out",
+  "each run starts from an empty state with its own seed anchor, so each one can be replayed on its own"
+ ],
+ "read_at_utc": "2026-12-27T07:32:07Z"
+}
