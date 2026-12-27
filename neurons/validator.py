@@ -68,9 +68,16 @@ async def send_weights(client, wallet, intent, netuid: int, uids: list[int], w: 
             r = await client.submit_call(bt.calls.SubtensorModule.set_weights(
                 netuid=netuid, dests=uids, weights=[round(x / top * 65535) for x in w], version_key=0),
                 wallet, signer="hotkey")
-    except (bt.ChainError, bt.RpcConnectionError) as e:
+    except (bt.ChainError, bt.RpcConnectionError, OSError) as e:
         return False, str(e)
     return bool(r.success), None if r.success else str(r.error)
+
+
+RETRY = 5   # rounds to wait after a failed update
+
+
+def next_send(rnd: int, ok: bool, every: int) -> int:
+    return rnd + (every if ok else min(every, RETRY))
 
 
 async def tip(client) -> tuple[int, str]:
@@ -89,6 +96,7 @@ async def main():
     core = ValidatorCore()
     core.load(state)
     rnd, difficulty, leader = 0, a.difficulty, []
+    send_at = a.weights_every - 1
 
     async with Link(lambda: bt.Subtensor(a.network), (bt.RpcConnectionError, OSError)) as link:
         if a.commit_seeds:
@@ -139,7 +147,8 @@ async def main():
                     log.info("difficulty %.2f -> %.2f", difficulty, harder)
                     difficulty, leader = harder, []   # judge the new level on its own rounds
 
-            if rnd % a.weights_every == a.weights_every - 1 and miners:
+            if rnd >= send_at and miners:
+                send_at = rnd + a.weights_every
                 uids = [n.uid for n in mg]
                 w = core.weights([n.hotkey for n in mg]).tolist()
                 intent = bt.SetWeights(netuid=a.netuid, uids=uids, weights=w)
@@ -147,6 +156,7 @@ async def main():
                     log.info("dry-run SetWeights plan: %s", await link.client.plan(intent, wallet))
                 elif sum(w) > 0:
                     ok, error = await send_weights(link.client, wallet, intent, a.netuid, uids, w)
+                    send_at = next_send(rnd, ok, a.weights_every)
                     log.info("SetWeights %s %s", "ok" if ok else "FAILED", error or "")
                     if a.log_json:  # what was submitted, so it can be compared with what the chain stored
                         with open(a.log_json, "a") as f:

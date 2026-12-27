@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 
 bt = pytest.importorskip("bittensor")
-from neurons.validator import send_weights  # noqa: E402
+from neurons.validator import next_send, send_weights  # noqa: E402
 
 
 def run(answer):
@@ -27,3 +27,14 @@ def test_an_accepted_update_has_no_error():
 
 def test_a_failed_result_keeps_its_reason():
     assert run(SimpleNamespace(success=False, error="NotEnoughStake")) == (False, "NotEnoughStake")
+
+
+def test_a_network_error_is_reported_and_does_not_raise():
+    ok, error = run(ConnectionResetError("reset by peer"))
+    assert not ok and "reset" in error
+
+
+def test_a_failed_update_is_tried_again_soon():
+    assert next_send(44, True, 45) == 89
+    assert next_send(44, False, 45) == 49
+    assert next_send(2, False, 3) == 5
