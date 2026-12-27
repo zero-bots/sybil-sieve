@@ -5,6 +5,7 @@ What changed, and why.
 
 - **Thresh runs on Bittensor testnet as NetUID 797.** One validator and three miners, all ours. See [the numbers](results.html#testnet) and the [latest rounds](../live.html).
 - **Fixed: a refused weight update stopped the validator.** The chain takes one update per 100 blocks. The validator now records the refusal and carries on.
+- **Fixed: a lost connection stopped the validator.** The public testnet node dropped us once, after 153 rounds of a later run. Miner and validator now wait and connect again, and the seed chain continues where it was.
 
 ## 26 December 2026, new name
 

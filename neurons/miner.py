@@ -20,6 +20,7 @@ from bittensor.wallet import Wallet
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from thresh import transport  # noqa: E402
+from thresh.link import Link  # noqa: E402
 from thresh.protocol import LabelRequest  # noqa: E402
 from thresh.strategies import STRATEGIES  # noqa: E402
 
@@ -53,14 +54,14 @@ async def main():
         model = lambda ws, txs: out if isinstance(out := own(ws, txs), tuple) else (out, {})  # noqa: E731
     allowed: set[str] = set()
 
-    async with bt.Subtensor(a.network) as client:
-        mg = await client.subnets.metagraph(netuid=a.netuid)
+    async with Link(lambda: bt.Subtensor(a.network), (bt.RpcConnectionError, OSError)) as link:
+        mg = await link.read(lambda c: c.subnets.metagraph(netuid=a.netuid))
         if me not in mg.hotkeys:
             sys.exit(f"hotkey {me} is not registered on netuid {a.netuid}: run `btcli subnets register --netuid {a.netuid}` first")
         if not a.no_serve:
             if not a.external_ip:
                 sys.exit("--external-ip is required to publish the endpoint")
-            res = await client.execute(bt.ServeAxon(netuid=a.netuid, ip=a.external_ip, port=a.port), wallet)
+            res = await link.client.execute(bt.ServeAxon(netuid=a.netuid, ip=a.external_ip, port=a.port), wallet)
             if not res.success:
                 sys.exit(f"ServeAxon failed: {res.error}")
             log.info("endpoint %s:%d published for %s", a.external_ip, a.port, me)
@@ -74,7 +75,7 @@ async def main():
         log.info("miner uid %d listening on :%d", mg.hotkeys.index(me), a.port)
         try:
             while True:  # caller policy: only hotkeys with a validator permit on this subnet
-                mg = await client.subnets.metagraph(netuid=a.netuid)
+                mg = await link.read(lambda c: c.subnets.metagraph(netuid=a.netuid))
                 allowed.clear()
                 allowed.update(n.hotkey for n in mg.validators)
                 await asyncio.sleep(REFRESH_S)

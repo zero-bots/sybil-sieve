@@ -23,6 +23,7 @@ from bittensor._transport.errors import StorageFunctionNotFound
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from thresh import alias, transport  # noqa: E402
 from thresh.challenge import build_challenge, next_difficulty  # noqa: E402
+from thresh.link import Link  # noqa: E402
 from thresh.protocol import LabelRequest  # noqa: E402
 from thresh.seeds import SeedChain, seed_for  # noqa: E402
 from thresh.validator_core import ValidatorCore  # noqa: E402
@@ -72,6 +73,11 @@ async def send_weights(client, wallet, intent, netuid: int, uids: list[int], w: 
     return bool(r.success), None if r.success else str(r.error)
 
 
+async def tip(client) -> tuple[int, str]:
+    block = await client.block()
+    return block, (await client.block_info(block)).hash
+
+
 async def main():
     a = parse()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(message)s")
@@ -84,20 +90,20 @@ async def main():
     core.load(state)
     rnd, difficulty, leader = 0, a.difficulty, []
 
-    async with bt.Subtensor(a.network) as client:
+    async with Link(lambda: bt.Subtensor(a.network), (bt.RpcConnectionError, OSError)) as link:
         if a.commit_seeds:
-            r = await client.execute(bt.SetChannelCommitment(netuid=a.netuid, data=f"sieve-seeds:{chain.anchor}"), wallet)
+            r = await link.client.execute(bt.SetChannelCommitment(netuid=a.netuid, data=f"sieve-seeds:{chain.anchor}"), wallet)
             if not r.success:
                 sys.exit(f"seed commitment failed: {r.error}")
             log.info("seed anchor %s committed on chain", chain.anchor)
-            await client.wait_for_block(await client.block() + 1)   # the first round must use a later block hash
+            after = await link.read(lambda c: c.block()) + 1
+            await link.read(lambda c: c.wait_for_block(after))   # the first round must use a later block hash
         while True:
-            mg = await client.subnets.metagraph(netuid=a.netuid)
+            mg = await link.read(lambda c: c.subnets.metagraph(netuid=a.netuid))
             if me not in mg.hotkeys:
                 sys.exit(f"validator hotkey {me} is not registered on netuid {a.netuid}")
             miners = [n for n in mg if n.axon and not n.axon.startswith("0.0.0.0") and n.hotkey != me]
-            block = await client.block()
-            block_hash = (await client.block_info(block)).hash
+            block, block_hash = await link.read(tip)
             seed = seed_for(chain.link(rnd), block_hash)
             ch = build_challenge(seed, rnd, batch_size=a.batch, difficulty=difficulty)
             key = secrets.token_hex(16)   # each miner gets its own wallet names and order
@@ -138,13 +144,13 @@ async def main():
                 w = core.weights([n.hotkey for n in mg]).tolist()
                 intent = bt.SetWeights(netuid=a.netuid, uids=uids, weights=w)
                 if a.dry_run:
-                    log.info("dry-run SetWeights plan: %s", await client.plan(intent, wallet))
+                    log.info("dry-run SetWeights plan: %s", await link.client.plan(intent, wallet))
                 elif sum(w) > 0:
-                    ok, error = await send_weights(client, wallet, intent, a.netuid, uids, w)
+                    ok, error = await send_weights(link.client, wallet, intent, a.netuid, uids, w)
                     log.info("SetWeights %s %s", "ok" if ok else "FAILED", error or "")
                     if a.log_json:  # what was submitted, so it can be compared with what the chain stored
                         with open(a.log_json, "a") as f:
-                            f.write(json.dumps(dict(set_weights=dict(round=rnd, block=await client.block(), uids=uids, hotkeys=[n.hotkey for n in mg],
+                            f.write(json.dumps(dict(set_weights=dict(round=rnd, block=await link.read(lambda c: c.block()), uids=uids, hotkeys=[n.hotkey for n in mg],
                                                                      weights=w, ok=ok,
                                                                      error=error))) + "\n")
             rnd += 1
