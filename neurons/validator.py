@@ -42,7 +42,7 @@ def parse():
     ap.add_argument("--batch", type=int, default=160)
     ap.add_argument("--difficulty", type=float, default=0.4)
     ap.add_argument("--auto-difficulty", action="store_true", help="make farms harder when the best miner has them solved (each round file says how hard it was)")
-    ap.add_argument("--weights-every", type=int, default=5, help="rounds between SetWeights")
+    ap.add_argument("--weights-every", type=int, default=5, help="rounds between SetWeights; most subnets accept one update per 100 blocks, about 20 minutes")
     ap.add_argument("--state", default=str(Path.home() / ".sybil-sieve" / "validator_state.json"))
     ap.add_argument("--log-json", default=None, help="append per-round results here (testnet evidence)")
     ap.add_argument("--local-endpoints", action="store_true",
@@ -52,6 +52,24 @@ def parse():
     ap.add_argument("--commit-seeds", action="store_true", help="publish the seed anchor on chain before the first round")
     ap.add_argument("--dry-run", action="store_true", help="plan SetWeights but do not submit")
     return ap.parse_args()
+
+
+async def send_weights(client, wallet, intent, netuid: int, uids: list[int], w: list[float]) -> tuple[bool, str | None]:
+    """Send one weight vector. A refusal, such as the chain's rate limit, is reported and never stops the validator."""
+    try:
+        try:
+            r = await client.execute(intent, wallet)
+        except StorageFunctionNotFound as e:
+            # The intent's preflight reads storage that older runtimes (e.g. a pinned localnet) lack;
+            # send the same vector as the raw extrinsic, max-upscaled to u16 like the SDK does.
+            log.info("SetWeights intent unsupported by this runtime (%s); using raw set_weights", e)
+            top = max(w)
+            r = await client.submit_call(bt.calls.SubtensorModule.set_weights(
+                netuid=netuid, dests=uids, weights=[round(x / top * 65535) for x in w], version_key=0),
+                wallet, signer="hotkey")
+    except (bt.ChainError, bt.RpcConnectionError) as e:
+        return False, str(e)
+    return bool(r.success), None if r.success else str(r.error)
 
 
 async def main():
@@ -122,22 +140,13 @@ async def main():
                 if a.dry_run:
                     log.info("dry-run SetWeights plan: %s", await client.plan(intent, wallet))
                 elif sum(w) > 0:
-                    try:
-                        r = await client.execute(intent, wallet)
-                    except StorageFunctionNotFound as e:
-                        # The intent's preflight reads storage that older runtimes (e.g. a pinned localnet) lack;
-                        # send the same vector as the raw extrinsic, max-upscaled to u16 like the SDK does.
-                        log.info("SetWeights intent unsupported by this runtime (%s); using raw set_weights", e)
-                        top = max(w)
-                        r = await client.submit_call(bt.calls.SubtensorModule.set_weights(
-                            netuid=a.netuid, dests=uids, weights=[round(x / top * 65535) for x in w], version_key=0),
-                            wallet, signer="hotkey")
-                    log.info("SetWeights %s %s", "ok" if r.success else "FAILED", "" if r.success else r.error)
+                    ok, error = await send_weights(client, wallet, intent, a.netuid, uids, w)
+                    log.info("SetWeights %s %s", "ok" if ok else "FAILED", error or "")
                     if a.log_json:  # what was submitted, so it can be compared with what the chain stored
                         with open(a.log_json, "a") as f:
                             f.write(json.dumps(dict(set_weights=dict(round=rnd, block=await client.block(), uids=uids, hotkeys=[n.hotkey for n in mg],
-                                                                     weights=w, ok=bool(r.success),
-                                                                     error=None if r.success else str(r.error)))) + "\n")
+                                                                     weights=w, ok=ok,
+                                                                     error=error))) + "\n")
             rnd += 1
             await asyncio.sleep(a.interval)
 
