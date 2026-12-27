@@ -4,7 +4,7 @@
 @font-face { font-family: "Space Grotesk"; font-weight: 600 700; font-display: swap; src: url(fonts/space-grotesk-latin-700-normal.woff2) format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-weight: 400 500; font-display: swap; src: url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2"); }
 
-/* Coral always means a farm. Ink on light, paper on dark, always means a person. */
+/* Lilac is a ground colour only. Coral always means a farm. Ink on light, paper on dark, always means a person. */
 :root { --lime: #C6FF3D; --ink: #0B0D10; --paper: #F5F8EC; --coral: #FF6B6B; --coral-text: #C22F35; --steel: #252B36; --fog: #98A2B3;
   --fg: var(--ink); --bg: var(--paper); --soft: #4D5648; --rule: #0B0D1026; --panel: #fff; --bad: var(--coral-text); }
 .ink { --fg: #F2F4F7; --bg: var(--ink); --soft: #A9B2C0; --rule: #FFFFFF26; --panel: #14181F; --bad: var(--coral); }
@@ -12,7 +12,8 @@
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body { margin: 0; font: 1.125rem/1.55 "Space Grotesk", system-ui, sans-serif; color: var(--fg); background: var(--bg); }
-.ink, .lime, .paper { color: var(--fg); background: var(--bg); }
+.dusk { --fg: var(--ink); --bg: #BFAEFF; --soft: #3A3160; --rule: #0B0D1040; --panel: #D6CBFF; --bad: #A31D25; }
+.ink, .lime, .paper, .dusk { color: var(--fg); background: var(--bg); }
 h1, h2, h3, p, ul, ol, figure { margin: 0; }
 h1, h2, h3 { font-weight: 700; letter-spacing: -.035em; line-height: 1; text-wrap: balance; }
 h1 { font-size: clamp(3.4rem, 8.6vw, 8.6rem); line-height: .9; letter-spacing: -.055em; }
@@ -209,7 +210,7 @@ td.n { font-variant-numeric: tabular-nums; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation: none !important; transition: none !important; } }
 .after { margin-top: 48px; display: grid; gap: 28px; } .about { margin-top: 40px; } .checks { margin: 48px 0; } .band-in { margin-top: 88px; } .demo-note { margin: 16px 0 44px; }
 .tools-row { margin-top: 20px; } .listbox { display: grid; gap: 10px; margin-top: 20px; } textarea { width: 100%; border: 2px solid var(--rule); border-radius: 18px; padding: 14px; background: var(--panel); }
-.out { margin-top: 64px; display: grid; gap: 32px; scroll-margin-top: 90px; } .out .head { margin: 0; } .real-note { margin-top: 48px; } .state-band { padding-top: 0; }
+.out { margin-top: 64px; display: grid; gap: 32px; scroll-margin-top: 90px; } .out .head { margin: 0; } .real-note { margin-top: 48px; }
 .docs-menu { display: none; } .judge td, .judge th { min-width: 190px; } .toc a[aria-current] { color: var(--fg); }
 @media (max-width: 900px) { .docs-menu { display: inline-flex; margin-bottom: 28px; } .docs .side-links:not(.open) > .docs-menu { display: inline-flex; } .judge td, .judge th { min-width: 0; } }
 
@@ -274,3 +275,14 @@ html.big { font-size: 125%; }
 .md table tr { transition: background .15s; } .md tbody tr:hover { background: #C6FF3D55; }
 .md video { width: 100%; height: auto; display: block; border-radius: 24px; background: var(--ink); }
 @media (max-width: 900px) { .scene > .wrap { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-bottom: 32px; } .scene > canvas { height: 270px; } .docs { padding-top: 32px; } }
+
+/* Home: each section starts with a row of grains in its own colour. */
+.home .band::before { content: ""; position: absolute; z-index: 1; left: 0; right: 0; bottom: calc(100% - 1px); height: 15px; background: radial-gradient(circle at 50% 100%, var(--bg) 13px, #0000 13.7px) 50% 100% / 34px 15px repeat-x; pointer-events: none; }
+.home .hero .wrap { padding-bottom: 150px; }
+.home .hero .tally { position: absolute; left: 0; right: 0; bottom: 0; height: 84px; padding: 0; display: flex; gap: 36px; align-items: center; font-weight: 500; }
+.tally b { font-size: 1.7rem; letter-spacing: -.03em; font-variant-numeric: tabular-nums; margin-right: 4px; }
+@media (max-width: 900px) {
+  .home .hero .wrap { padding-bottom: 372px; } .home .hero .btns { flex-wrap: nowrap; gap: 8px; } .home .hero .btn { padding: 0 16px; font-size: 1rem; white-space: nowrap; }
+  .home .hero .tally { height: 78px; padding: 0 56px 0 0; gap: 18px; font-size: .875rem; line-height: 1.2; }
+  .tally span { flex: 1; } .tally b { font-size: 1.3rem; }
+}

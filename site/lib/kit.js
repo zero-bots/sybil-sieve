@@ -6,7 +6,7 @@ export const load = async (name) => { const r = await fetch(`${root}data/${name}
 export const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const mix = (a, b, t) => a + (b - a) * t;
 export const ease = (t) => t * t * (3 - 2 * t);
-export const LIME = "#C6FF3D", INK = "#0B0D10", CORAL = "#FF6B6B", LIGHT = "#F2F4F7", FOG = "#98A2B3", STEEL = "#252B36";
+export const LIME = "#C6FF3D", INK = "#0B0D10", CORAL = "#FF6B6B", LIGHT = "#F2F4F7", FOG = "#98A2B3", STEEL = "#252B36", LILAC = "#BFAEFF", DEEP = "#D92B38";
 export const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter((k) => k != null)); return e; };
 
 /** Repeatable random numbers, so a drawing looks the same on every visit. */

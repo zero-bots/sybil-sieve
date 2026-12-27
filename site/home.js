@@ -1,44 +1,71 @@
-import { $, $$, calm, clamp, mix, ease, load, stage, dot, ring, sieve, pack, random, reveal, el, LIME, INK, CORAL, LIGHT, FOG, STEEL } from "./lib/kit.js";
+import { $, $$, calm, clamp, mix, ease, load, stage, dot, ring, sieve, pack, random, reveal, el, LIME, INK, CORAL, LIGHT, FOG, STEEL, LILAC, DEEP } from "./lib/kit.js";
 import { open, groups, place } from "./lib/puzzle.js";
 
 const pct = (x) => `${Math.round(x * 100)}%`;
 const oops = (e) => console.error("Could not load the data for this section:", e);
 
-/* Hero: single wallets fall through the mesh, linked clumps stay on it until they are swept away. */
+/* Hero: single wallets fall through the mesh and pile up below. Linked clumps stay on it until they are swept away. */
 {
-  const box = $(".hero"), rnd = random(4);
-  let top = 0, S = { x: 0, y: 0, rx: 1, ry: 1 }, singles = [], clumps = [], due = 0, tilt = 0, want = 0, scale = 1;
+  const box = $(".hero"), rnd = random(4), tally = $$(".tally b", box), G = 7.4;
+  let top = 0, S = { x: 0, y: 0, rx: 1, ry: 1 }, singles = [], clumps = [], due = 0, tilt = 0, want = 0, scale = 1, hill = 0, base = 0, slots = [], used = 0, sink = 0, people = 0, farms = 0;
+  const ground = (x) => base - hill * Math.exp(-(((x - S.x) / (S.rx * 0.95)) ** 2));
+  const fresh = (y) => ({ x: (rnd() - 0.5) * 0.94, y, v: 40, r: 5 + rnd() * 5, spot: null, rest: false });
   const layout = (w, h) => {
     const wide = w > 900;
-    S = wide ? { x: Math.min(w * 0.755, w / 2 + 380), y: h * 0.6, rx: Math.min(w * 0.215, 360) } : { x: w / 2, y: h - 150, rx: Math.min(w * 0.42, 260) };
-    top = wide ? -20 : h - 330;   // on phones the wallets start below the text
-    S.ry = S.rx * 0.27; scale = clamp(S.rx / 340, 0.55, 1.1);
-    singles = Array.from({ length: wide ? 46 : 28 }, () => ({ x: (rnd() - 0.5) * 1.7, y: top + rnd() * (h - top), v: 0, r: 5 + rnd() * 5 }));
+    S = wide ? { x: Math.min(w * 0.755, w / 2 + 380), y: h * 0.47, rx: Math.min(w * 0.215, 360) } : { x: w / 2, y: h - 218, rx: Math.min(w * 0.4, 250) };
+    top = wide ? -20 : h - 400;   // on phones the wallets start below the text
+    S.ry = S.rx * 0.27; scale = clamp(S.rx / 340, 0.55, 1.1); hill = wide ? 74 : 34; base = h - (wide ? 84 : 78);
+    const r = G * scale, W = S.rx * 0.82, high = wide ? Math.min(h * 0.17, 150) : 66;
+    slots = [];
+    for (let row = 0; row * r * 1.74 < high; row++) for (let x = -W + (row % 2) * r; x < W; x += r * 2.02) {
+      if (row * r * 1.74 < high * (1 - (Math.abs(x) / W) ** 1.5)) slots.push({ x: S.x + x, y: ground(S.x + x) - r * 0.8 - row * r * 1.74, key: row + rnd() * 1.6 });
+    }
+    slots.sort((a, b) => a.key - b.key);
+    singles = slots.slice(0, Math.floor(slots.length * 0.25)).map((s) => ({ ...fresh(s.y), x: s.x, spot: s, rest: true }));
+    used = people = singles.length; farms = 0; sink = 0;
+    singles.push(...Array.from({ length: wide ? 26 : 16 }, () => fresh(top + rnd() * (S.y - top))));
     clumps = []; due = 0;
   };
   const drop = () => {
     const n = 7 + Math.floor(rnd() * 13), lane = [-0.5, 0.42, -0.04][clumps.length % 3];
-    clumps.push({ n, x: lane * S.rx + (rnd() - 0.5) * 30, y: top - 100, v: 0, age: 0, spin: rnd() * 6, r: (10 + rnd() * 3) * scale, out: 0 });
+    clumps.push({ n, x: lane * S.rx + (rnd() - 0.5) * 30, y: top - 100, v: 0, age: 0, spin: rnd() * 6, r: (10 + rnd() * 3) * scale, out: 0, hit: false });
   };
   const view = stage($("canvas", box), (ctx, w, h, dt, time) => {
     tilt = mix(tilt, want + Math.sin(time * 0.8) * 0.018, Math.min(1, dt * 4));
     due -= dt;
     if (due <= 0 && clumps.filter((c) => !c.out).length < 3) { drop(); due = 1.5; }
     const meshY = (x) => S.y + Math.tan(tilt) * x;
+    ctx.fillStyle = LILAC; ctx.beginPath(); ctx.moveTo(0, h);
+    for (let x = 0; x <= w + 12; x += 12) ctx.lineTo(x, ground(x));
+    ctx.lineTo(w + 12, h); ctx.fill();
     sieve(ctx, S.x, S.y, S.rx, S.ry, INK, false, tilt);
-    ctx.strokeStyle = INK; ctx.lineWidth = Math.max(3, S.rx / 24); ctx.lineCap = "round";
+    ctx.lineCap = "round";
+    if (used >= slots.length && !sink && !singles.some((p) => p.spot && !p.rest)) sink = 0.001;   // a full pile sinks away and a new one starts
+    if (sink) { sink += dt; if (sink > 1.6) { singles = singles.filter((p) => !p.rest); used = 0; sink = 0; } }
+    const landed = [];
     for (const p of singles) {
-      const gap = meshY(p.x * S.rx * 0.55) - p.y, slow = Math.abs(gap) < 26 ? 0.35 : 1;
-      p.v = Math.min(230, p.v + 260 * dt); p.y += p.v * slow * dt;
-      if (p.y > h + 20) Object.assign(p, { y: top - rnd() * 60, v: 40, x: (rnd() - 0.5) * 1.7 });
-      dot(ctx, S.x + p.x * S.rx * 0.55, p.y, p.r * scale * clamp((p.y - top) / 40), INK);
+      let x = p.x, y = p.y, r = G * clamp(1.6 - sink);
+      if (!p.rest) {
+        const px = p.x * S.rx, gap = meshY(px) - p.y;
+        if (!p.spot && gap < 0 && used < slots.length && !sink) Object.assign(p, { spot: slots[used++], y0: p.y });
+        p.v = Math.min(300, p.v + 260 * dt); p.y += p.v * (Math.abs(gap) < 26 ? 0.35 : 1) * dt;
+        const t = p.spot ? ease(clamp((p.y - p.y0) / (p.spot.y - p.y0))) : 0;
+        x = p.spot ? mix(S.x + px, p.spot.x, t) : S.x + px; y = p.y; r = mix(p.r, G, t);
+        if (p.spot && p.y >= p.spot.y) { Object.assign(p, { rest: true, x: p.spot.x, y: p.spot.y }); y = p.y; people++; landed.push(fresh(top - rnd() * 60)); }
+        else if (!p.spot && p.y > ground(x)) Object.assign(p, fresh(top - rnd() * 60));
+      }
+      dot(ctx, x, y + (p.rest ? sink * 40 : 0), r * scale * clamp((y - top) / 40), INK);
     }
+    singles.push(...landed);
     for (const c of clumps) {
       c.age += dt;
       const R = c.r * 1.45 * Math.sqrt(c.n), floor = meshY(c.x) - R * 0.72 + S.ry * 0.25;
       if (c.age > 7.5 && !c.out) c.out = 0.001;
       if (c.out) { c.out += dt; c.x += (c.x < 0 ? -1 : 1) * 620 * c.out * dt; c.y -= 260 * (0.5 - c.out) * dt; }
-      else { c.v += 900 * dt; c.y += c.v * dt; if (c.y > floor) { c.y = floor; c.v = c.v > 60 ? -c.v * 0.34 : 0; } }
+      else {
+        c.v += 900 * dt; c.y += c.v * dt;
+        if (c.y > floor) { if (!c.hit) { c.hit = true; farms++; } c.y = floor; c.v = c.v > 60 ? -c.v * 0.34 : 0; }
+      }
       const near = clamp((c.y - top + 70) / 60);
       const squash = c.out ? 1 : clamp(1 - (c.y - floor + 14) / 90, 0.8, 1), nodes = [];
       for (let i = 0; i < c.n; i++) { const [a, b] = pack(i, c.r * 2.5), t = c.spin + tilt * 3 + c.out * 2; nodes.push([S.x + c.x + (a * Math.cos(t) - b * Math.sin(t)) / squash, c.y + (a * Math.sin(t) + b * Math.cos(t)) * squash]); }
@@ -48,6 +75,7 @@ const oops = (e) => console.error("Could not load the data for this section:", e
     }
     clumps = clumps.filter((c) => c.out < 2.4);
     sieve(ctx, S.x, S.y, S.rx, S.ry, INK, true, tilt);
+    [people, farms].forEach((n, i) => { if (tally[i].textContent !== `${n}`) tally[i].textContent = n; });
   }, { resize: layout, settle: 110 });
   box.addEventListener("pointermove", (e) => { want = clamp((e.clientX - S.x) / S.rx, -1, 1) * 0.1; });
   box.addEventListener("pointerleave", () => { want = 0; });
@@ -123,15 +151,15 @@ load("field.json").then((data) => {
       s.x += s.vx * dt; s.y += s.vy * dt;
       if (lens === "none") { s.x += Math.sin(time * 0.7 + i) * 0.12; s.y += Math.cos(time * 0.6 + i * 2) * 0.12; }
     }
-    if (link) { ctx.strokeStyle = FOG; ctx.globalAlpha = link * 0.55; ctx.lineWidth = 1.2; ctx.beginPath(); for (const s of spots) if (s.hub) { ctx.moveTo(...s.hub); ctx.lineTo(s.x, s.y); } ctx.stroke(); ctx.globalAlpha = 1; }
+    if (link) { ctx.strokeStyle = "#3A3160"; ctx.globalAlpha = link * 0.55; ctx.lineWidth = 1.2; ctx.beginPath(); for (const s of spots) if (s.hub) { ctx.moveTo(...s.hub); ctx.lineTo(s.x, s.y); } ctx.stroke(); ctx.globalAlpha = 1; }
     if (lens === "slot" || show) {
-      ctx.strokeStyle = ctx.fillStyle = FOG; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(24, h * 0.88 + r * 2); ctx.lineTo(w - 24, h * 0.88 + r * 2); ctx.stroke();
+      ctx.strokeStyle = ctx.fillStyle = "#3A3160"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(24, h * 0.88 + r * 2); ctx.lineTo(w - 24, h * 0.88 + r * 2); ctx.stroke();
       ctx.font = "500 15px 'Space Grotesk'"; ctx.textAlign = "left"; ctx.fillText(show ? "Person" : "Earlier", 24, h * 0.88 + r * 2 + 24); ctx.textAlign = "right"; ctx.fillText(show ? "Farm" : "Later", w - 24, h * 0.88 + r * 2 + 24);
     }
     for (const [i, s] of spots.entries()) {
       const k = ws[i];
-      dot(ctx, s.x, s.y, r, show && k.bot ? CORAL : LIGHT);
-      if (show && k.kind === 1) dot(ctx, s.x, s.y, r * 0.5, INK);
+      dot(ctx, s.x, s.y, r, show && k.bot ? DEEP : INK);
+      if (show && k.kind === 1) dot(ctx, s.x, s.y, r * 0.5, LILAC);
     }
   }, { resize: (w, h) => { W = w; H = h; fresh = true; arrange(); } });
   const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting && lens !== e.target.dataset.lens) { lens = e.target.dataset.lens; arrange(); view.redraw(); } }, { rootMargin: innerWidth > 900 ? "-45% 0px -45% 0px" : "-68% 0px -22% 0px" });
