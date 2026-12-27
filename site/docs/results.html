@@ -783,6 +783,36 @@
 <p>“Leader” copies the best model, “runner-up” the second best, and “specialist” a model that uses only one clue.</p>
 <h2 id="local-chain">Local chain</h2>
 <p>On 22 December 2026 the subnet ran on a local Bittensor chain with one validator and three miners. The <span class="term" tabindex="0">weights<span role="tooltip">A miner’s share, as set by a validator. Bittensor turns weights from all validators into pay.</span></span> read back from chain storage match what the validator sent. That run used the older payout. <a href="https://github.com/zero-bots/sybil-sieve/blob/main/results/localnet_proof.json">Proof file</a></p>
+<h2 id="testnet">Testnet</h2>
+<p><a href="../live.html">NetUID 797</a> on Bittensor testnet, 27 December 2026: one validator and three miners, all ours. The main run has 140 rounds and three weight updates, and every weight recomputes from the public round files with a difference of 0.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Miner</th>
+<th>Model</th>
+<th>Incentive on chain</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Graph</td>
+<td>1.000</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Baseline</td>
+<td>0.000</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Baseline, same answers as miner 2</td>
+<td>0.000</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 50% the graph miner caught 99.7% of farm wallets and wrongly flagged 33.2% of honest ones. Nearly all of those mistakes are companies (85.2%) and clubs (69.0%). Among people on their own it was 0.3%.</p>
+<p>Two things went wrong. The chain takes one weight update per 100 blocks. Our first run sent a second one too early and stopped after 10 rounds, so the validator now records a refusal and carries on. The main run ended when the computer shut down. <a href="https://github.com/zero-bots/sybil-sieve/tree/main/results/testnet">Round files and transaction ids</a></p>
 <h2 id="run-it-all-again">Run it all again</h2>
 <pre tabindex="0" data-name="Terminal"><code><span class="k">python</span> sim/run_local.py <span class="k">--rounds</span> <span class="m">40</span>     <span class="c"># about 5 minutes</span>
 <span class="k">python</span> sim/contribution.py              <span class="c"># clone farms</span>
@@ -790,7 +820,7 @@
 <span class="k">python</span> sim/report.py                    <span class="c"># charts and summary</span>
 <span class="k">python</span> scripts/hop_after.py              <span class="c"># what Hop&#x27;s wallets did later, 2.6 GB</span>
 <span class="k">python</span> scripts/l0_track.py               <span class="c"># LayerZero, about 15 GB</span>
-<span class="k">node</span> <span class="k">--test</span> tests/js/parity.test.mjs    <span class="c"># the website gives the same answers as the Python code</span></code></pre><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/results.md">Improve this page</a><a href="limits.html">Next: Known limits</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#real-wallets">Real wallets</a><a href="#are-honest-groups-mistaken-for-farms">Are honest groups mistaken for farms?</a><a href="#local-run">Local run</a><a href="#clone-farms">Clone farms</a><a href="#local-chain">Local chain</a><a href="#run-it-all-again">Run it all again</a></aside></div>
+<span class="k">node</span> <span class="k">--test</span> tests/js/parity.test.mjs    <span class="c"># the website gives the same answers as the Python code</span></code></pre><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/results.md">Improve this page</a><a href="limits.html">Next: Known limits</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#real-wallets">Real wallets</a><a href="#are-honest-groups-mistaken-for-farms">Are honest groups mistaken for farms?</a><a href="#local-run">Local run</a><a href="#clone-farms">Clone farms</a><a href="#local-chain">Local chain</a><a href="#testnet">Testnet</a><a href="#run-it-all-again">Run it all again</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -800,7 +830,7 @@
     <div><h2>Follow</h2><a href="https://github.com/zero-bots/sybil-sieve">GitHub</a><a href="https://x.com/zero_bots">X</a><a href="https://t.me/zerobots_news">Telegram</a><a href="mailto:contact@zerobots.network">contact@zerobots.network</a><button class="size" type="button" aria-pressed="false">Larger text</button></div>
   </div>
   <nav class="wrap langs" aria-label="Languages"><a href="../" lang="en" hreflang="en">English</a><a href="../es.html" lang="es" hreflang="es">Español</a><a href="../pt.html" lang="pt" hreflang="pt">Português</a><a href="../ja.html" lang="ja" hreflang="ja">日本語</a><a href="../ko.html" lang="ko" hreflang="ko">한국어</a><a href="../zh.html" lang="zh" hreflang="zh">中文</a></nav>
-  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Not yet live on testnet. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
+  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Running on Bittensor testnet as NetUID 797. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
 </footer>
 <script type="module" src="../docs.js"></script>
 </body>

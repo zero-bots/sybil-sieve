@@ -76,7 +76,7 @@ Every number in this file comes from a file in `results/` or from a command list
   refused by miners.
 - **Is the test fair?** Nothing but behaviour gives a farm away, and companies and clubs are planted as honest look-alikes
   ([FAIRNESS.md](../results/FAIRNESS.md)).
-- **Tests:** `pytest` (86 tests: reward math, wallet scanner, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 15 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
+- **Tests:** `pytest` (89 tests: reward math, wallet scanner, seed chain and private names, start-up entry, contribution payout, copy-group payout, challenge generation, transport, empty rounds, BNB labeller), plus 15 browser-side tests that check the website's model and scoring give the same numbers as the Python code (`node --test tests/js/parity.test.mjs`).
 - **Locked questions, private names.** The validator publishes the end of a hash chain first and reveals one link per round
   (`thresh/seeds.py`). Each miner sees the same wallets under its own names and order (`thresh/alias.py`).
   The on-chain commitment call (`--commit-seeds`) has not run on a live chain yet.
@@ -103,7 +103,7 @@ per-query score. Details in [GTM.md](GTM.md).
 
 ## What is not done yet (by the final, 19 Jan 2027)
 
-- A testnet NetUID: the subnet is scripted (`scripts/testnet_up.sh`) and waiting for test TAO.
+- Testnet runs as NetUID 797 since 27 Dec 2026, but the validator and all three miners are ours, on one computer.
 - Leader copying is fixed except scenario D.
 - Real data: on Hop's published sybil list (30,000 Arbitrum wallets) the shipped graph miner reaches a mean AUC of
   0.798 ([HOP.md](../results/hop/HOP.md)). A BNB Chain track is still open, with labels from what wallets did later. Named wallets are never called bots.

@@ -131,6 +131,20 @@ Twelve simulated runs, each with its own secret. “Worst” is the largest gain
 
 On 22 December 2026 the subnet ran on a local Bittensor chain with one validator and three miners. The weights read back from chain storage match what the validator sent. That run used the older payout. [Proof file](https://github.com/zero-bots/sybil-sieve/blob/main/results/localnet_proof.json)
 
+## Testnet
+
+[NetUID 797](../live.html) on Bittensor testnet, 27 December 2026: one validator and three miners, all ours. The main run has {tn_rounds} rounds and {tn_sets} weight updates, and every weight recomputes from the public round files with a difference of 0.
+
+| Miner | Model | Incentive on chain |
+|---|---|---|
+| 1 | Graph | 1.000 |
+| 2 | Baseline | 0.000 |
+| 3 | Baseline, same answers as miner 2 | 0.000 |
+
+At 50% the graph miner caught {tn_caught} of farm wallets and wrongly flagged {tn_wrong} of honest ones. Nearly all of those mistakes are companies ({tn_company}) and clubs ({tn_club}). Among people on their own it was {tn_human}.
+
+Two things went wrong. The chain takes one weight update per 100 blocks. Our first run sent a second one too early and stopped after 10 rounds, so the validator now records a refusal and carries on. The main run ended when the computer shut down. [Round files and transaction ids](https://github.com/zero-bots/sybil-sieve/tree/main/results/testnet)
+
 ## Run it all again
 
 ```bash

@@ -43,6 +43,11 @@
 <main id="main">
 <header class="scene lime" data-scene="changes"><canvas aria-hidden="true"></canvas><div class="wrap"><h1 id="changes">Changes</h1>
 <p>What changed, and why.</p></div><button class="pause" type="button" aria-pressed="false">Pause</button></header><div class="wrap docs"><aside class="side-links"><input class="find" type="search" placeholder="Search the docs" aria-label="Search the docs"><div class="hits" aria-live="polite"></div><button class="btn line docs-menu" aria-expanded="false">All pages</button><h2>Start</h2><a href="./">Quickstart</a><a href="glossary.html">Glossary</a><h2>Take part</h2><a href="mining.html">Write a miner</a><a href="validating.html">Run a validator</a><a href="protocol.html">Protocol</a><h2>Understand</h2><a href="mechanism.html">How pay works</a><a href="results.html">Results</a><a href="limits.html">Known limits</a><h2>Use</h2><a href="scan.html">Scan a wallet list</a><a href="campaign.html">Run a campaign</a><a href="api.html">API and other tools</a><a href="market.html">Who would pay</a><h2>Project</h2><a href="code.html">Read the code</a><a href="changes.html" aria-current=page>Changes</a></aside><article class="md">
+<h2 id="27-december-2026-on-testnet">27 December 2026, on testnet</h2>
+<ul>
+<li><strong>Thresh runs on Bittensor testnet as NetUID 797.</strong> One validator and three miners, all ours. See <a href="results.html#testnet">the numbers</a> and the <a href="../live.html">latest rounds</a>.</li>
+<li><strong>Fixed: a refused weight update stopped the validator.</strong> The chain takes one update per 100 blocks. The validator now records the refusal and carries on.</li>
+</ul>
 <h2 id="26-december-2026-new-name">26 December 2026, new name</h2>
 <ul>
 <li><strong>Fixed: strangers on a busy chain looked linked.</strong> The scanner now compares each moment with the minutes around it. On LayerZero wallets kept aside for the test, wrong flags fell from 70.0% to 30.9%. See <a href="results.html#a-fix-for-busy-chains">the numbers</a>.</li>
@@ -89,7 +94,7 @@
 <h2 id="15-december-2026">15 December 2026</h2>
 <ul>
 <li>First commit.</li>
-</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/changes.md">Improve this page</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#26-december-2026-new-name">26 December 2026, new name</a><a href="#26-december-2026-fourth-update">26 December 2026, fourth update</a><a href="#26-december-2026-third-update">26 December 2026, third update</a><a href="#26-december-2026-second-update">26 December 2026, second update</a><a href="#26-december-2026">26 December 2026</a><a href="#22-to-23-december-2026">22 to 23 December 2026</a><a href="#15-december-2026">15 December 2026</a></aside></div>
+</ul><div class="next"><a href="https://github.com/zero-bots/sybil-sieve/blob/main/web/docs/changes.md">Improve this page</a></div></article><aside class="toc" aria-label="On this page"><canvas aria-hidden="true"></canvas><a href="#27-december-2026-on-testnet">27 December 2026, on testnet</a><a href="#26-december-2026-new-name">26 December 2026, new name</a><a href="#26-december-2026-fourth-update">26 December 2026, fourth update</a><a href="#26-december-2026-third-update">26 December 2026, third update</a><a href="#26-december-2026-second-update">26 December 2026, second update</a><a href="#26-december-2026">26 December 2026</a><a href="#22-to-23-december-2026">22 to 23 December 2026</a><a href="#15-december-2026">15 December 2026</a></aside></div>
 </main>
 <footer class="foot">
   <div class="wrap foot-grid">
@@ -99,7 +104,7 @@
     <div><h2>Follow</h2><a href="https://github.com/zero-bots/sybil-sieve">GitHub</a><a href="https://x.com/zero_bots">X</a><a href="https://t.me/zerobots_news">Telegram</a><a href="mailto:contact@zerobots.network">contact@zerobots.network</a><button class="size" type="button" aria-pressed="false">Larger text</button></div>
   </div>
   <nav class="wrap langs" aria-label="Languages"><a href="../" lang="en" hreflang="en">English</a><a href="../es.html" lang="es" hreflang="es">Español</a><a href="../pt.html" lang="pt" hreflang="pt">Português</a><a href="../ja.html" lang="ja" hreflang="ja">日本語</a><a href="../ko.html" lang="ko" hreflang="ko">한국어</a><a href="../zh.html" lang="zh" hreflang="zh">中文</a></nav>
-  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Not yet live on testnet. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
+  <div class="wrap foot-end"><p>Built for the Bittensor Global Hackathon, Track 1. Running on Bittensor testnet as NetUID 797. A score is evidence to review, not proof about a person.</p><canvas class="foot-sieve" aria-hidden="true"></canvas></div>
 </footer>
 <script type="module" src="../docs.js"></script>
 </body>

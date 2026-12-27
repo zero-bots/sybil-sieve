@@ -29,8 +29,11 @@ the **owner coldkey ss58** address. Prices measured on 2026-12-15:
 
 ```bash
 btcli -n test subnets create-cost        # -> 1.0 test TAO
-btcli -n test subnets list --json        # per-subnet burn_tao was 0.0005 on recent subnets
+btcli -n test subnets list --json        # burn_tao: 0.0005 on subnets that have run for a while
 ```
+
+On a brand-new subnet the registration burn starts near 1 test TAO per miner, halves every 72 minutes and rises about 26%
+after each registration (seen on NetUID 797, 27 December 2026). Wait about four hours, or fund the miner coldkey for it.
 
 Ask for about **5 test TAO**: 1 to create the subnet, 1 to stake the validator,
 burns for 3 miners, and fees. Then send about 0.5 to the miner coldkey:
@@ -45,12 +48,11 @@ btcli -n test -w sybil-owner wallet transfer --dest <sybil-miner coldkey ss58> -
 bash scripts/testnet_up.sh create                        # prints the new netuid
 NETUID=<n> bash scripts/testnet_up.sh setup              # start subnet, register m1..m3, stake validator
 NETUID=<n> EXTERNAL_IP=<public ip> bash scripts/testnet_up.sh run
-tail -f logs/validator.log                               # per-round skill per uid; SetWeights every 5 rounds
+tail -f logs/validator.log                               # per-round skill per uid; SetWeights every 45 rounds: the chain takes one per 100 blocks
 btcli -n test subnets metagraph --netuid <n>             # incentive per miner uid after the next epoch
 ```
 
-`--commit-seeds` (used by `run`) publishes the anchor of the seed chain on chain before the first round. This call has
-not run on a live chain yet, so check the log for it first. `--rounds-dir` writes one public file per round.
+`--commit-seeds` (used by `run`) publishes the anchor of the seed chain on chain before the first round. `--rounds-dir` writes one public file per round.
 
 `--local-endpoints` (used by `run`) makes the validator dial `127.0.0.1:<port>`
 when all neurons share one host behind NAT. Remote validators use the published

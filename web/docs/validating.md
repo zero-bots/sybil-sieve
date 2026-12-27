@@ -3,10 +3,10 @@ A validator builds the questions, grades the answers, publishes each round and s
 
 ## Start it
 
-> There is no public NetUID yet. These commands were run on a local chain, except `--commit-seeds`, which is new and hasn’t been tried on a live chain.
+> Thresh is NetUID 797 on Bittensor testnet. Our own validator has run there since 27 December 2026 with these options.
 
 ```bash
-python neurons/validator.py --netuid <N> --network test \
+python neurons/validator.py --netuid 797 --network test \
   --wallet.name my-validator --wallet.hotkey default \
   --rounds-dir rounds --log-json rounds.jsonl --commit-seeds
 ```
@@ -55,7 +55,7 @@ Start the validator with `--auto-difficulty`. When the best miner averages above
 ## Publish your rounds
 
 ```bash
-python scripts/live.py --rounds logs/testnet_rounds --log logs/testnet_rounds.jsonl --network test --netuid <N>
+python scripts/live.py --rounds logs/testnet_rounds --log logs/testnet_rounds.jsonl --network test --netuid 797
 ```
 
 It rebuilds every round, stops when a published weight doesn’t match, and writes one file for the [latest rounds](../live.html) page: blocks, accuracy, seed anchor and weights.

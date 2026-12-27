@@ -34,8 +34,8 @@ We publish the recipes in [examples/red](https://github.com/zero-bots/sybil-siev
 
 ## The project
 
-- There is no testnet NetUID yet, so nothing here has met miners we don’t control.
-- The seed anchor has been tested in code and not on a live chain.
+- On testnet, NetUID 797, the validator and all three miners are ours and share one computer. Nothing here has met miners we don’t control.
+- Our testnet miners publish a placeholder address, so other validators can’t reach them yet.
 - There are no customers. The [API](api.html) runs on your own machine, and we don’t host one.
 
 Found another gap? [Open an issue](https://github.com/zero-bots/sybil-sieve/issues) or write to [contact@zerobots.network](mailto:contact@zerobots.network).

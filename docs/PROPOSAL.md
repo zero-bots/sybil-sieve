@@ -65,7 +65,7 @@ is added for the history used to order miners. Rewards are the share each miner 
 | Stage | What | Status |
 |---|---|---|
 | Local | Signed-HTTP run with 11 miners (honest and adversarial), charts | done ([results](../results/SUMMARY.md)) |
-| Testnet | Subnet created, 1 validator and 3 miners, weights on chain | scripted (`scripts/testnet_up.sh`); needs test TAO, see [TESTNET.md](TESTNET.md) |
+| Testnet | Subnet created, 1 validator and 3 miners, weights on chain | done 27 Dec 2026, NetUID 797, see [TESTNET.md](TESTNET.md) |
 | v2 data | Real BNB Chain evidence packs (first check: `results/bnb/BNB.md`); delayed labels from post-hoc rules; planted farms executed on testnet | started |
 | v2 scoring | Contribution payout, so noisy clone farms do not pay (`results/CONTRIBUTION.md`) | done |
 | v3 product | Bot-score API sold to airdrop, quest and launchpad teams; consented verified-human labels | planned |

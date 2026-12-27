@@ -1,6 +1,11 @@
 # Changes
 What changed, and why.
 
+## 27 December 2026, on testnet
+
+- **Thresh runs on Bittensor testnet as NetUID 797.** One validator and three miners, all ours. See [the numbers](results.html#testnet) and the [latest rounds](../live.html).
+- **Fixed: a refused weight update stopped the validator.** The chain takes one update per 100 blocks. The validator now records the refusal and carries on.
+
 ## 26 December 2026, new name
 
 - **Fixed: strangers on a busy chain looked linked.** The scanner now compares each moment with the minutes around it. On LayerZero wallets kept aside for the test, wrong flags fell from {crowd_before} to {crowd_wrong}. See [the numbers](results.html#a-fix-for-busy-chains).

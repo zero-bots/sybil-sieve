@@ -52,9 +52,9 @@ farms learn those rules fast. What is missing is a bot score that keeps improvin
 ## Status and milestones
 | When | What |
 |---|---|
-| Now | Working prototype: local subtensor run, weights read back from chain, verifiable round files, 86 Python and 15 browser tests |
-| Testnet | Pending: subnet creation is scripted and waits for test TAO. No NetUID yet. |
-| 19 Jan 2027 | Testnet NetUID; BNB Chain track with longer windows and reviewed labels |
+| Now | Working prototype: local subtensor run, weights read back from chain, verifiable round files, 89 Python and 15 browser tests |
+| Testnet | Live since 27 Dec 2026: NetUID 797, one validator and three miners of our own, seed anchor on chain |
+| 19 Jan 2027 | BNB Chain track with longer windows and reviewed labels |
 | After | Score API pilot in ZeroBots quests, then outside quest and airdrop teams |
 
 ## Rules we keep

@@ -134,10 +134,11 @@ on 2026-12-15.
 
 ## Testnet status
 
-Localnet: done (see above). The neurons connect to testnet and read the metagraph. Subnet creation is
-scripted, and it is waiting for test TAO: the faucet is disabled and test TAO is
-handed out on Discord. The netuid and a metagraph snapshot will be added here
-once it is live.
+Live as **NetUID 797** on Bittensor testnet since 27 December 2026, created in block 8,748,854. One validator and three
+miners run on one computer, and all four are ours. The main run has 140 rounds and three weight updates, and
+every weight recomputes from the public round files with a difference of 0. The seed anchor was committed in block 8,750,005, before the first
+round. The chain now pays miner 1 (`graph`) all miner incentive; miners 2 and 3 give the same answers as each other, add nothing to
+miner 1 and get 0. Round files, transaction ids and a metagraph snapshot are in [results/testnet](results/testnet).
 
 ## Credits
 

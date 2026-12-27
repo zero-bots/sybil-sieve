@@ -67,4 +67,4 @@ Those are shares of all miner pay, averaged over 12 simulated runs. Across 15 ty
 
 **Open books.** With `--rounds-dir`, every round is published after grading: its seed, its answers and its pay rule. [Replay a run in your browser](../verify.html), or rebuild it with [one command](validating.html#check-a-validator).
 
-> The on-chain part of the first lock is written against Bittensor 11’s commitment call but hasn’t run on testnet yet. The hash chain itself is tested.
+> On testnet, NetUID 797, each run commits its own anchor first. The 140-round run did so in block 8,750,005 and asked its first question in block 8,750,008.

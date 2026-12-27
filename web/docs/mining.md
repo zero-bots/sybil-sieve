@@ -76,12 +76,12 @@ Ideas the open miners don’t use yet: sweeps back to one collector, transaction
 
 ## Go live
 
-> Thresh has no NetUID yet, so this section can’t be followed today. It is the command we run on our local chain.
+> Thresh is NetUID 797 on Bittensor testnet. Our validator there reaches only miners on its own computer for now, so [write to us](mailto:contact@zerobots.network) before you register.
 
 Register a hotkey and start the miner with the same file you tested:
 
 ```bash
-python neurons/miner.py --netuid <N> --network test \
+python neurons/miner.py --netuid 797 --network test \
   --wallet.name my-miner --wallet.hotkey default \
   --port 8091 --external-ip <your public ip> --model my_model.py
 ```

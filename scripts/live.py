@@ -13,6 +13,7 @@ import argparse
 import json
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -20,12 +21,13 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from thresh.challenge import build_challenge  # noqa: E402
+from thresh.reward import auc  # noqa: E402
 from thresh.protocol import to_vector  # noqa: E402
 from thresh.validator_core import ValidatorCore  # noqa: E402
 
 
 def collect(rounds: Path, log: Path, last: int = 200) -> dict:
-    rows, core, first = [], None, None
+    rows, core, first, flagged, seen = [], None, None, Counter(), Counter()
     for f in sorted(rounds.glob("round_*.json")):
         rd = json.loads(f.read_text())
         first, core = first or rd, core or ValidatorCore(payout=rd.get("payout", "even"))
@@ -36,12 +38,15 @@ def collect(rounds: Path, log: Path, last: int = 200) -> dict:
         p = to_vector(ch.addresses, rd["answers"][lead]) if len(w) else None
         hit = None if p is None else (np.asarray(p) >= 0.5)
         farm = ch.labels == 1
+        if hit is not None:
+            seen.update(ch.kind)
+            flagged.update(k for k, h in zip(ch.kind, hit) if h)
         rows.append(dict(round=rd["round"], block=rd["block"], wallets=len(ch.addresses), farmed=int(farm.sum()), planted=int((ch.status == 0).sum()), difficulty=rd["difficulty"], answered=sum(to_vector(ch.addresses, a) is not None for a in rd["answers"]), miners=len(rd["hotkeys"]),
-                         caught=None if hit is None else round(float(hit[farm].mean()), 4), wrong=None if hit is None else round(float(hit[~farm].mean()), 4)))
+                         caught=None if hit is None else round(float(hit[farm].mean()), 4), wrong=None if hit is None else round(float(hit[~farm].mean()), 4), auc=None if hit is None else round(float(auc(np.asarray(p), ch.labels)), 4)))
     if not rows:
         raise SystemExit(f"no round files in {rounds}")
     sets = [json.loads(line)["set_weights"] for line in log.read_text().splitlines() if '"set_weights"' in line]
-    return dict(anchor=first.get("anchor"), generator=first.get("generator", 1), first_block=rows[0]["block"], last_block=rows[-1]["block"], total_rounds=len(rows), rounds=rows[-last:],
+    return dict(anchor=first.get("anchor"), generator=first.get("generator", 1), first_block=rows[0]["block"], last_block=rows[-1]["block"], total_rounds=len(rows), flagged={k: [flagged[k], n] for k, n in sorted(seen.items())}, rounds=rows[-last:],
                 weights=[dict(round=s["round"], block=s["block"], ok=s["ok"], pay={h: round(w, 6) for h, w in zip(s["hotkeys"], s["weights"]) if w}) for s in sets][-20:])
 
 
@@ -51,7 +56,7 @@ def main():
     ap.add_argument("--log", type=Path, required=True)
     ap.add_argument("--network", choices=["local", "test", "finney"], required=True)
     ap.add_argument("--netuid", type=int)
-    ap.add_argument("--create-tx", help="hash of the transaction that created the subnet")
+    ap.add_argument("--create-tx", help="id or hash of the transaction that created the subnet")
     ap.add_argument("--out", type=Path, default=ROOT / "site" / "data" / "live.json")
     a = ap.parse_args()
     if a.network != "local" and a.netuid is None:
